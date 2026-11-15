@@ -51,15 +51,16 @@ test.describe("languages", () => {
     await expect(page.getByRole("link", { name: "Post a listing" }).first()).toBeVisible();
   });
 
-  test("the WG Turkey ribbon shows on every page without blocking clicks", async ({ page }) => {
-    await page.goto("/ankara");
-    const ribbon = page.getByText("WG Turkey");
-    await expect(ribbon).toBeVisible();
-    await expect(ribbon).toHaveCSS("pointer-events", "none");
+  test("the homepage shows WG Turkey, gently pulsing", async ({ page }) => {
+    await page.goto("/");
+    const name = page.getByText("WG Turkey", { exact: true });
+    await expect(name).toBeVisible();
+    await expect(name).toHaveCSS("animation-name", "breathe");
 
-    // The logo underneath the corner stays clickable.
-    await page.getByRole("link", { name: "EvArkadaşıAra" }).first().click();
-    await expect(page).toHaveURL(/\/$/);
+    // It stays inside the cyan area and off the search box.
+    const box = await name.boundingBox();
+    const search = await page.getByRole("search").or(page.locator("form")).first().boundingBox();
+    expect(box && search && box.x + box.width <= search.x + 1).toBeTruthy();
   });
 
   test("English homepage and results have no axe violations", async ({ page, context }) => {

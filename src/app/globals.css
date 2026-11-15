@@ -39,6 +39,19 @@
   --shadow-float: 0 4px 16px rgb(0 0 0 / 12%);
 
   --container-page: 1200px;
+
+  /* A slow grow and shrink for the "WG Turkey" name on the homepage. */
+  --animate-breathe: breathe 3s ease-in-out infinite;
+
+  @keyframes breathe {
+    0%,
+    100% {
+      scale: 1;
+    }
+    50% {
+      scale: 1.08;
+    }
+  }
 }
 
 @layer base {

@@ -48,7 +48,12 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="bg-cyan px-4 py-10 md:py-14">
+      <section className="relative bg-cyan px-4 py-10 md:py-14">
+        {/* The name for German-speaking visitors: a WG is a flatshare. On wide
+            screens it sits tilted in the space left of the search box. */}
+        <p className="mb-4 text-center text-h2 font-extrabold tracking-tight motion-safe:animate-breathe xl:absolute xl:top-1/2 xl:left-[calc((100%-960px)/4)] xl:mb-0 xl:-translate-x-1/2 xl:-translate-y-1/2 xl:-rotate-30 xl:text-[26px] 2xl:text-[32px]">
+          WG Turkey
+        </p>
         <div className="mx-auto max-w-[960px] rounded-modal bg-white p-5 shadow-float">
           <p className="mb-3 font-semibold">{t("searchTitle")}</p>
           <HomeSearch
