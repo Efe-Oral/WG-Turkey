@@ -11,7 +11,7 @@ import { Header } from "@/components/layout/Header";
 import { getViewer, isOnboarded } from "@/lib/auth/viewer";
 import { getUnreadCount } from "@/lib/messaging/queries";
 import { createClient } from "@/lib/supabase/server";
-import { locale } from "@/i18n/request";
+import { getAppLocale } from "@/i18n/server";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -53,10 +53,11 @@ async function getFavoriteIds(): Promise<string[]> {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
-  const [common, viewer, messages] = await Promise.all([
+  const [common, viewer, messages, locale] = await Promise.all([
     getTranslations("common"),
     getViewer(),
     getMessages(),
+    getAppLocale(),
   ]);
 
   const publicMessages = Object.fromEntries(

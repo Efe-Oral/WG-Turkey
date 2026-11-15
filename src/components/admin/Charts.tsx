@@ -12,6 +12,7 @@ import {
   YAxis,
 } from "recharts";
 import { formatDate } from "@/lib/format";
+import { useAppLocale } from "@/i18n/locale";
 
 // One series per chart, so the title names it and no legend is needed. Cyan is
 // too faint for a thin line on white, so lines use graphite.
@@ -64,11 +65,12 @@ function ChartTooltip({
   payload?: { value?: number | string }[];
   label?: string;
 }) {
+  const locale = useAppLocale();
   if (!active || !payload?.[0] || !label) return null;
 
   return (
     <div className="rounded-input bg-white px-3 py-2 text-meta shadow-float tabular-nums">
-      <p className="text-black/60">{formatDate(label)}</p>
+      <p className="text-black/60">{formatDate(label, locale)}</p>
       <p className="font-semibold">{payload[0].value}</p>
     </div>
   );

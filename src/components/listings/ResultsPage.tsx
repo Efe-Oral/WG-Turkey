@@ -32,6 +32,7 @@ import { SearchControls } from "./SearchControls";
 import { SortSelect } from "./SortSelect";
 import { EmptyCityLink } from "./EmptyCityLink";
 import { RecordResults } from "./RecordResults";
+import { getAppLocale } from "@/i18n/server";
 
 export type ResultsParams = {
   il: string;
@@ -96,6 +97,7 @@ export async function buildResultsMetadata(
   params: ResultsParams,
   searchParams: ResultsSearchParams,
 ): Promise<Metadata> {
+  const locale = await getAppLocale();
   const { province, filters, placeName } = await resolveRoute(params, searchParams);
   const t = await getTranslations("search");
 
@@ -115,11 +117,12 @@ export async function buildResultsMetadata(
     result.priceRange && result.total > 0
       ? t("metaDescription", {
           place,
+          name: placeName,
           count: result.total,
-          min: formatCurrency(result.priceRange.min),
-          max: formatCurrency(result.priceRange.max),
+          min: formatCurrency(result.priceRange.min, locale),
+          max: formatCurrency(result.priceRange.max, locale),
         })
-      : t("metaDescriptionEmpty", { place });
+      : t("metaDescriptionEmpty", { place, name: placeName });
 
   const path = buildResultsPath(province.slug, filters);
   const canIndex = provinceTotal > 0 && !hasQueryFilters(filters);
@@ -144,8 +147,7 @@ async function resolveDistrictIds(
     .map((district) => district.id);
 }
 
-function buildHeading(
-  place: string,
+function joinCategories(
   categories: ListingCategory[],
   label: (category: ListingCategory) => string,
   join: string,
@@ -155,7 +157,7 @@ function buildHeading(
   const last = names.pop()!;
   const text = names.length > 0 ? `${names.join(", ")}${join}${last}` : last;
 
-  return `${place} ${text}`;
+  return text;
 }
 
 type ResultsPageProps = {
@@ -166,13 +168,14 @@ type ResultsPageProps = {
 export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
   const { province, filters, placeName } = await resolveRoute(params, searchParams);
 
-  const [t, enums, breadcrumb, cities, districts, popular] = await Promise.all([
+  const [t, enums, breadcrumb, cities, districts, popular, locale] = await Promise.all([
     getTranslations("search"),
     getTranslations("enums"),
     getTranslations("breadcrumb"),
     getProvinces(),
     getDistricts(province.id),
     getDistrictsWithListings(province.id),
+    getAppLocale(),
   ]);
 
   const districtIds = await resolveDistrictIds(province.id, filters.districts);
@@ -181,12 +184,17 @@ export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
 
   const totalPages = Math.max(1, Math.ceil(result.total / PAGE_SIZE));
   const searchKey = buildResultsHref(province.slug, { ...filters, page: 1 });
-  const heading = buildHeading(
-    locative(placeName),
+  const categoriesText = joinCategories(
     filters.categories,
     (category) => enums(`categoryPlural.${category}`),
     t("titleJoin"),
   );
+  const fullHeading = t("heading", {
+    place: locative(placeName),
+    name: placeName,
+    categories: categoriesText,
+  });
+  const heading = fullHeading.charAt(0).toUpperCase() + fullHeading.slice(1);
 
   const hrefWith = (patch: Partial<SearchFilters>) =>
     buildResultsHref(province.slug, { ...filters, page: 1, ...patch });
@@ -322,7 +330,8 @@ export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
             hrefFor={(page) => buildResultsHref(province.slug, { ...filters, page })}
           />
 
-          {province.seo_text ? (
+          {/* The SEO text is stored in Turkish only. */}
+          {province.seo_text && locale === "tr" ? (
             <p className="mt-8 whitespace-pre-line text-meta">{province.seo_text}</p>
           ) : null}
 

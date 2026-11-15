@@ -1,6 +1,8 @@
 import { ArrowDown, ArrowUp, Minus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/Card";
+import { intlLocale } from "@/i18n/config";
+import { useAppLocale } from "@/i18n/locale";
 import { Sparkline, type SeriesPoint } from "./Charts";
 
 type KpiCardProps = {
@@ -13,12 +15,13 @@ type KpiCardProps = {
 
 function Change({ change }: { change: number }) {
   const t = useTranslations("admin");
+  const locale = useAppLocale();
   const Icon = change > 0 ? ArrowUp : change < 0 ? ArrowDown : Minus;
 
   return (
     <p className="flex items-center gap-1 text-small text-black/60 tabular-nums">
       <Icon aria-hidden="true" size={12} />
-      {Math.abs(change).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}%{" "}
+      {Math.abs(change).toLocaleString(intlLocale(locale), { maximumFractionDigits: 1 })}%{" "}
       {t("vsPrevious")}
     </p>
   );

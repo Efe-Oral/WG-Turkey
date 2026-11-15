@@ -4,6 +4,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Card } from "@/components/ui/Card";
 import { formatArea, formatCurrency, formatMonthYear } from "@/lib/format";
 import { listingPath } from "@/lib/listings/urls";
+import { useAppLocale } from "@/i18n/locale";
 
 type ListingSummaryCardProps = {
   listing: {
@@ -23,6 +24,7 @@ type ListingSummaryCardProps = {
 };
 
 export function ListingSummaryCard({ listing, person }: ListingSummaryCardProps) {
+  const locale = useAppLocale();
   const t = useTranslations("compose");
   const card = useTranslations("card");
   const detail = useTranslations("detail");
@@ -31,8 +33,8 @@ export function ListingSummaryCard({ listing, person }: ListingSummaryCardProps)
     listing.category === "room" && listing.householdSize
       ? card("household", { count: listing.householdSize })
       : null,
-    listing.sizeM2 ? formatArea(listing.sizeM2) : null,
-    formatCurrency(listing.total),
+    listing.sizeM2 ? formatArea(listing.sizeM2, locale) : null,
+    formatCurrency(listing.total, locale),
   ]
     .filter(Boolean)
     .join(" | ");
@@ -58,7 +60,7 @@ export function ListingSummaryCard({ listing, person }: ListingSummaryCardProps)
           <p className="font-medium">{person.name}</p>
           {person.memberSince ? (
             <p className="text-meta text-black/60">
-              {detail("memberSince", { date: formatMonthYear(person.memberSince) })}
+              {detail("memberSince", { date: formatMonthYear(person.memberSince, locale) })}
             </p>
           ) : null}
         </div>

@@ -9,6 +9,8 @@ import { listingPath, photoUrl } from "@/lib/listings/detail";
 import type { ListingSummary } from "@/lib/listings/types";
 import { isPhoneVerificationEnabled } from "@/lib/features";
 import { FavoriteButton } from "./FavoriteButton";
+import type { AppLocale } from "@/i18n/config";
+import { useAppLocale } from "@/i18n/locale";
 
 const MAX_DOTS = 5;
 
@@ -21,12 +23,14 @@ type ListingCardProps = {
 // The ablative ending of a year follows how its last digit is said.
 const YEAR_SUFFIX = ["dan", "den", "den", "ten", "ten", "ten", "dan", "den", "den", "dan"];
 
-function fromDate(value: string): string {
-  const date = formatDate(value);
+function fromDate(value: string, locale: AppLocale): string {
+  const date = formatDate(value, locale);
+  if (locale !== "tr") return date;
   return `${date}'${YEAR_SUFFIX[Number(date.at(-1))]}`;
 }
 
 export function ListingCard({ listing, priority = false }: ListingCardProps) {
+  const locale = useAppLocale();
   const t = useTranslations("card");
   const enums = useTranslations("enums");
 
@@ -102,7 +106,7 @@ export function ListingCard({ listing, priority = false }: ListingCardProps) {
 
       <div className="flex min-w-0 flex-1 flex-col gap-1 p-3">
         <p className="pr-10 text-price font-bold tabular-nums">
-          {formatMonthlyPrice(listing.total_monthly)}
+          {formatMonthlyPrice(listing.total_monthly, locale)}
         </p>
         <h2 className="truncate text-[16px] leading-snug font-semibold">
           {/* The ::after layer makes the whole card one link. */}
@@ -115,13 +119,13 @@ export function ListingCard({ listing, priority = false }: ListingCardProps) {
         </h2>
         <p className="truncate text-meta text-black/60">{firstLine}</p>
         <p className="flex flex-wrap items-center gap-x-2 text-meta text-black/60 tabular-nums">
-          {listing.size_m2 ? <span>{formatArea(listing.size_m2)}</span> : null}
+          {listing.size_m2 ? <span>{formatArea(listing.size_m2, locale)}</span> : null}
           {listing.available_from ? (
             <span>
               {listing.size_m2 ? "· " : null}
               {listing.available_to
-                ? `${formatDate(listing.available_from)} - ${formatDate(listing.available_to)}`
-                : t("fromDate", { date: fromDate(listing.available_from) })}
+                ? `${formatDate(listing.available_from, locale)} - ${formatDate(listing.available_to, locale)}`
+                : t("fromDate", { date: fromDate(listing.available_from, locale) })}
             </span>
           ) : null}
           {listing.category === "room" && listing.household_size ? (
@@ -160,7 +164,7 @@ export function ListingCard({ listing, priority = false }: ListingCardProps) {
             ) : null}
           </span>
           <span className="shrink-0 text-meta text-black/60">
-            {formatRelativeTime(listing.published_at)}
+            {formatRelativeTime(listing.published_at, locale)}
           </span>
         </div>
       </div>

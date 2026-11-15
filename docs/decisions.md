@@ -21,6 +21,13 @@
 - **A rejected listing returns to draft,** with the reason stored and emailed to the owner.
 - **Three open reports pause a listing.** The owner can resume it once fewer than three remain open. A person can hold only one open report per listing, so three reports always means three accounts.
 
+## Languages
+
+- **English is the default; Turkish is one click away.** Added so the site can be shown internationally. The choice lives in the `NEXT_LOCALE` cookie, not the URL, so existing Turkish URLs keep working. `DEFAULT_LOCALE` changes the default.
+- **Emails stay Turkish.** They go to people using the Turkish market.
+- **Province SEO text is shown only in Turkish,** because it is stored in Turkish.
+- **The "WG Turkey" ribbon** names the site for German-speaking visitors: WG is short for Wohngemeinschaft, a flatshare.
+
 ## Navigation
 
 - "Şifremi unuttum" is removed, since there are no passwords.

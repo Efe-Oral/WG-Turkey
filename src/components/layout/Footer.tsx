@@ -1,6 +1,7 @@
 import { Globe } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { LanguageToggle } from "./LanguageToggle";
 import { Fragment } from "react";
 
 const POPULAR_CITIES = [
@@ -134,11 +135,9 @@ export function Footer() {
         ) : (
           <span>{t("instagram")}</span>
         )}
-        {/* Placeholder until a second locale exists. */}
-        <span className="inline-flex items-center gap-1">
+        <span className="inline-flex items-center gap-2">
           <Globe aria-hidden="true" size={16} />
-          <span className="sr-only">{t("language")}: </span>
-          {t("languageCode")}
+          <LanguageToggle />
         </span>
       </div>
     </footer>

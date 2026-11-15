@@ -16,6 +16,7 @@ import {
 } from "@/lib/admin/actions";
 import type { AdminUser, ModerationItem, ReportItem } from "@/lib/admin/queries";
 import { formatDate } from "@/lib/format";
+import { useAppLocale } from "@/i18n/locale";
 
 const REJECT_REASONS = [
   "spam",
@@ -51,6 +52,7 @@ function useAction() {
 }
 
 export function ModerationRow({ item }: { item: ModerationItem }) {
+  const locale = useAppLocale();
   const t = useTranslations("admin");
   const { busy, run, error } = useAction();
   const [rejecting, setRejecting] = useState(false);
@@ -67,7 +69,7 @@ export function ModerationRow({ item }: { item: ModerationItem }) {
         <div className="min-w-0">
           <p className="truncate font-semibold">{item.title || "-"}</p>
           <p className="text-meta text-black/60 tabular-nums">
-            {item.ownerName} · {item.publicNumber} · {formatDate(item.createdAt)}
+            {item.ownerName} · {item.publicNumber} · {formatDate(item.createdAt, locale)}
           </p>
         </div>
         <Link href={`/ilan/${item.publicNumber}`} className="text-meta underline">
@@ -147,6 +149,7 @@ export function ModerationRow({ item }: { item: ModerationItem }) {
 }
 
 export function ReportRow({ report }: { report: ReportItem }) {
+  const locale = useAppLocale();
   const t = useTranslations("admin");
   const reasons = useTranslations("report");
   const { busy, run, error } = useAction();
@@ -156,7 +159,7 @@ export function ReportRow({ report }: { report: ReportItem }) {
       <p className="font-semibold">
         {reasons(`reasons.${report.reason as "scam"}`)}
         <span className="ml-2 text-meta font-normal text-black/60 tabular-nums">
-          {formatDate(report.createdAt)}
+          {formatDate(report.createdAt, locale)}
         </span>
       </p>
       {report.details ? <p className="text-meta">{report.details}</p> : null}

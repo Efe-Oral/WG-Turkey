@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { formatDate } from "@/lib/format";
 import { setConversationsArchived } from "@/lib/messaging/actions";
 import type { InboxRow } from "@/lib/messaging/queries";
+import { useAppLocale } from "@/i18n/locale";
 
 const GENDER_SIGN = { female: "♀", male: "♂" } as const;
 
@@ -30,6 +31,7 @@ type InboxListProps = {
 };
 
 export function InboxList({ rows, archived }: InboxListProps) {
+  const locale = useAppLocale();
   const t = useTranslations("inbox");
   const router = useRouter();
   const [selected, setSelected] = useState<string[]>([]);
@@ -86,7 +88,7 @@ export function InboxList({ rows, archived }: InboxListProps) {
                   {row.lastMessagePreview}
                 </p>
                 <p className="text-small text-black/60 tabular-nums">
-                  {formatDate(row.lastMessageAt)}
+                  {formatDate(row.lastMessageAt, locale)}
                 </p>
               </div>
               <input

@@ -21,6 +21,8 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     timeout: 180_000,
     reuseExistingServer: !process.env.CI,
-    env: { ENABLE_DEV_UI: "true" },
+    // The site defaults to English. The phase tests check Turkish text, and
+    // i18n.spec.ts covers English with the language cookie.
+    env: { ENABLE_DEV_UI: "true", DEFAULT_LOCALE: "tr" },
   },
 });

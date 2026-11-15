@@ -35,6 +35,7 @@ import {
 } from "@/lib/listings/filters";
 import { track } from "@/lib/events/client";
 import { CityCombobox } from "./CityCombobox";
+import { useAppLocale } from "@/i18n/locale";
 
 const ANY = "any";
 const DEBOUNCE_MS = 400;
@@ -81,6 +82,7 @@ export function SearchControls({
   citySlug,
   filters,
 }: SearchControlsProps) {
+  const locale = useAppLocale();
   const t = useTranslations("search");
   const enums = useTranslations("enums");
   const router = useRouter();
@@ -217,7 +219,7 @@ export function SearchControls({
                 { value: ANY, label: t("any") },
                 ...MAX_RENT_STEPS.map((rent) => ({
                   value: String(rent),
-                  label: formatCurrency(rent),
+                  label: formatCurrency(rent, locale),
                 })),
               ]}
             />

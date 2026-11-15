@@ -60,7 +60,7 @@ test.describe("share and install", () => {
     expect(image.headers()["content-type"]).toContain("image/png");
 
     const manifest = await request.get("/manifest.webmanifest");
-    expect((await manifest.json()).lang).toBe("tr");
+    expect((await manifest.json()).lang).toBe("en");
 
     expect((await request.get("/icon-192.png")).status()).toBe(200);
   });
@@ -127,9 +127,12 @@ test.describe("rules from the brief", () => {
 
   test("UI copy has no em dashes, emoji or ASCII casing mistakes", () => {
     const raw = readFileSync("messages/tr.json", "utf8");
+    const english = readFileSync("messages/en.json", "utf8");
 
-    expect(raw).not.toContain("—");
-    expect(raw).not.toMatch(/\p{Extended_Pictographic}/u);
+    for (const text of [raw, english]) {
+      expect(text).not.toContain("—");
+      expect(text).not.toMatch(/\p{Extended_Pictographic}/u);
+    }
     expect(raw).not.toMatch(/\bKIRA\b|\bILAN\b|\bILCE\b/);
   });
 

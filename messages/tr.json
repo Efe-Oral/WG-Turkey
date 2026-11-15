@@ -19,7 +19,8 @@
     "favorites": "Favoriler",
     "profile": "Profil",
     "admin": "Yönetim",
-    "signOut": "Çıkış"
+    "signOut": "Çıkış",
+    "language": "Dil"
   },
   "footer": {
     "linksNav": "Site bağlantıları",
@@ -43,9 +44,7 @@
     "viewListings": "İlanları gör",
     "post": "İlan ver",
     "feedback": "Geri bildirim",
-    "instagram": "Instagram",
-    "language": "Dil",
-    "languageCode": "TR"
+    "instagram": "Instagram"
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
@@ -232,7 +231,8 @@
     "paginationLabel": "Sayfalar",
     "previousPage": "Önceki sayfa",
     "nextPage": "Sonraki sayfa",
-    "pageNumber": "Sayfa {page}"
+    "pageNumber": "Sayfa {page}",
+    "heading": "{place} {categories}"
   },
   "card": {
     "private": "Bireysel",
@@ -897,7 +897,7 @@
     "privacyTitle": "Gizlilik Politikası",
     "privacyText": "Bu metin taslaktır. Gizlilik politikasının son hali yakında burada yayınlanacak.",
     "cookiesTitle": "Çerez Politikası",
-    "cookiesText": "Bu metin taslaktır. Giriş oturumu için gerekli çerezler ve son aranan şehri hatırlayan bir çerez kullanıyoruz. Reklam çerezi kullanmıyoruz.",
+    "cookiesText": "Bu metin taslaktır. Giriş oturumu için gerekli çerezler, son aranan şehri hatırlayan bir çerez ve dil seçimini hatırlayan bir çerez kullanıyoruz. Reklam çerezi kullanmıyoruz.",
     "aboutTitle": "Hakkımızda",
     "aboutText": "EvArkadaşıAra, Türkiye'de ev arkadaşı, kiralık oda ve stüdyo arayanları doğrudan buluşturan ücretsiz bir ilan sitesidir.",
     "contactTitle": "İletişim",

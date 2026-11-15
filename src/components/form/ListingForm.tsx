@@ -48,6 +48,7 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import { LocationPicker } from "./LocationPicker";
 import { PhotoUploader, type UploadedPhoto } from "./PhotoUploader";
+import { useAppLocale } from "@/i18n/locale";
 
 const AUTOSAVE_MS = 10_000;
 const TITLE_MAX = 80;
@@ -172,6 +173,7 @@ export function ListingForm({
   isLive,
   showPhoneOption,
 }: ListingFormProps) {
+  const locale = useAppLocale();
   const t = useTranslations("form");
   const enums = useTranslations("enums");
   const router = useRouter();
@@ -652,7 +654,7 @@ export function ListingForm({
             <Checkbox label={t("utilitiesIncluded")} {...register("utilities_included")} />
           </div>
           <p className="mt-3 rounded-card bg-graphite px-4 py-3 text-white tabular-nums">
-            {t("total")}: <strong>{formatCurrency(total)}</strong>
+            {t("total")}: <strong>{formatCurrency(total, locale)}</strong>
           </p>
         </Section>
 
@@ -944,7 +946,7 @@ export function ListingForm({
               .filter(Boolean)
               .join(" · ")}
           </p>
-          <p className="text-price font-bold tabular-nums">{formatCurrency(total)}</p>
+          <p className="text-price font-bold tabular-nums">{formatCurrency(total, locale)}</p>
         </Card>
 
         <p role="status" className="min-h-5 text-center text-meta">

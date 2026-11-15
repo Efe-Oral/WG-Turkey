@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
           Ara
         </span>
       </div>
-      <div style={{ fontSize: 40 }}>Ev arkadaşı, kiralık oda ve stüdyo ilanları</div>
+      <div style={{ fontSize: 40 }}>WG Turkey: flatshares, rooms and studios in Türkiye</div>
     </div>,
     size,
   );

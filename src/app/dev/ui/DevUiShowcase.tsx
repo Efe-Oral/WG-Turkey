@@ -19,8 +19,9 @@ import {
   formatArea,
   formatDate,
   formatMonthlyPrice,
-  toTurkishUpperCase,
+  toLocaleUpperCase,
 } from "@/lib/format";
+import { useAppLocale } from "@/i18n/locale";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -34,6 +35,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 const SAMPLE_DATE = new Date("2026-12-01T12:00:00+03:00");
 
 export function DevUiShowcase() {
+  const locale = useAppLocale();
   const t = useTranslations("devUi");
   const common = useTranslations("common");
   const [categories, setCategories] = useState<string[]>(["room", "flat"]);
@@ -83,16 +85,16 @@ export function DevUiShowcase() {
             <span className="text-meta font-semibold">
               {t("upperCaseLabel")}:{" "}
             </span>
-            {toTurkishUpperCase(t("upperCaseExample"))}
+            {toLocaleUpperCase(t("upperCaseExample"), "tr")}
           </p>
         </div>
       </Section>
 
       <Section title={t("formatting")}>
         <ul className="flex flex-col gap-1 tabular-nums">
-          <li className="text-price font-bold">{formatMonthlyPrice(12500)}</li>
-          <li>{formatArea(15)}</li>
-          <li>{formatDate(SAMPLE_DATE)}</li>
+          <li className="text-price font-bold">{formatMonthlyPrice(12500, locale)}</li>
+          <li>{formatArea(15, locale)}</li>
+          <li>{formatDate(SAMPLE_DATE, locale)}</li>
         </ul>
       </Section>
 
@@ -214,7 +216,7 @@ export function DevUiShowcase() {
           <h3 className="text-h3 font-semibold">{t("cardTitle")}</h3>
           <p className="mt-1 text-meta text-black/60">{t("cardText")}</p>
           <p className="mt-2 text-price font-bold tabular-nums">
-            {formatMonthlyPrice(12500)}
+            {formatMonthlyPrice(12500, locale)}
           </p>
         </Card>
       </Section>

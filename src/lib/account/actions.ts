@@ -96,6 +96,9 @@ async function removeFolder(bucket: string, prefix: string): Promise<void> {
   if (files.length > 0) await storage.remove(files);
 }
 
+/** The word typed to confirm, in either language. Matches deletePage.confirmWord. */
+const DELETE_WORDS = ["SİL", "DELETE"];
+
 /**
  * KVKK: removes the account and personal data. Listings and profile go through
  * cascades. Conversations stay for the other person, with the sender erased, and
@@ -103,7 +106,7 @@ async function removeFolder(bucket: string, prefix: string): Promise<void> {
  */
 export async function deleteAccount(confirmation: string): Promise<{ ok: boolean }> {
   const viewer = await getViewer();
-  if (!viewer || confirmation !== "SİL") return { ok: false };
+  if (!viewer || !DELETE_WORDS.includes(confirmation)) return { ok: false };
 
   await Promise.all([
     removeFolder("listing-photos", viewer.id),

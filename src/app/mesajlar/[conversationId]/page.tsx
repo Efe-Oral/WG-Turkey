@@ -15,6 +15,7 @@ import { Card } from "@/components/ui/Card";
 import { getViewer } from "@/lib/auth/viewer";
 import { formatDateTime } from "@/lib/format";
 import { getThread } from "@/lib/messaging/queries";
+import { getAppLocale } from "@/i18n/server";
 
 type PageProps = { params: Promise<{ conversationId: string }> };
 
@@ -26,6 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ThreadPage({ params }: PageProps) {
+  const locale = await getAppLocale();
   const [{ conversationId }, viewer, t, inbox] = await Promise.all([
     params,
     getViewer(),
@@ -99,7 +101,7 @@ export default async function ThreadPage({ params }: PageProps) {
                 {message.isMine ? inbox("me") : peerName}
               </span>
               <span className="text-black/60 tabular-nums">
-                {formatDateTime(message.createdAt)}
+                {formatDateTime(message.createdAt, locale)}
               </span>
             </p>
             <p className="mt-1 break-words whitespace-pre-line">{message.body}</p>

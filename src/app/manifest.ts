@@ -4,8 +4,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "EvArkadaşıAra",
     short_name: "EvArkadaşıAra",
-    description: "Ev arkadaşı, kiralık oda ve stüdyo ilanları",
-    lang: "tr",
+    description: "Flatshares, rooms and studios in Türkiye",
+    lang: "en",
     start_url: "/",
     display: "standalone",
     background_color: "#FFFFFF",

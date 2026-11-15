@@ -71,7 +71,7 @@ export async function proxy(request: NextRequest) {
   )?.[1];
 
   if (publicNumber && (await isGone(publicNumber))) {
-    return new NextResponse("Bu ilan artık yayında değil.", {
+    return new NextResponse("Bu ilan artık yayında değil. / This listing is no longer available.", {
       status: 410,
       headers: { "content-type": "text/plain; charset=utf-8" },
     });

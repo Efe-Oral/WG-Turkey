@@ -1,6 +1,8 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { AccountMenu } from "./AccountMenu";
+import { CornerRibbon } from "./CornerRibbon";
+import { LanguageToggle } from "./LanguageToggle";
 import { Logo } from "./Logo";
 
 export function Header({ unreadCount }: { unreadCount: number }) {
@@ -8,8 +10,10 @@ export function Header({ unreadCount }: { unreadCount: number }) {
   const common = useTranslations("common");
 
   return (
-    <header className="border-b border-black/12 bg-white print:hidden">
-      <div className="mx-auto flex min-h-16 max-w-page flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2 md:px-6">
+    <header className="relative border-b border-black/12 bg-white print:hidden">
+      <CornerRibbon />
+      {/* The left padding keeps the logo clear of the ribbon until the page is wide enough. */}
+      <div className="mx-auto flex min-h-16 max-w-page flex-wrap items-center gap-x-6 gap-y-1 py-2 pr-4 pl-16 md:pr-6 md:pl-20 xl:pl-6">
         <Link
           href="/"
           aria-label={common("brand")}
@@ -36,7 +40,10 @@ export function Header({ unreadCount }: { unreadCount: number }) {
             </li>
           </ul>
         </nav>
-        <AccountMenu unreadCount={unreadCount} />
+        <div className="ml-auto flex items-center gap-3">
+          <AccountMenu unreadCount={unreadCount} />
+          <LanguageToggle />
+        </div>
       </div>
     </header>
   );

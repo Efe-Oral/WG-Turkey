@@ -39,6 +39,7 @@ import { getPendingListing, getViewerExtras } from "@/lib/listings/owner-view";
 import type { ListingDetail } from "@/lib/listings/types";
 import { absoluteUrl } from "@/lib/site";
 import { locative } from "@/lib/turkish";
+import { getAppLocale } from "@/i18n/server";
 
 type PageProps = { params: Promise<{ listing: string }> };
 
@@ -57,6 +58,7 @@ async function loadListing(param: string): Promise<ListingDetail> {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const locale = await getAppLocale();
   const { listing: param } = await params;
   const listing = await loadListing(param);
   const t = await getTranslations("detail");
@@ -65,7 +67,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: listing.title,
     district: listing.district_name,
     city: listing.province_name,
-    price: formatCurrency(listing.total_monthly),
+    price: formatCurrency(listing.total_monthly, locale),
   });
   const description = [
     listing.desc_room,
@@ -107,6 +109,7 @@ function SectionTitle({ children }: { children: string }) {
 }
 
 export default async function ListingPage({ params }: PageProps) {
+  const locale = await getAppLocale();
   const { listing: param } = await params;
   const listing = await loadListing(param);
 
@@ -170,7 +173,7 @@ export default async function ListingPage({ params }: PageProps) {
   const isRoom = listing.category === "room";
   const notSpecified = t("notSpecified");
   const money = (value: number | null) =>
-    value === null ? notSpecified : formatCurrency(value);
+    value === null ? notSpecified : formatCurrency(value, locale);
 
   const tabs = [
     { value: "room", label: t("tabRoom"), text: text.desc_room },
@@ -193,12 +196,12 @@ export default async function ListingPage({ params }: PageProps) {
   const homeLines = [
     listing.room_size_m2 && listing.household_size
       ? t("roomInFlat", {
-          size: formatArea(listing.room_size_m2),
+          size: formatArea(listing.room_size_m2, locale),
           count: listing.household_size,
         })
       : null,
     listing.flat_size_m2
-      ? t("flatSizeLine", { size: formatArea(listing.flat_size_m2) })
+      ? t("flatSizeLine", { size: formatArea(listing.flat_size_m2, locale) })
       : null,
     residents.length > 0
       ? t("residentsLine", { value: residents.join(", ") })
@@ -328,11 +331,11 @@ export default async function ListingPage({ params }: PageProps) {
             {listing.size_m2 ? (
               <span>
                 {isRoom ? t("roomSize") : t("flatSize")}:{" "}
-                <strong>{formatArea(listing.size_m2)}</strong>
+                <strong>{formatArea(listing.size_m2, locale)}</strong>
               </span>
             ) : null}
             <span>
-              {t("totalCost")}: <strong>{formatCurrency(listing.total_monthly)}</strong>
+              {t("totalCost")}: <strong>{formatCurrency(listing.total_monthly, locale)}</strong>
             </span>
           </div>
 
@@ -354,7 +357,7 @@ export default async function ListingPage({ params }: PageProps) {
             </dl>
             {responseMinutes !== null ? (
               <p className="mt-2 text-meta text-black/60">
-                {t("responseTime", { time: formatResponseTime(responseMinutes) })}
+                {t("responseTime", { time: formatResponseTime(responseMinutes, locale) })}
               </p>
             ) : null}
           </Card>
@@ -371,14 +374,14 @@ export default async function ListingPage({ params }: PageProps) {
             <Card className="p-4 tabular-nums">
               <SectionTitle>{t("availabilityTitle")}</SectionTitle>
               {listing.available_from ? (
-                <p>{t("start", { date: formatDate(listing.available_from) })}</p>
+                <p>{t("start", { date: formatDate(listing.available_from, locale) })}</p>
               ) : null}
               <p>
                 {listing.available_to
-                  ? t("end", { date: formatDate(listing.available_to) })
+                  ? t("end", { date: formatDate(listing.available_to, locale) })
                   : t("endOpen")}
               </p>
-              <p>{t("online", { time: formatDuration(listing.published_at) })}</p>
+              <p>{t("online", { time: formatDuration(listing.published_at, locale) })}</p>
             </Card>
           </div>
 
@@ -439,7 +442,7 @@ export default async function ListingPage({ params }: PageProps) {
 
           <div className="grid gap-4 text-meta sm:grid-cols-3">
             <section>
-              <h2 className="mb-1 font-semibold">{t("moreInDistrict", { place })}</h2>
+              <h2 className="mb-1 font-semibold">{t("moreInDistrict", { place, name: listing.district_name })}</h2>
               <ul>
                 {CATEGORIES.map((category) => (
                   <li key={category}>
@@ -473,7 +476,7 @@ export default async function ListingPage({ params }: PageProps) {
             </section>
             <section>
               <h2 className="mb-1 font-semibold">
-                {t("categoriesIn", { place: provincePlace })}
+                {t("categoriesIn", { place: provincePlace, name: listing.province_name })}
               </h2>
               <ul>
                 {CATEGORIES.map((category) => (

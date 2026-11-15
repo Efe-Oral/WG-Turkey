@@ -8,6 +8,7 @@ import { getMyListings, type ListingGroup } from "@/lib/account/queries";
 import { getViewer } from "@/lib/auth/viewer";
 import { formatDate } from "@/lib/format";
 import { listingPath, photoUrl } from "@/lib/listings/urls";
+import { getAppLocale } from "@/i18n/server";
 
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -19,6 +20,7 @@ const GROUPS: Record<string, ListingGroup> = {
 };
 
 export default async function MyListingsPage({ searchParams }: PageProps) {
+  const locale = await getAppLocale();
   const [params, viewer, t] = await Promise.all([
     searchParams,
     getViewer(),
@@ -107,8 +109,8 @@ export default async function MyListingsPage({ searchParams }: PageProps) {
                 </p>
                 <p className="text-meta text-black/60 tabular-nums">
                   {t("updated", {
-                    updated: formatDate(listing.updatedAt),
-                    created: formatDate(listing.createdAt),
+                    updated: formatDate(listing.updatedAt, locale),
+                    created: formatDate(listing.createdAt, locale),
                   })}
                 </p>
                 <p className="mt-auto pt-2 text-meta tabular-nums">

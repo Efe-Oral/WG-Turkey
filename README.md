@@ -5,7 +5,9 @@
 **Türkiye'de ev arkadaşı, kiralık oda ve stüdyo ilanları. Ücretsiz ve doğrudan.**
 
 A free, list-first shared-housing site for Turkey, covering all 81 provinces.<br>
-Dense, plain and fast, in the spirit of classic WG-Gesucht.
+Dense, plain and fast, in the spirit of classic WG-Gesucht. In English and Turkish.
+
+**Live demo:** <https://ev-arkadasi-ara.vercel.app> (sample listings)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
@@ -50,6 +52,11 @@ Dense, plain and fast, in the spirit of classic WG-Gesucht.
 - A moderation queue with automatic flags for low rent, scam words, contact details and reused photos
 - A metrics dashboard with seven sections and a north star: *listings rented through the platform*
 - Tools for reports, bans, business accounts and test boosts
+
+**Languages**
+
+- English by default, Turkish with the EN/TR switch at the top right. The choice is kept in a cookie, so URLs stay the same.
+- Prices, dates and Turkish grammar such as "Ankara'da" follow the chosen language. Listing text stays as its owner wrote it.
 
 > Searchers never pay, and posting is free. Paid boosts and business accounts exist only as inactive hooks.
 
@@ -167,7 +174,8 @@ npm run lighthouse -- http://localhost:3100/ankara
 ## Project layout
 
 ```text
-messages/tr.json        All Turkish UI text
+messages/en.json        All English UI text
+messages/tr.json        All Turkish UI text, with the same keys
 src/app/                Pages and API routes
 src/components/         UI, grouped by area
 src/lib/                Data access, server actions, business rules

@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/Card";
 import { formatMonthYear } from "@/lib/format";
 import type { ListingDetail } from "@/lib/listings/types";
 import { ContactActions } from "./ContactActions";
+import { useAppLocale } from "@/i18n/locale";
 
 type ContactCardProps = {
   listing: ListingDetail;
@@ -17,6 +18,7 @@ export function ContactCard({
   phoneFeatureEnabled,
   initialNote,
 }: ContactCardProps) {
+  const locale = useAppLocale();
   const t = useTranslations("detail");
   const card = useTranslations("card");
   const name = listing.owner_name ?? card("anonymous");
@@ -28,7 +30,7 @@ export function ContactCard({
         <div className="min-w-0">
           <p className="truncate font-semibold">{name}</p>
           <p className="text-meta text-black/60">
-            {t("memberSince", { date: formatMonthYear(listing.owner_member_since) })}
+            {t("memberSince", { date: formatMonthYear(listing.owner_member_since, locale) })}
           </p>
           <p className="text-meta text-black/60">{card(listing.owner_account_type)}</p>
           {listing.owner_phone_verified && phoneFeatureEnabled ? (

@@ -13,13 +13,14 @@ import {
   type DateRange,
 } from "@/lib/admin/queries";
 import { getProvinces } from "@/lib/geo";
+import { intlLocale } from "@/i18n/config";
+import { getAppLocale } from "@/i18n/server";
 
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 const DAY_MS = 86_400_000;
-const number = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 });
 
 function isoDate(time: number): string {
   return new Date(time).toISOString().slice(0, 10);
@@ -69,8 +70,6 @@ function changeBetween(current: number, previous: number | null): number | null 
   return ((current - previous) / previous) * 100;
 }
 
-const show = (value: number | null | undefined) =>
-  value === null || value === undefined ? "-" : number.format(value);
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -88,6 +87,11 @@ function KpiGrid({ children }: { children: ReactNode }) {
 }
 
 export default async function MetricsPage({ searchParams }: PageProps) {
+  const number = new Intl.NumberFormat(intlLocale(await getAppLocale()), {
+    maximumFractionDigits: 1,
+  });
+  const show = (value: number | null | undefined) =>
+    value === null || value === undefined ? "-" : number.format(value);
   const params = await searchParams;
   const { key, range } = resolveRange(params);
   const compare = params.karsilastir === "1";
