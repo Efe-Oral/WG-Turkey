@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type BrowserContext } from "@playwright/test";
 
-// The test server defaults to Turkish (see playwright.config.ts), so English is
-// chosen with the same cookie the language toggle sets.
+// The site defaults to Turkish, so English is chosen with the same cookie the
+// language toggle sets.
 async function useEnglish(context: BrowserContext) {
   await context.addCookies([
     { name: "NEXT_LOCALE", value: "en", url: "http://localhost:3100" },

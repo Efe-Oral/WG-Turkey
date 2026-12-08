@@ -19,6 +19,7 @@ export function AccountLayout({ children }: { children: ReactNode }) {
       ],
     },
     { href: "/hesabim/favoriler", label: t("favorites") },
+    { href: "/hesabim/alarmlar", label: t("alerts") },
     {
       href: "/hesabim/profil",
       label: t("profile"),

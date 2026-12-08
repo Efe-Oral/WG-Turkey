@@ -5,7 +5,7 @@
 **Türkiye'de ev arkadaşı, kiralık oda ve stüdyo ilanları. Ücretsiz ve doğrudan.**
 
 A free, list-first shared-housing site for Turkey, covering all 81 provinces.<br>
-Dense, plain and fast, in the spirit of classic WG-Gesucht. In English and Turkish.
+Dense, plain and fast, in the spirit of classic WG-Gesucht. In Turkish and English.
 
 **Live demo:** <https://ev-arkadasi-ara.vercel.app> (sample listings)
 
@@ -39,6 +39,7 @@ Dense, plain and fast, in the spirit of classic WG-Gesucht. In English and Turki
 - Browse and read listings without an account
 - Message listers through the site, with a safety briefing the first time and a warning on words like "kapora"
 - Save favorites and private notes
+- Save a search and get new matching listings by email every morning
 
 **For people listing**
 
@@ -55,7 +56,7 @@ Dense, plain and fast, in the spirit of classic WG-Gesucht. In English and Turki
 
 **Languages**
 
-- English by default, Turkish with the EN/TR switch at the top right. The choice is kept in a cookie, so URLs stay the same.
+- Turkish by default, English with the EN/TR switch at the top right. The choice is kept in a cookie, so URLs stay the same.
 - Prices, dates and Turkish grammar such as "Ankara'da" follow the chosen language. Listing text stays as its owner wrote it.
 
 > Searchers never pay, and posting is free. Paid boosts and business accounts exist only as inactive hooks.
@@ -133,7 +134,7 @@ npx supabase db push
 
 - **Reference data:** 81 provinces and 973 districts ship in a migration. Names come from [turkiye-api](https://github.com/ubeydeozdmr/turkiye-api) (MIT) and district coordinates from Wikidata (CC0). `scripts/generate-geo-seed.mjs` rebuilds it.
 - **Fake data:** `npm run seed` creates 5 users, 40 Ankara listings and 60 days of events. It refuses to run unless `SEED_TARGET_REF` names the project in `.env.local`, so it cannot reach production by accident.
-- **Nightly jobs:** `pg_cron` expires old listings and computes metrics at 00:30 Istanbul time. `vercel.json` schedules the expiry warning emails.
+- **Nightly jobs:** `pg_cron` expires old listings and computes metrics at 00:30 Istanbul time. `vercel.json` schedules the expiry warning emails and the morning search alert emails.
 
 ## Quality checks
 
@@ -196,6 +197,7 @@ docs/decisions.md       Decisions on top of the brief
 | Google OAuth | "Google ile devam et" | `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED` |
 | Cloudflare Turnstile | Bot protection | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` |
 | Umami or Plausible | Web analytics | `NEXT_PUBLIC_ANALYTICS_*` |
+| Contact address | The email shown on /iletisim | `NEXT_PUBLIC_CONTACT_EMAIL` |
 | Supabase production project | A clean database with backups | The Supabase variables |
 
 After connecting Resend as custom SMTP in Supabase, uncomment the template blocks in `supabase/config.toml` and run `npx supabase config push`.

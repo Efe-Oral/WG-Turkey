@@ -9,10 +9,10 @@ export function isAppLocale(value: unknown): value is AppLocale {
   return LOCALES.includes(value as AppLocale);
 }
 
-/** English unless DEFAULT_LOCALE says otherwise. The smoke tests run in Turkish. */
+/** Turkish unless DEFAULT_LOCALE says otherwise: the site serves Türkiye. */
 export function defaultLocale(): AppLocale {
   const configured = process.env.DEFAULT_LOCALE;
-  return isAppLocale(configured) ? configured : "en";
+  return isAppLocale(configured) ? configured : "tr";
 }
 
 /** The Intl locale for numbers and dates: day-first dates in both languages. */

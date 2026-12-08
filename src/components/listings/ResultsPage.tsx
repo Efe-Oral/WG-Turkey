@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDistricts, getProvinceBySlug, getProvinces, type Province } from "@/lib/geo";
+import { getDistricts, getProvinces } from "@/lib/geo";
 import { formatCurrency } from "@/lib/format";
 import {
   CATEGORIES,
-  categoryFromSlug,
   PAGE_SIZE,
   SORT_OPTIONS,
   type ListingCategory,
@@ -16,7 +15,6 @@ import {
   buildResultsHref,
   buildResultsPath,
   hasQueryFilters,
-  parseFilters,
   type SearchFilters,
 } from "@/lib/listings/filters";
 import { countProvinceListings, searchListings } from "@/lib/listings/search";
@@ -33,64 +31,23 @@ import { SortSelect } from "./SortSelect";
 import { EmptyCityLink } from "./EmptyCityLink";
 import { RecordResults } from "./RecordResults";
 import { getAppLocale } from "@/i18n/server";
+import {
+  resolveResultsRoute,
+  type ResolvedRoute,
+  type ResultsParams,
+  type ResultsSearchParams,
+} from "@/lib/listings/route";
 
-export type ResultsParams = {
-  il: string;
-  segment?: string;
-  ilce?: string;
-  kategori?: string;
-};
+export type { ResultsParams, ResultsSearchParams } from "@/lib/listings/route";
 
-export type ResultsSearchParams = Record<string, string | string[] | undefined>;
-
-type ResolvedRoute = {
-  province: Province;
-  filters: SearchFilters;
-  placeName: string;
-};
-
-/** Turns route params into a province and filters, or a 404. */
+/** The results route, or a 404 for an unknown place. */
 async function resolveRoute(
   params: ResultsParams,
   searchParams: ResultsSearchParams,
 ): Promise<ResolvedRoute> {
-  const province = await getProvinceBySlug(params.il);
-  if (!province) notFound();
-
-  const districts = await getDistricts(province.id);
-  const known = (slug: string) => districts.find((item) => item.slug === slug);
-
-  let pathCategory: ListingCategory | undefined;
-  let pathDistrict: string | undefined;
-
-  if (params.segment) {
-    // A category wins: the seed generator guarantees no district shares its slug.
-    pathCategory = categoryFromSlug(params.segment);
-    if (!pathCategory) {
-      if (!known(params.segment)) notFound();
-      pathDistrict = params.segment;
-    }
-  }
-
-  if (params.ilce) {
-    pathCategory = params.kategori ? categoryFromSlug(params.kategori) : undefined;
-    if (!pathCategory || !known(params.ilce)) notFound();
-    pathDistrict = params.ilce;
-  }
-
-  const filters = parseFilters(searchParams, {
-    category: pathCategory,
-    district: pathDistrict,
-  });
-
-  const selected = filters.districts.map(known).filter((item) => item !== undefined);
-  filters.districts = selected.map((item) => item.slug);
-
-  return {
-    province,
-    filters,
-    placeName: selected.length === 1 ? selected[0]!.name : province.name,
-  };
+  const resolved = await resolveResultsRoute(params, searchParams);
+  if (!resolved) notFound();
+  return resolved;
 }
 
 export async function buildResultsMetadata(
@@ -251,7 +208,11 @@ export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
       />
 
       <div className="mt-4 flex flex-col-reverse gap-6 md:flex-row">
-        <ResultsSidebar cities={cities} currentCity={province.slug} />
+        <ResultsSidebar
+          cities={cities}
+          currentCity={province.slug}
+          search={{ href: searchKey, label: heading }}
+        />
 
         <div className="min-w-0 flex-1">
           <h1 className="text-h1 font-semibold">{heading}</h1>

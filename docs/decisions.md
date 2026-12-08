@@ -23,10 +23,17 @@
 
 ## Languages
 
-- **English is the default; Turkish is one click away.** Added so the site can be shown internationally. The choice lives in the `NEXT_LOCALE` cookie, not the URL, so existing Turkish URLs keep working. `DEFAULT_LOCALE` changes the default.
+- **Turkish is the default; English is one click away.** English was the default briefly for an international demo, and went back to Turkish for the Ankara launch. The choice lives in the `NEXT_LOCALE` cookie, not the URL, so existing Turkish URLs keep working. `DEFAULT_LOCALE` changes the default.
 - **Emails stay Turkish.** They go to people using the Turkish market.
 - **Province SEO text is shown only in Turkish,** because it is stored in Turkish.
 - **"WG Turkey" on the homepage** names the site for German-speaking visitors: WG is short for Wohngemeinschaft, a flatshare. It sits tilted beside the search box on wide screens, above it on narrow ones, and its pulse stops for people who turn off animations.
+
+## Search alerts
+
+- **A saved search emails once a morning,** listing what was published since the last email, at most 10 with a link to the rest. No new listings means no email.
+- **Up to 10 alerts per person.** Saving the same search twice keeps one.
+- **The unsubscribe link needs a click,** not just a visit, because mail scanners open links.
+- **The window moves only after delivery,** so nothing is lost while email is not connected.
 
 ## Navigation
 

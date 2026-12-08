@@ -227,7 +227,6 @@
     "numberButton": "Find",
     "numberNotFound": "No listing found with this number.",
     "otherCities": "Other cities",
-    "alertsSoon": "Get new listings by email (coming soon)",
     "popularDistricts": "Popular districts",
     "paginationLabel": "Pages",
     "previousPage": "Previous page",
@@ -616,7 +615,8 @@
     "login": "Login details",
     "privacy": "Privacy",
     "deleteAccount": "Delete account",
-    "templates": "My message templates"
+    "templates": "My message templates",
+    "alerts": "My search alerts"
   },
   "myListings": {
     "title": "My listings",
@@ -901,7 +901,8 @@
     "aboutTitle": "About us",
     "aboutText": "EvArkadaşıAra is a free listings site that connects people looking for flatshares, rooms for rent and studios in Türkiye directly.",
     "contactTitle": "Contact",
-    "contactText": "Our contact address for questions, ideas and feedback will be here soon."
+    "contactText": "Our contact address for questions, ideas and feedback will be here soon.",
+    "contactWrite": "Write to us with questions, ideas and feedback:"
   },
   "safetyPage": {
     "metaTitle": "Safety tips | EvArkadaşıAra",
@@ -1012,5 +1013,25 @@
     "avatarNameTwo": "İpek Şahin",
     "emptyText": "No listings match these criteria.",
     "emptyAction": "Clear filters"
+  },
+  "alerts": {
+    "title": "Never miss a new listing",
+    "text": "Get new listings matching this search by email every morning.",
+    "save": "Create alert",
+    "saved": "Alert created.",
+    "manage": "Manage your alerts",
+    "limit": "You can have up to 10 alerts. Delete one to add another.",
+    "failed": "The alert could not be created. Please try again.",
+    "pageTitle": "My search alerts",
+    "pageIntro": "When new listings match your saved searches, we email you every morning.",
+    "empty": "You have no alerts yet. Add one with \"Create alert\" on any listings page.",
+    "created": "Created: {date}",
+    "delete": "Delete",
+    "deleteFailed": "Could not delete. Please try again.",
+    "offTitle": "Turn off search alert",
+    "offQuestion": "Do you want to stop getting emails for this search?",
+    "offButton": "Turn off alert",
+    "offDone": "Alert turned off. You will no longer get emails for this search.",
+    "offFailed": "This link is invalid or the alert is already off."
   }
 }

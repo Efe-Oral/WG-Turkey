@@ -1,16 +1,18 @@
-import { Bell } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { FavoritesCard } from "./FavoritesCard";
 import { NumberSearch } from "./NumberSearch";
+import { SaveSearchCard } from "./SaveSearchCard";
 
 type ResultsSidebarProps = {
   cities: { name: string; slug: string }[];
   currentCity: string;
+  /** The current search, for saving it as an email alert. */
+  search: { href: string; label: string };
 };
 
-export function ResultsSidebar({ cities, currentCity }: ResultsSidebarProps) {
+export function ResultsSidebar({ cities, currentCity, search }: ResultsSidebarProps) {
   const t = useTranslations("search");
 
   return (
@@ -24,10 +26,7 @@ export function ResultsSidebar({ cities, currentCity }: ResultsSidebarProps) {
         <NumberSearch />
       </Card>
 
-      <Card aria-disabled="true" className="flex gap-2 p-3 text-meta text-black/60">
-        <Bell aria-hidden="true" size={16} className="mt-0.5 shrink-0" />
-        {t("alertsSoon")}
-      </Card>
+      <SaveSearchCard href={search.href} label={search.label} />
 
       <Card className="p-3">
         <h2 className="mb-2 text-body font-semibold">{t("otherCities")}</h2>

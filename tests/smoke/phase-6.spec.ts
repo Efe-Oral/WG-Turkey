@@ -60,7 +60,7 @@ test.describe("share and install", () => {
     expect(image.headers()["content-type"]).toContain("image/png");
 
     const manifest = await request.get("/manifest.webmanifest");
-    expect((await manifest.json()).lang).toBe("en");
+    expect((await manifest.json()).lang).toBe("tr");
 
     expect((await request.get("/icon-192.png")).status()).toBe(200);
   });

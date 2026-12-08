@@ -42,6 +42,7 @@ const PUBLIC_CLIENT_NAMESPACES = [
   "card",
   "detail",
   "report",
+  "alerts",
 ] as const;
 
 async function getFavoriteIds(): Promise<string[]> {

@@ -226,7 +226,6 @@
     "numberButton": "Bul",
     "numberNotFound": "Bu numarayla ilan bulunamadı.",
     "otherCities": "Diğer şehirler",
-    "alertsSoon": "Yeni ilanları e-postayla al (yakında)",
     "popularDistricts": "Popüler ilçeler",
     "paginationLabel": "Sayfalar",
     "previousPage": "Önceki sayfa",
@@ -616,7 +615,8 @@
     "login": "Giriş bilgileri",
     "privacy": "Gizlilik",
     "deleteAccount": "Hesabı sil",
-    "templates": "Mesaj şablonlarım"
+    "templates": "Mesaj şablonlarım",
+    "alerts": "Arama alarmlarım"
   },
   "myListings": {
     "title": "İlanlarım",
@@ -901,7 +901,8 @@
     "aboutTitle": "Hakkımızda",
     "aboutText": "EvArkadaşıAra, Türkiye'de ev arkadaşı, kiralık oda ve stüdyo arayanları doğrudan buluşturan ücretsiz bir ilan sitesidir.",
     "contactTitle": "İletişim",
-    "contactText": "Soru, öneri ve geri bildirimlerin için iletişim adresimiz yakında burada olacak."
+    "contactText": "Soru, öneri ve geri bildirimlerin için iletişim adresimiz yakında burada olacak.",
+    "contactWrite": "Soru, öneri ve geri bildirimlerin için bize yaz:"
   },
   "safetyPage": {
     "metaTitle": "Güvenlik ipuçları | EvArkadaşıAra",
@@ -1012,5 +1013,25 @@
     "avatarNameTwo": "İpek Şahin",
     "emptyText": "Bu kriterlere uygun ilan yok.",
     "emptyAction": "Filtreleri temizle"
+  },
+  "alerts": {
+    "title": "Yeni ilanları kaçırma",
+    "text": "Bu aramaya uyan yeni ilanları her sabah e-postayla al.",
+    "save": "Alarm kur",
+    "saved": "Alarm kuruldu.",
+    "manage": "Alarmlarını yönet",
+    "limit": "En fazla 10 alarm kurabilirsin. Yenisi için birini sil.",
+    "failed": "Alarm kurulamadı. Tekrar dene.",
+    "pageTitle": "Arama alarmlarım",
+    "pageIntro": "Kayıtlı aramalarına yeni ilan eklenince her sabah e-posta gönderiyoruz.",
+    "empty": "Henüz alarmın yok. Bir ilan listesinde \"Alarm kur\" ile ekleyebilirsin.",
+    "created": "Kuruldu: {date}",
+    "delete": "Sil",
+    "deleteFailed": "Silinemedi. Tekrar dene.",
+    "offTitle": "Arama alarmını kapat",
+    "offQuestion": "Bu arama için e-posta almayı bırakmak istiyor musun?",
+    "offButton": "Alarmı kapat",
+    "offDone": "Alarm kapatıldı. Bu arama için artık e-posta almayacaksın.",
+    "offFailed": "Bu bağlantı geçersiz veya alarm zaten kapatılmış."
   }
 }

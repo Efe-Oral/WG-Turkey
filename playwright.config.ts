@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { TEST_CRON_SECRET } from "./tests/helpers/constants";
 
 const PORT = 3100;
 
@@ -21,8 +22,8 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     timeout: 180_000,
     reuseExistingServer: !process.env.CI,
-    // The site defaults to English. The phase tests check Turkish text, and
-    // i18n.spec.ts covers English with the language cookie.
-    env: { ENABLE_DEV_UI: "true", DEFAULT_LOCALE: "tr" },
+    // The phase tests check Turkish text; i18n.spec.ts covers English with
+    // the language cookie.
+    env: { ENABLE_DEV_UI: "true", DEFAULT_LOCALE: "tr", CRON_SECRET: TEST_CRON_SECRET },
   },
 });
