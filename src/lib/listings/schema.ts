@@ -5,7 +5,7 @@ import { COMMUTE_MODES } from "./constants";
 export type ListingFormValues = {
   title: string;
   category: "room" | "studio" | "flat";
-  rental_term: "open_ended" | "fixed";
+  rental_term: "open_ended" | "fixed" | "sublet";
   province_id: string;
   district_id: string;
   neighborhood: string;
@@ -56,6 +56,7 @@ export type ListingFormValues = {
   flooring: string;
   amenities: string[];
   show_phone: boolean;
+  sublet_permission: boolean;
 };
 
 export const EMPTY_FORM: ListingFormValues = {
@@ -112,6 +113,7 @@ export const EMPTY_FORM: ListingFormValues = {
   flooring: "",
   amenities: [],
   show_phone: false,
+  sublet_permission: false,
 };
 
 const blankToNull = (value: unknown) =>
@@ -138,7 +140,7 @@ const tags = z.array(z.string().max(40)).max(30);
 export const listingRowSchema = z.object({
   title: z.string().trim().max(80),
   category: z.enum(["room", "studio", "flat"]),
-  rental_term: z.enum(["open_ended", "fixed"]),
+  rental_term: z.enum(["open_ended", "fixed", "sublet"]),
   province_id: uuid,
   district_id: uuid,
   neighborhood: text(120),
@@ -189,6 +191,7 @@ export const listingRowSchema = z.object({
   flooring: text(20),
   amenities: tags,
   show_phone: z.boolean(),
+  sublet_permission: z.boolean(),
 })
   // The commute note only makes sense whole, so a half-filled one is dropped.
   .transform((row) =>
@@ -233,7 +236,11 @@ export function checkPublishable(
   need("available_from", row.available_from);
   need("rent", row.rent);
 
-  if (row.rental_term === "fixed") {
+  if (row.rental_term === "sublet" && !row.sublet_permission) {
+    errors.push({ field: "sublet_permission", code: "subletPermission" });
+  }
+
+  if (row.rental_term === "fixed" || row.rental_term === "sublet") {
     need("available_to", row.available_to);
     if (
       row.available_from &&

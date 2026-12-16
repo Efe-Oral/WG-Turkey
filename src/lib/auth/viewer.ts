@@ -20,6 +20,7 @@ export type ViewerProfile = {
   safety_ack_at: string | null;
   kvkk_consent_at: string | null;
   email_notifications: boolean;
+  application_message: string | null;
   banned_at: string | null;
   created_at: string;
 };

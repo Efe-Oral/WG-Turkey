@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { Luggage } from "lucide-react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { TrackOnce } from "@/components/analytics/Trackers";
@@ -279,6 +280,17 @@ export default async function ListingPage({ params }: PageProps) {
           <ResultNavigation publicNumber={listing.public_number} />
 
           <h1 className="text-h1 font-semibold">{listing.title}</h1>
+          {listing.rental_term === "sublet" &&
+          listing.available_from &&
+          listing.available_to ? (
+            <p className="-mt-2 inline-flex items-center gap-2 self-start rounded-pill bg-cyan px-3 py-1 text-meta font-semibold tabular-nums">
+              <Luggage aria-hidden="true" size={16} />
+              {t("subletBadge", {
+                from: formatDate(listing.available_from, locale),
+                to: formatDate(listing.available_to, locale),
+              })}
+            </p>
+          ) : null}
 
           <Gallery
             listingId={listing.id}

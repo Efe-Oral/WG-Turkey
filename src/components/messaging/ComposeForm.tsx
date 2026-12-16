@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { useCallback, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Turnstile } from "@/components/ui/Turnstile";
@@ -17,12 +18,15 @@ type ComposeFormProps = {
   publicNumber: number;
   safetyAcknowledged: boolean;
   templates: { id: string; name: string; body: string }[];
+  /** The sender's standard introduction, shown in grey until used. */
+  applicationMessage: string | null;
 };
 
 export function ComposeForm({
   publicNumber,
   safetyAcknowledged,
   templates,
+  applicationMessage,
 }: ComposeFormProps) {
   const t = useTranslations("compose");
   const errors = useTranslations("messageErrors");
@@ -109,11 +113,33 @@ export function ComposeForm({
           rows={12}
           maxLength={MAX_MESSAGE}
           value={body}
+          placeholder={applicationMessage ?? undefined}
           onChange={(event) => setBody(event.target.value)}
+          onKeyDown={(event) => {
+            // Tab takes the grey text, like an editor suggestion.
+            if (event.key === "Tab" && !event.shiftKey && !body && applicationMessage) {
+              event.preventDefault();
+              setBody(applicationMessage);
+            }
+          }}
           aria-invalid={error ? true : undefined}
           className="rounded-input border border-black/20 bg-white p-3 text-body font-normal"
         />
       </label>
+
+      {applicationMessage && !body ? (
+        <div className="-mt-1 flex flex-wrap items-center gap-2 text-meta">
+          <Button compact variant="secondary" onClick={() => setBody(applicationMessage)}>
+            {t("useApplication")}
+          </Button>
+          <span className="text-black/60">{t("useApplicationHint")}</span>
+        </div>
+      ) : !applicationMessage ? (
+        <p className="-mt-1 text-meta text-black/60">
+          {t("noApplication")}{" "}
+          <Link href="/hesabim/sablonlar">{t("writeApplication")}</Link>
+        </p>
+      ) : null}
 
       {error ? (
         <p role="alert" className="text-meta text-error">

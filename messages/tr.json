@@ -64,7 +64,8 @@
     },
     "term": {
       "open_ended": "Süresiz",
-      "fixed": "Süreli"
+      "fixed": "Süreli",
+      "sublet": "Alt kiralama"
     },
     "houseType": {
       "student": "Öğrenci evi",
@@ -368,7 +369,8 @@
     "campusWalk": "{km} · yürüyerek ~{minutes} dk",
     "campusNote": "Mesafeler kuş uçuşu, yürüme süreleri tahminidir.",
     "commuteLine": "{campus}: {minutes} dk, {mode}",
-    "commuteByOwner": "ilan sahibine göre"
+    "commuteByOwner": "ilan sahibine göre",
+    "subletBadge": "Alt kiralama: {from} - {to}"
   },
   "home": {
     "searchTitle": "Türkiye'de ev arkadaşı, oda ve stüdyo ilanları",
@@ -529,13 +531,16 @@
       "tooManyResidents": "Sakin sayısı, boş oda hariç ev kişi sayısını geçemez.",
       "tooFewWords": "Yayınlamak için toplamda en az 30 kelime yaz.",
       "tooFewPhotos": "Yayınlamak için en az 3 fotoğraf ekle.",
-      "phoneRequired": "Yayınlamadan önce telefon numaranı doğrula."
+      "phoneRequired": "Yayınlamadan önce telefon numaranı doğrula.",
+      "subletPermission": "Alt kiralama için ev sahibinin izni gerekir (TBK 322)."
     },
     "commuteTitle": "Kampüse ulaşım (isteğe bağlı)",
     "commuteHelp": "Öğrenciler için: evden bir kampüse nasıl ve kaç dakikada gidiliyor?",
     "commuteCampus": "Kampüs",
     "commuteMode": "Ulaşım",
-    "commuteMin": "Süre (dk)"
+    "commuteMin": "Süre (dk)",
+    "subletHelp": "Odanı bir süreliğine, örneğin yaz tatilinde, başkasına kiraya veriyorsun. Başlangıç ve bitiş tarihi gir.",
+    "subletPermission": "Ev sahibim bu alt kiralamaya izin verdi."
   },
   "published": {
     "title": "İlanın alındı",
@@ -580,7 +585,11 @@
     "templateChoose": "Şablon seç",
     "viewListing": "İlana git",
     "loginRequired": "Mesaj göndermek için giriş yapmalısın.",
-    "ownListing": "Kendi ilanına mesaj gönderemezsin."
+    "ownListing": "Kendi ilanına mesaj gönderemezsin.",
+    "useApplication": "Başvuru mesajımı kullan",
+    "useApplicationHint": "ya da Tab tuşuna bas, sonra düzenle.",
+    "noApplication": "Her ilanda yeniden yazmamak için bir başvuru mesajı kaydedebilirsin.",
+    "writeApplication": "Başvuru mesajı yaz"
   },
   "messageErrors": {
     "auth": "Mesaj göndermek için giriş yapmalısın.",
@@ -773,7 +782,15 @@
   "templatesPage": {
     "title": "Mesaj şablonlarım",
     "empty": "Henüz şablonun yok. Mesaj yazarken \"Şablon olarak kaydet\" ile ekleyebilirsin.",
-    "delete": "Sil"
+    "delete": "Sil",
+    "applicationTitle": "Başvuru mesajım",
+    "applicationIntro": "Kendini kısaca tanıt: kimsin, ne okuyorsun ya da ne iş yapıyorsun, nasıl bir ev arkadaşısın. Bir ilan sahibine yazarken bu metin mesaj kutusunda gri olarak hazır bekler.",
+    "applicationLabel": "Başvuru mesajı",
+    "applicationPlaceholder": "Merhaba, ben Deniz. ODTÜ'de mühendislik okuyorum, düzenli ve sakin biriyim...",
+    "applicationSave": "Kaydet",
+    "applicationSaved": "Başvuru mesajın kaydedildi.",
+    "applicationFailed": "Kaydedilemedi. Tekrar dene.",
+    "otherTemplates": "Diğer şablonlar"
   },
   "favoritesPage": {
     "title": "Favoriler",
@@ -1069,5 +1086,36 @@
     "offButton": "Alarmı kapat",
     "offDone": "Alarm kapatıldı. Bu arama için artık e-posta almayacaksın.",
     "offFailed": "Bu bağlantı geçersiz veya alarm zaten kapatılmış."
+  },
+  "board": {
+    "hint": "İlanları sütunlar arasında sürükleyip bırak. Sütunları kendin oluştur, istediğin gibi adlandır.",
+    "inbox": "Yeni kaydedilenler",
+    "inboxEmpty": "Kalbe bastığın ilanlar buraya gelir.",
+    "dropHere": "Bir ilanı buraya sürükle.",
+    "newColumn": "Yeni sütun",
+    "newColumnPlaceholder": "Yeni sütun adı",
+    "addColumn": "Sütun ekle",
+    "columnName": "Sütun adı",
+    "saveName": "Adı kaydet",
+    "rename": "{column} sütununu yeniden adlandır",
+    "deleteColumn": "{column} sütununu sil",
+    "suggestions": "Öneriler:",
+    "suggestLiked": "Beğendim",
+    "suggestMessaged": "Mesaj attım",
+    "suggestViewing": "Görüşme ayarlandı",
+    "suggestNo": "Olmadı",
+    "unavailable": "Artık yayında değil",
+    "unread": "{count} yeni mesaj",
+    "conversation": "Mesajlaşmayı aç",
+    "remove": "{title} ilanını favorilerden çıkar",
+    "columnLimit": "En fazla {max} sütun oluşturabilirsin.",
+    "columnFailed": "Sütun kaydedilemedi. Tekrar dene.",
+    "moveFailed": "Taşıma kaydedilemedi. Sayfayı yenileyip tekrar dene.",
+    "removeFailed": "İlan çıkarılamadı. Tekrar dene.",
+    "dragInstructions": "Bir ilanı taşımak için boşluk tuşuna bas, ok tuşlarıyla sütun değiştir, yerleştirmek için tekrar boşluğa bas. Vazgeçmek için Escape.",
+    "announceStart": "{title} seçildi.",
+    "announceOver": "{title}, {column} sütununda.",
+    "announceEnd": "{title}, {column} sütununa bırakıldı.",
+    "announceCancel": "Taşıma iptal edildi."
   }
 }

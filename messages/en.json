@@ -64,7 +64,8 @@
     },
     "term": {
       "open_ended": "Open-ended",
-      "fixed": "Fixed term"
+      "fixed": "Fixed term",
+      "sublet": "Sublet"
     },
     "houseType": {
       "student": "Student flatshare",
@@ -368,7 +369,8 @@
     "campusWalk": "{km} · ~{minutes} min walk",
     "campusNote": "Straight-line distances; walking times are estimates.",
     "commuteLine": "{campus}: {minutes} min {mode}",
-    "commuteByOwner": "according to the owner"
+    "commuteByOwner": "according to the owner",
+    "subletBadge": "Sublet: {from} - {to}"
   },
   "home": {
     "searchTitle": "Flatshares, rooms and studios in Türkiye",
@@ -529,13 +531,16 @@
       "tooManyResidents": "Residents cannot exceed the household size minus the free room.",
       "tooFewWords": "Write at least 30 words in total to publish.",
       "tooFewPhotos": "Add at least 3 photos to publish.",
-      "phoneRequired": "Verify your phone number before publishing."
+      "phoneRequired": "Verify your phone number before publishing.",
+      "subletPermission": "Subletting needs the landlord's permission (Turkish Code of Obligations, Art. 322)."
     },
     "commuteTitle": "Getting to campus (optional)",
     "commuteHelp": "For students: how do you get from here to a campus, and how long does it take?",
     "commuteCampus": "Campus",
     "commuteMode": "Transport",
-    "commuteMin": "Time (min)"
+    "commuteMin": "Time (min)",
+    "subletHelp": "You let your room for a while, for example over the summer break. Enter a start and an end date.",
+    "subletPermission": "My landlord has agreed to this sublet."
   },
   "published": {
     "title": "We got your listing",
@@ -580,7 +585,11 @@
     "templateChoose": "Choose a template",
     "viewListing": "Go to listing",
     "loginRequired": "You need to log in to send a message.",
-    "ownListing": "You cannot message your own listing."
+    "ownListing": "You cannot message your own listing.",
+    "useApplication": "Use my application message",
+    "useApplicationHint": "or press Tab, then edit it.",
+    "noApplication": "Save an application message so you do not have to write it again for every listing.",
+    "writeApplication": "Write an application message"
   },
   "messageErrors": {
     "auth": "You need to log in to send a message.",
@@ -773,7 +782,15 @@
   "templatesPage": {
     "title": "My message templates",
     "empty": "You have no templates yet. Add one with \"Save as template\" while writing a message.",
-    "delete": "Delete"
+    "delete": "Delete",
+    "applicationTitle": "My application message",
+    "applicationIntro": "Introduce yourself briefly: who you are, what you study or do, and what kind of flatmate you are. When you write to an owner, this text waits in grey in the message box.",
+    "applicationLabel": "Application message",
+    "applicationPlaceholder": "Hi, I am Deniz. I study engineering at METU, I am tidy and quiet...",
+    "applicationSave": "Save",
+    "applicationSaved": "Your application message was saved.",
+    "applicationFailed": "Could not save. Please try again.",
+    "otherTemplates": "Other templates"
   },
   "favoritesPage": {
     "title": "Favourites",
@@ -1069,5 +1086,36 @@
     "offButton": "Turn off alert",
     "offDone": "Alert turned off. You will no longer get emails for this search.",
     "offFailed": "This link is invalid or the alert is already off."
+  },
+  "board": {
+    "hint": "Drag listings between columns. Create your own columns and name them however you like.",
+    "inbox": "Newly saved",
+    "inboxEmpty": "Listings you heart land here.",
+    "dropHere": "Drag a listing here.",
+    "newColumn": "New column",
+    "newColumnPlaceholder": "New column name",
+    "addColumn": "Add column",
+    "columnName": "Column name",
+    "saveName": "Save name",
+    "rename": "Rename the {column} column",
+    "deleteColumn": "Delete the {column} column",
+    "suggestions": "Suggestions:",
+    "suggestLiked": "Liked",
+    "suggestMessaged": "Messaged",
+    "suggestViewing": "Viewing booked",
+    "suggestNo": "Not for me",
+    "unavailable": "No longer listed",
+    "unread": "{count, plural, one {# new message} other {# new messages}}",
+    "conversation": "Open conversation",
+    "remove": "Remove {title} from favorites",
+    "columnLimit": "You can create up to {max} columns.",
+    "columnFailed": "The column could not be saved. Please try again.",
+    "moveFailed": "The move could not be saved. Reload the page and try again.",
+    "removeFailed": "The listing could not be removed. Please try again.",
+    "dragInstructions": "To move a listing, press space, change columns with the arrow keys, and press space again to drop it. Press Escape to cancel.",
+    "announceStart": "Picked up {title}.",
+    "announceOver": "{title} is over the {column} column.",
+    "announceEnd": "{title} was dropped in the {column} column.",
+    "announceCancel": "Move cancelled."
   }
 }

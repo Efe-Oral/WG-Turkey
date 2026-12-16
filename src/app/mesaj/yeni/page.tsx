@@ -75,6 +75,7 @@ export default async function ComposePage({ searchParams }: PageProps) {
         publicNumber={listing.public_number}
         safetyAcknowledged={Boolean(viewer.profile.safety_ack_at)}
         templates={templates}
+        applicationMessage={viewer.profile.application_message}
       />
     </div>
   );

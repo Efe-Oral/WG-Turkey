@@ -63,6 +63,24 @@ export async function updateEmailNotifications(
   return { ok: !error };
 }
 
+/** The reusable introduction shown in grey when writing to an owner. */
+export async function updateApplicationMessage(
+  message: string,
+): Promise<{ ok: boolean }> {
+  const viewer = await getActiveViewer();
+  const text = typeof message === "string" ? message.trim() : "";
+  if (!viewer || text.length > 3000) return { ok: false };
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("profiles")
+    .update({ application_message: text || null })
+    .eq("id", viewer.id);
+
+  revalidatePath("/hesabim/sablonlar");
+  return { ok: !error };
+}
+
 export async function updateAvatar(path: string): Promise<{ ok: boolean }> {
   const viewer = await getActiveViewer();
   if (!viewer || !path.startsWith(`${viewer.id}/`) || path.includes("..")) {

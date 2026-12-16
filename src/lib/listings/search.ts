@@ -52,6 +52,7 @@ const SUMMARY_COLUMNS = [
   "internet_type",
   "amenities",
   "wanted_gender",
+  "rental_term",
 ].join(", ");
 
 /** The most a map shows at once; past this, filters narrow it down. */

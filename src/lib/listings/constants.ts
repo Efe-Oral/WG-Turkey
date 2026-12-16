@@ -16,7 +16,7 @@ export function categoryFromSlug(slug: string): ListingCategory | undefined {
   return CATEGORIES.find((category) => CATEGORY_SLUGS[category] === slug);
 }
 
-export const RENTAL_TERMS = ["open_ended", "fixed"] as const;
+export const RENTAL_TERMS = ["open_ended", "fixed", "sublet"] as const;
 export type RentalTerm = (typeof RENTAL_TERMS)[number];
 
 export const HOUSEHOLD_TYPES = [

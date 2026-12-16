@@ -29,6 +29,7 @@ export type ListingSummary = {
   owner_avatar_url: string | null;
   owner_account_type: "private" | "business";
   owner_phone_verified: boolean;
+  rental_term: RentalTerm;
   public_lat: number | null;
   public_lng: number | null;
   utilities_included: boolean;
@@ -44,7 +45,6 @@ export type ListingSummary = {
 export type ListingDetail = ListingSummary & {
   owner_id: string;
   status: "active" | "paused" | "rented";
-  rental_term: RentalTerm;
   province_id: string;
   district_id: string;
   building_type: string | null;

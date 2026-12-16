@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { BadgeCheck, GraduationCap, ImageOff, Users } from "lucide-react";
+import { BadgeCheck, GraduationCap, ImageOff, Luggage, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
@@ -88,6 +88,12 @@ export function ListingCard({ listing, priority = false }: ListingCardProps) {
           <span className="rounded-pill bg-white px-2 py-0.5 text-small font-medium">
             {t(listing.owner_account_type)}
           </span>
+          {listing.rental_term === "sublet" ? (
+            <span className="inline-flex items-center gap-1 rounded-pill bg-white px-2 py-0.5 text-small font-medium">
+              <Luggage aria-hidden="true" size={13} />
+              {enums("term.sublet")}
+            </span>
+          ) : null}
           {listing.is_boosted ? (
             <span className="rounded-pill bg-cyan px-2 py-0.5 text-small font-medium">
               {t("boosted")}

@@ -34,6 +34,7 @@ import { formatCurrency } from "@/lib/format";
 import {
   COMMUTE_MODES,
   EXTRA_HOUSEHOLD_TYPES,
+  RENTAL_TERMS,
   FLOORS,
   HOUSEHOLD_TYPES,
   ROOM_LAYOUTS,
@@ -479,7 +480,7 @@ export function ListingForm({
             <fieldset>
               <legend className="mb-1 text-meta font-semibold">{t("term")} *</legend>
               <div className="flex flex-wrap gap-x-5 gap-y-2">
-                {(["open_ended", "fixed"] as const).map((term) => (
+                {RENTAL_TERMS.map((term) => (
                   <Radio
                     key={term}
                     value={term}
@@ -488,6 +489,18 @@ export function ListingForm({
                   />
                 ))}
               </div>
+              {values.rental_term === "sublet" ? (
+                <div className="mt-3 flex flex-col gap-1">
+                  <p className="text-meta text-black/60">{t("subletHelp")}</p>
+                  <Checkbox
+                    label={t("subletPermission")}
+                    {...register("sublet_permission")}
+                  />
+                  {fieldError("sublet_permission") ? (
+                    <p className="text-meta text-error">{fieldError("sublet_permission")}</p>
+                  ) : null}
+                </div>
+              ) : null}
             </fieldset>
           </div>
         </Section>
@@ -559,7 +572,7 @@ export function ListingForm({
               </button>
             </div>
             <TextInput
-              label={`${t("availableTo")}${values.rental_term === "fixed" ? " *" : ""}`}
+              label={`${t("availableTo")}${values.rental_term !== "open_ended" ? " *" : ""}`}
               type="date"
               error={fieldError("available_to")}
               {...register("available_to")}
