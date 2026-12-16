@@ -410,7 +410,7 @@
     "invalidEmail": "Enter a valid email address.",
     "sendFailed": "The code could not be sent. Please try again shortly.",
     "codeLabel": "Enter the 6-digit code from your email",
-    "spamHint": "If the code has not arrived, check your spam folder. You can also log in with the link in the email.",
+    "spamHint": "If the email has not arrived, check your spam folder. Always use the link in the newest email. If the email shows a 6-digit code, you can also enter it below.",
     "verify": "Verify",
     "invalidCode": "The code is wrong or has expired.",
     "resend": "Send the code again",
@@ -425,7 +425,8 @@
     "saveFailed": "Could not save. Please try again.",
     "finish": "Finish",
     "login": "Log in",
-    "tooManyAttempts": "Too many attempts. Please try again in a few minutes."
+    "tooManyAttempts": "Too many attempts. Please try again in a few minutes.",
+    "linkFirst": "We sent a login link to your email. Click it in this browser and you are logged in automatically."
   },
   "form": {
     "loginRequired": "You need to log in to post a listing.",

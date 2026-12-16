@@ -212,6 +212,10 @@ export function AuthModal({
 
       {activeStep === "code" ? (
         <form onSubmit={onCodeSubmit} className="flex flex-col gap-3">
+          {/* Supabase's built-in mailer only sends a link; codes need our own SMTP. */}
+          <p role="status" className="font-medium">
+            {t("linkFirst")}
+          </p>
           <TextInput
             label={t("codeLabel")}
             inputMode="numeric"

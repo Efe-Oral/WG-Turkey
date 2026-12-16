@@ -410,7 +410,7 @@
     "invalidEmail": "Geçerli bir e-posta adresi gir.",
     "sendFailed": "Kod gönderilemedi. Biraz sonra tekrar dene.",
     "codeLabel": "E-postana gelen 6 haneli kodu gir",
-    "spamHint": "Kod gelmediyse spam klasörüne bak. E-postadaki bağlantıya tıklayarak da giriş yapabilirsin.",
+    "spamHint": "E-posta gelmediyse spam klasörüne bak. Hep en son gelen e-postadaki bağlantıyı kullan. E-postada 6 haneli bir kod varsa aşağıya da yazabilirsin.",
     "verify": "Doğrula",
     "invalidCode": "Kod hatalı veya süresi dolmuş.",
     "resend": "Kodu tekrar gönder",
@@ -425,7 +425,8 @@
     "saveFailed": "Kaydedilemedi. Tekrar dene.",
     "finish": "Tamamla",
     "login": "Giriş yap",
-    "tooManyAttempts": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene."
+    "tooManyAttempts": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene.",
+    "linkFirst": "E-postana bir giriş bağlantısı gönderdik. Bağlantıya bu tarayıcıda tıkla, giriş otomatik tamamlanır."
   },
   "form": {
     "loginRequired": "İlan vermek için giriş yapmalısın.",
