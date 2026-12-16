@@ -86,3 +86,29 @@ export type CommuteMode = (typeof COMMUTE_MODES)[number];
 /** Choices for the "near my campus" filter, in kilometres. */
 export const CAMPUS_DISTANCES = [1, 2, 3, 5, 10] as const;
 export const DEFAULT_CAMPUS_KM = 3;
+
+/** Ticks in the form's "Diğer" features list. */
+export const AMENITIES = [
+  "washing_machine",
+  "dishwasher",
+  "balcony",
+  "elevator",
+  "parking",
+  "garden",
+  "terrace",
+  "pets_allowed",
+  "accessible",
+  "air_conditioning",
+  "internet_included",
+] as const;
+
+/** Languages spoken in the flat. */
+export const LANGUAGES = ["tr", "en", "de", "fr", "ar", "ru"] as const;
+
+export const BUILDING_TYPES = ["apartment", "complex", "detached", "residence"] as const;
+export const BUILDING_AGES = ["0-5", "5-10", "10-20", "20+"] as const;
+export const HEATING_TYPES = ["combi", "central", "stove", "ac", "underfloor"] as const;
+export const FLOORING_TYPES = ["laminate", "parquet", "ceramic", "carpet"] as const;
+export const INTERNET_TYPES = ["fiber", "adsl", "none"] as const;
+export const INTERNET_SPEEDS = ["25", "50", "100", "1000"] as const;
+export const BATHROOM_FEATURES = ["tub", "shower", "private"] as const;

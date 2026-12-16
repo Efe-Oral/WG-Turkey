@@ -32,14 +32,18 @@ import { TextInput } from "@/components/ui/TextInput";
 import { Toggle } from "@/components/ui/Toggle";
 import { formatCurrency } from "@/lib/format";
 import {
+  AMENITIES,
   COMMUTE_MODES,
   EXTRA_HOUSEHOLD_TYPES,
+  LANGUAGES,
   RENTAL_TERMS,
   FLOORS,
   HOUSEHOLD_TYPES,
   ROOM_LAYOUTS,
 } from "@/lib/listings/constants";
 import { publishListing, saveListing } from "@/lib/listings/mutations";
+import type { PasteResult } from "@/lib/proxy/paste";
+import { PasteHelper } from "@/components/admin/PasteHelper";
 import {
   checkPublishable,
   computeTotal,
@@ -74,21 +78,6 @@ const DESCRIPTION_TABS = [
   { field: "desc_other", label: "tabOther" },
 ] as const;
 
-const AMENITIES = [
-  "washing_machine",
-  "dishwasher",
-  "balcony",
-  "elevator",
-  "parking",
-  "garden",
-  "terrace",
-  "pets_allowed",
-  "accessible",
-  "air_conditioning",
-  "internet_included",
-];
-
-const LANGUAGES = ["tr", "en", "de", "fr", "ar", "ru"];
 
 type Option = { value: string; label: string };
 
@@ -166,6 +155,8 @@ type ListingFormProps = {
   showPhoneOption: boolean;
   /** For the optional commute note ("ODTÜ: 15 min by metro"). */
   campuses: { id: string; name: string; province_id: string }[];
+  /** Set when an admin fills in the listing for a consenting owner. */
+  onBehalf?: { doneHref: string };
 };
 
 export function ListingForm({
@@ -177,6 +168,7 @@ export function ListingForm({
   isLive,
   showPhoneOption,
   campuses,
+  onBehalf,
 }: ListingFormProps) {
   const locale = useAppLocale();
   const t = useTranslations("form");
@@ -335,7 +327,9 @@ export function ListingForm({
 
     if (result.ok) {
       router.push(
-        `/ilan-ver/tamamlandi?ilan=${result.publicNumber}&durum=${result.status}`,
+        onBehalf
+          ? `${onBehalf.doneHref}?yayinlandi=${result.publicNumber}`
+          : `/ilan-ver/tamamlandi?ilan=${result.publicNumber}&durum=${result.status}`,
       );
     } else if (result.errors.length > 0) {
       showErrors(result.errors);
@@ -365,6 +359,26 @@ export function ListingForm({
       checked ? [...current, item] : current.filter((entry) => entry !== item),
       { shouldDirty: true },
     );
+  };
+
+  /** Fills the form from Claude's answer. Returns false if the district is unknown. */
+  const applyPaste = (result: PasteResult): boolean => {
+    for (const [key, value] of Object.entries(result.values)) {
+      setValue(key as keyof ListingFormValues, value as never, { shouldDirty: true });
+    }
+    if (
+      result.values.household_types?.some((type) =>
+        (EXTRA_HOUSEHOLD_TYPES as readonly string[]).includes(type),
+      )
+    ) {
+      setMoreTypes(true);
+    }
+    if (!result.district) return true;
+
+    const wanted = result.district.toLocaleLowerCase("tr");
+    const match = districts.find((item) => item.name.toLocaleLowerCase("tr") === wanted);
+    if (match) setValue("district_id", match.id, { shouldDirty: true });
+    return Boolean(match);
   };
 
   const selectedCity = cities.find((city) => city.id === provinceId);
@@ -436,6 +450,8 @@ export function ListingForm({
         <h1 className="text-h1 font-semibold">
           {initialListingId ? t("editTitle") : t("pageTitle")}
         </h1>
+
+        {onBehalf ? <PasteHelper onApply={applyPaste} /> : null}
 
         <Section id="baslangic" title={t("sectionStart")}>
           <div className="flex flex-col gap-4">

@@ -58,6 +58,7 @@ Dense, plain and fast, in the spirit of classic WG-Gesucht. In Turkish and Engli
 - A moderation queue with automatic flags for low rent, scam words, contact details and reused photos
 - A metrics dashboard with seven sections and a north star: *listings rented through the platform*
 - Tools for reports, bans, business accounts and test boosts
+- "Sahibi adına ilan": enter a consenting owner's listing for them, with a paste helper that turns their text into form fields through your own claude.ai chat (no API cost)
 
 **Languages**
 

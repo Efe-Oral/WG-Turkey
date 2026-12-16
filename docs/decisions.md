@@ -45,6 +45,16 @@
 - **Campus coordinates come from OpenStreetMap** and live in the `campuses` table, so fixing one is a data change.
 - **The map shows up to 500 matches** as dots at the public point; previews are built with DOM calls, so titles cannot inject markup.
 
+## Posting on behalf of owners
+
+- **The listing belongs to the owner from the start.** The admin types the owner's email; the site finds or creates that account and the draft is theirs, so messages reach the real person and they can take over by logging in with the same email.
+- **The owner's email is required.** No phone-only listings: they would show a number instead of "Mesaj gönder" and the owner would never join.
+- **No "added by the team" label.** The consent record (channel, date, optional note) lives in `proxy_listings`, only visible to admins.
+- **Admin-entered listings go live at once,** skipping the first-listing review, since the admin has read them.
+- **Photos move into the owner's storage folder** after upload, so deleting the owner's account removes them.
+- **The paste helper never calls an API.** It copies a prompt with the owner's text for the admin to paste into claude.ai and reads the JSON answer back, dropping anything that is not a known field or value. A Claude Pro plan includes no API credits, so this keeps the cost at zero. Switching to the API later would cost well under a cent per listing.
+- **The "your listing is live" email goes out when Resend is connected;** until then the admin copies the same text into WhatsApp or Instagram.
+
 ## Search alerts
 
 - **A saved search emails once a morning,** listing what was published since the last email, at most 10 with a link to the rest. No new listings means no email.

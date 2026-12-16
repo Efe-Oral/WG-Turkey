@@ -940,7 +940,8 @@
     "boost": "Feature for 7 days",
     "unboost": "Stop featuring",
     "listingsOf": "Listings",
-    "failed": "That did not work."
+    "failed": "That did not work.",
+    "proxy": "Post on behalf"
   },
   "legal": {
     "draftNote": "DRAFT: legal review required",
@@ -1119,5 +1120,72 @@
     "announceEnd": "{title} was dropped in the {column} column.",
     "announceCancel": "Move cancelled.",
     "move": "Move {title}"
+  },
+  "proxy": {
+    "title": "Post on behalf",
+    "intro": "Enter listings for real owners who agreed to it. The listing belongs to the owner's account and messages go straight to them.",
+    "newTitle": "New listing",
+    "ownerEmail": "Owner's email",
+    "ownerFirstName": "Owner's first name",
+    "consentChannel": "Where they agreed",
+    "consentOn": "Date of consent",
+    "consentNote": "Note (optional)",
+    "consentNotePlaceholder": "E.g. their post in the ODTÜ flatmates group",
+    "consentConfirm": "The owner agreed to have the listing published on EvArkadaşıAra and sent me the text and photos themselves.",
+    "start": "Start filling in the listing",
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "email": "Email",
+      "phone": "Phone",
+      "in_person": "In person",
+      "other": "Other"
+    },
+    "errors": {
+      "invalid": "Check the details. The consent date can't be in the future.",
+      "ownEmail": "You can't use your own email address for an owner.",
+      "banned": "The account with this email is banned.",
+      "failed": "Couldn't create the listing. Try again."
+    },
+    "listTitle": "Entered listings",
+    "empty": "No listings entered on behalf of owners yet.",
+    "untitled": "Untitled draft",
+    "status": {
+      "draft": "Draft",
+      "pending_review": "Pending review",
+      "active": "Live",
+      "paused": "Paused",
+      "rented": "Rented",
+      "deleted": "Deleted"
+    },
+    "ownerActive": "owner has logged in",
+    "ownerNotYet": "owner hasn't logged in yet",
+    "consentSummary": "Consent: {channel}, {date}",
+    "notified": "email sent",
+    "edit": "Edit",
+    "continue": "Continue filling in",
+    "copyNotice": "Copy message for owner",
+    "noticeCopied": "Message copied. You can send it via WhatsApp or Instagram.",
+    "resendEmail": "Send email",
+    "emailSent": "Email sent.",
+    "emailNotSent": "Email couldn't be sent (email service not set up yet). Copy the message and send it.",
+    "publishedBanner": "The listing is live. Now let the owner know.",
+    "back": "Listings on behalf",
+    "actingFor": "You're filling this in for {name} ({email}).",
+    "helperTitle": "Fill from text",
+    "step1": "Paste the owner's text below and press “Copy for Claude”.",
+    "step2": "Paste it into Claude and send:",
+    "step3": "Paste Claude's answer into the box below, press “Apply to form” and check every field.",
+    "ownerText": "Owner's text",
+    "copyForClaude": "Copy for Claude",
+    "copied": "Copied. Now paste it into claude.ai.",
+    "copyFailed": "Couldn't copy. The browser didn't allow clipboard access.",
+    "claudeAnswer": "Claude's answer",
+    "applyToForm": "Apply to form",
+    "answerUnreadable": "Couldn't read the answer. Make sure you pasted Claude's whole reply.",
+    "applied": "{count, plural, one {# field} other {# fields}} filled in. Please check them.",
+    "districtMissing": "District “{name}” wasn't found, choose it by hand.",
+    "photosNote": "Add the photos and the map location in the form by hand."
   }
 }

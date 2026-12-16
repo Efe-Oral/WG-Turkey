@@ -20,6 +20,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     { href: "/admin/moderasyon", label: t("moderation") },
     { href: "/admin/sikayetler", label: t("reports") },
     { href: "/admin/kullanicilar", label: t("users") },
+    { href: "/admin/sahibi-adina", label: t("proxy") },
   ];
 
   return (

@@ -940,7 +940,8 @@
     "boost": "7 gün öne çıkar",
     "unboost": "Öne çıkarmayı kaldır",
     "listingsOf": "İlanları",
-    "failed": "İşlem yapılamadı."
+    "failed": "İşlem yapılamadı.",
+    "proxy": "Sahibi adına"
   },
   "legal": {
     "draftNote": "TASLAK: Hukuki inceleme gerekli",
@@ -1119,5 +1120,72 @@
     "announceEnd": "{title}, {column} sütununa bırakıldı.",
     "announceCancel": "Taşıma iptal edildi.",
     "move": "{title} ilanını taşı"
+  },
+  "proxy": {
+    "title": "Sahibi adına ilan",
+    "intro": "Onay veren gerçek ilan sahiplerinin ilanlarını onlar adına gir. İlan sahibinin hesabına ait olur, mesajlar doğrudan ona gider.",
+    "newTitle": "Yeni ilan",
+    "ownerEmail": "İlan sahibinin e-postası",
+    "ownerFirstName": "İlan sahibinin adı",
+    "consentChannel": "Onay nereden geldi",
+    "consentOn": "Onay tarihi",
+    "consentNote": "Not (isteğe bağlı)",
+    "consentNotePlaceholder": "Örn. ODTÜ Ev Arkadaşı grubundaki ilanı",
+    "consentConfirm": "İlan sahibi ilanının EvArkadaşıAra'da yayınlanmasını kabul etti ve metin ile fotoğrafları bana kendisi gönderdi.",
+    "start": "İlanı doldurmaya başla",
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "in_person": "Yüz yüze",
+      "other": "Diğer"
+    },
+    "errors": {
+      "invalid": "Bilgileri kontrol et. Onay tarihi bugünden sonra olamaz.",
+      "ownEmail": "Kendi e-posta adresinle sahibi adına ilan açamazsın.",
+      "banned": "Bu e-posta adresinin hesabı engellenmiş.",
+      "failed": "İlan açılamadı. Tekrar dene."
+    },
+    "listTitle": "Girilen ilanlar",
+    "empty": "Henüz sahibi adına ilan girilmedi.",
+    "untitled": "Başlıksız taslak",
+    "status": {
+      "draft": "Taslak",
+      "pending_review": "Onay bekliyor",
+      "active": "Yayında",
+      "paused": "Durduruldu",
+      "rented": "Kiralandı",
+      "deleted": "Silindi"
+    },
+    "ownerActive": "sahibi giriş yaptı",
+    "ownerNotYet": "sahibi henüz giriş yapmadı",
+    "consentSummary": "Onay: {channel}, {date}",
+    "notified": "e-posta gönderildi",
+    "edit": "Düzenle",
+    "continue": "Doldurmaya devam et",
+    "copyNotice": "Sahibine mesajı kopyala",
+    "noticeCopied": "Mesaj kopyalandı. WhatsApp veya Instagram'dan gönderebilirsin.",
+    "resendEmail": "E-postayı gönder",
+    "emailSent": "E-posta gönderildi.",
+    "emailNotSent": "E-posta gönderilemedi (e-posta servisi henüz ayarlı değil). Mesajı kopyalayıp gönder.",
+    "publishedBanner": "İlan yayında. Şimdi sahibine haber ver.",
+    "back": "Sahibi adına ilanlar",
+    "actingFor": "{name} ({email}) adına dolduruyorsun.",
+    "helperTitle": "Metinden doldur",
+    "step1": "İlan sahibinin metnini aşağıya yapıştır ve “Claude için kopyala”ya bas.",
+    "step2": "Kopyalananı Claude'a yapıştır ve gönder:",
+    "step3": "Claude'un cevabını alttaki kutuya yapıştır, “Forma uygula”ya bas ve her alanı kontrol et.",
+    "ownerText": "İlan sahibinin metni",
+    "copyForClaude": "Claude için kopyala",
+    "copied": "Kopyalandı. Şimdi claude.ai'ye yapıştır.",
+    "copyFailed": "Kopyalanamadı. Tarayıcı panoya erişime izin vermedi.",
+    "claudeAnswer": "Claude'un cevabı",
+    "applyToForm": "Forma uygula",
+    "answerUnreadable": "Cevap okunamadı. Claude'un cevabının tamamını yapıştırdığından emin ol.",
+    "applied": "{count, plural, one {# alan} other {# alan}} dolduruldu. Lütfen kontrol et.",
+    "districtMissing": "“{name}” ilçesi bulunamadı, ilçeyi elle seç.",
+    "photosNote": "Fotoğrafları ve konumu formda elle eklemen gerekiyor."
   }
 }

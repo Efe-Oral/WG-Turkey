@@ -2,7 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { getActiveViewer } from "@/lib/auth/viewer";
+import { getActiveViewer, type Viewer } from "@/lib/auth/viewer";
+import { isProxyListing, notifyProxyOwner } from "@/lib/proxy/owner";
 import { isPhoneVerificationEnabled } from "@/lib/features";
 import { logEvent } from "@/lib/events/log";
 import { slugify } from "@/lib/slug";
@@ -31,10 +32,13 @@ type OwnedListing = {
   published_at: string | null;
 };
 
-/** The listing, only if it belongs to the viewer and still exists. */
+/**
+ * The listing, only if it still exists and the viewer may edit it: the owner,
+ * or an admin who entered it on the owner's behalf.
+ */
 async function getOwnedListing(
   listingId: string,
-  ownerId: string,
+  viewer: Viewer,
 ): Promise<OwnedListing | null> {
   if (!idSchema.safeParse(listingId).success) return null;
 
@@ -42,11 +46,14 @@ async function getOwnedListing(
     .from("listings")
     .select("id, public_number, status, owner_id, published_at")
     .eq("id", listingId)
-    .eq("owner_id", ownerId)
     .neq("status", "deleted")
     .maybeSingle();
+  if (!data) return null;
+  if (data.owner_id === viewer.id) return data;
 
-  return data;
+  const actsForOwner =
+    viewer.profile.role === "admin" && (await isProxyListing(data.id));
+  return actsForOwner ? data : null;
 }
 
 function withDerivedFields(row: ListingRow) {
@@ -79,7 +86,7 @@ export async function saveListing(
   const row = withDerivedFields(parsed.data);
 
   if (listingId) {
-    const listing = await getOwnedListing(listingId, viewer.id);
+    const listing = await getOwnedListing(listingId, viewer);
     if (!listing) return { ok: false };
 
     const { error } = await db.from("listings").update(row).eq("id", listing.id);
@@ -89,7 +96,7 @@ export async function saveListing(
     if (listing.status === "active") {
       const flags = await computeModerationFlags({
         id: listing.id,
-        owner_id: viewer.id,
+        owner_id: listing.owner_id,
         district_id: row.district_id,
         rent: row.rent,
         texts: [row.desc_room, row.desc_location, row.desc_household, row.desc_other],
@@ -124,7 +131,12 @@ export async function saveListing(
 }
 
 export type PublishResult =
-  | { ok: true; publicNumber: number; status: "active" | "pending_review" }
+  | {
+      ok: true;
+      publicNumber: number;
+      status: "active" | "pending_review";
+      onBehalf: boolean;
+    }
   | { ok: false; errors: PublishError[] };
 
 export async function publishListing(
@@ -134,8 +146,13 @@ export async function publishListing(
   const viewer = await getActiveViewer();
   if (!viewer) return { ok: false, errors: [] };
 
+  const owned = await getOwnedListing(listingId, viewer);
+  if (!owned) return { ok: false, errors: [] };
+  // An admin publishing a consenting owner's listing has already reviewed it.
+  const onBehalf = owned.owner_id !== viewer.id;
+
   const phoneEnabled = isPhoneVerificationEnabled();
-  if (phoneEnabled && !viewer.profile.phone_verified_at) {
+  if (!onBehalf && phoneEnabled && !viewer.profile.phone_verified_at) {
     return { ok: false, errors: [{ field: "title", code: "phoneRequired" }] };
   }
 
@@ -156,7 +173,7 @@ export async function publishListing(
 
   const flags = await computeModerationFlags({
     id: listing.id,
-    owner_id: viewer.id,
+    owner_id: listing.owner_id,
     district_id: listing.district_id,
     rent: listing.rent,
     texts: [
@@ -171,20 +188,21 @@ export async function publishListing(
   const { count: previous } = await db
     .from("listings")
     .select("id", { count: "exact", head: true })
-    .eq("owner_id", viewer.id)
+    .eq("owner_id", listing.owner_id)
     .neq("id", listing.id)
     .not("published_at", "is", null);
 
   const isFirstListing = (previous ?? 0) === 0;
   const status =
-    isFirstListing || flags.length > 0 ? "pending_review" : "active";
+    onBehalf || (!isFirstListing && flags.length === 0) ? "active" : "pending_review";
   const now = new Date().toISOString();
 
   const { error } = await db
     .from("listings")
     .update({
       status,
-      moderation_flags: flags,
+      moderation_flags: onBehalf ? [] : flags,
+      ...(onBehalf ? { reviewed_by: viewer.id, reviewed_at: now } : {}),
       published_at: now,
       last_bumped_at: now,
       quality_score: computeQualityScore(
@@ -192,7 +210,7 @@ export async function publishListing(
           ...listing,
           photoCount: listing.photo_count,
           wordCount: listing.word_count,
-          phoneVerified: Boolean(viewer.profile.phone_verified_at),
+          phoneVerified: !onBehalf && Boolean(viewer.profile.phone_verified_at),
         },
         phoneEnabled,
       ),
@@ -203,7 +221,7 @@ export async function publishListing(
 
   await logEvent({
     name: "listing_submitted",
-    userId: viewer.id,
+    userId: listing.owner_id,
     listingId: listing.id,
     provinceId: listing.province_id,
     districtId: listing.district_id,
@@ -212,16 +230,18 @@ export async function publishListing(
   if (status === "active") {
     await logEvent({
       name: "listing_published",
-      userId: viewer.id,
+      userId: listing.owner_id,
       listingId: listing.id,
       provinceId: listing.province_id,
       districtId: listing.district_id,
     });
   }
 
+  if (onBehalf) await notifyProxyOwner(listing.id);
+
   revalidatePath("/[il]", "page");
 
-  return { ok: true, publicNumber: listing.public_number, status };
+  return { ok: true, publicNumber: listing.public_number, status, onBehalf };
 }
 
 export type PhotoResult =
@@ -236,7 +256,7 @@ export async function addPhoto(
   const viewer = await getActiveViewer();
   if (!viewer) return { ok: false };
 
-  const listing = await getOwnedListing(listingId, viewer.id);
+  const listing = await getOwnedListing(listingId, viewer);
   const expectedPrefix = `${viewer.id}/${listingId}/`;
   if (!listing || !path.startsWith(expectedPrefix) || path.includes("..")) {
     return { ok: false };
@@ -266,6 +286,15 @@ export async function addPhoto(
         contentType: "image/webp",
         upsert: true,
       });
+    }
+
+    // Photos an admin uploads for an owner move into the owner's folder, so
+    // deleting the owner's account later removes them too.
+    if (listing.owner_id !== viewer.id) {
+      const ownerPath = `${listing.owner_id}/${listingId}/${path.slice(expectedPrefix.length)}`;
+      const { error: moveError } = await storage.move(path, ownerPath);
+      if (moveError) throw moveError;
+      path = ownerPath;
     }
 
     const { default: sharp } = await import("sharp");
@@ -299,7 +328,7 @@ export async function removePhoto(
   photoId: string,
 ): Promise<{ ok: boolean }> {
   const viewer = await getActiveViewer();
-  if (!viewer || !(await getOwnedListing(listingId, viewer.id))) {
+  if (!viewer || !(await getOwnedListing(listingId, viewer))) {
     return { ok: false };
   }
 
@@ -323,7 +352,7 @@ export async function reorderPhotos(
   photoIds: string[],
 ): Promise<{ ok: boolean }> {
   const viewer = await getActiveViewer();
-  if (!viewer || !(await getOwnedListing(listingId, viewer.id))) {
+  if (!viewer || !(await getOwnedListing(listingId, viewer))) {
     return { ok: false };
   }
 

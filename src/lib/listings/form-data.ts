@@ -34,16 +34,42 @@ export async function getEditableListing(
   publicNumber: number,
   viewer: Viewer,
 ): Promise<EditableListing | null> {
+  return loadEditable(publicNumber, viewer.id);
+}
+
+/**
+ * A listing an admin entered for its owner. The admin layout checks the role;
+ * this only returns listings that have a consent record.
+ */
+export async function getProxyEditableListing(
+  publicNumber: number,
+): Promise<EditableListing | null> {
+  return loadEditable(publicNumber, null);
+}
+
+async function loadEditable(
+  publicNumber: number,
+  ownerId: string | null,
+): Promise<EditableListing | null> {
   const db = createAdminClient();
 
-  const { data: row } = await db
+  let query = db
     .from("listings")
     .select("*")
     .eq("public_number", publicNumber)
-    .eq("owner_id", viewer.id)
-    .neq("status", "deleted")
-    .maybeSingle();
+    .neq("status", "deleted");
+  if (ownerId) query = query.eq("owner_id", ownerId);
+
+  const { data: row } = await query.maybeSingle();
   if (!row) return null;
+
+  if (!ownerId) {
+    const { count } = await db
+      .from("proxy_listings")
+      .select("listing_id", { count: "exact", head: true })
+      .eq("listing_id", row.id);
+    if (!count) return null;
+  }
 
   const { data: photos } = await db
     .from("listing_photos")
