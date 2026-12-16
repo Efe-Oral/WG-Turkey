@@ -295,10 +295,17 @@ test.describe("homepage", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: "Ev arkadaşı, kiralık oda ve stüdyo bul",
+        name: "Kampüsüne yakın oda bul",
       }),
     ).toBeVisible();
-    await expect(page.getByRole("link", { name: /Hemen ara/ })).toHaveCount(3);
+    // Campus stops lead to the "near my campus" search.
+    const stops = page.getByRole("navigation", { name: /Kampüse göre ara/ }).getByRole("link");
+    await expect(stops).toHaveCount(10);
+    await stops.filter({ hasText: "ODTÜ" }).click();
+    await expect(page).toHaveURL(/\/ankara\?kampus=odtu/);
+    await page.goBack();
+    await expect(page.getByRole("heading", { name: "Yeni ilanlar" })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Türe göre ilanlar" }).getByRole("link")).toHaveCount(3);
     await expect(
       page.getByRole("heading", { name: "Nasıl çalışır?" }),
     ).toBeVisible();

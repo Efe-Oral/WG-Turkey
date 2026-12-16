@@ -98,13 +98,13 @@ test.describe("/dev/ui", () => {
     await expect(page.getByText("01.12.2026")).toBeVisible();
   });
 
-  test("uses Inter and tabular numbers", async ({ page }) => {
+  test("uses Schibsted Grotesk and tabular numbers", async ({ page }) => {
     await page.goto("/dev/ui");
 
     const fontFamily = await page
       .locator("body")
       .evaluate((body) => getComputedStyle(body).fontFamily);
-    expect(fontFamily).toContain("Inter");
+    expect(fontFamily).toContain("Schibsted Grotesk");
 
     await expect(page.getByText("12.500 TL / ay").first()).toHaveCSS(
       "font-variant-numeric",

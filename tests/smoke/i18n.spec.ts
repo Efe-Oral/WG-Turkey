@@ -16,7 +16,7 @@ test.describe("languages", () => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Find a flatshare, a room or a studio",
+      "Find a room near your campus",
     );
 
     await page.goto("/ankara");
@@ -57,10 +57,11 @@ test.describe("languages", () => {
     await expect(name).toBeVisible();
     await expect(name).toHaveCSS("animation-name", "breathe");
 
-    // It stays inside the cyan area and off the search box.
-    const box = await name.boundingBox();
-    const search = await page.getByRole("search").or(page.locator("form")).first().boundingBox();
-    expect(box && search && box.x + box.width <= search.x + 1).toBeTruthy();
+    // It stays inside the cyan area, above the headline and off it.
+    const box = (await name.boundingBox())!;
+    const heading = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(heading.y + 4);
+    expect(box.x).toBeGreaterThanOrEqual(0);
   });
 
   test("English homepage and results have no axe violations", async ({ page, context }) => {

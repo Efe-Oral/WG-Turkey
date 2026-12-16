@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
-import { Inter } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { PageViewTracker } from "@/components/analytics/Trackers";
 import { WebAnalytics } from "@/components/analytics/WebAnalytics";
@@ -15,9 +15,10 @@ import { getAppLocale } from "@/i18n/server";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
+// Drawn for news sites full of numbers and short labels, like listing pages.
+const sans = Schibsted_Grotesk({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-inter",
+  variable: "--font-schibsted",
   display: "swap",
 });
 
@@ -79,7 +80,7 @@ export default async function RootLayout({
     : [[], 0];
 
   return (
-    <html lang={locale} className={inter.variable}>
+    <html lang={locale} className={sans.variable}>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider messages={publicMessages}>
           <AuthProvider viewer={clientViewer} favoriteIds={favoriteIds}>

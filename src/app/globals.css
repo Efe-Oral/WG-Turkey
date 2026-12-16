@@ -8,12 +8,14 @@
   --color-graphite: #484848;
   --color-black: #000000;
   --color-white: #ffffff;
+  /* A cool grey for panels, so they sit apart from white cards. */
+  --color-mist: #eef2f3;
   --color-error: #c62828;
   --color-valid: #2e7d32;
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
 
   --text-body: 15px;
   --text-body--line-height: 1.5;
@@ -21,12 +23,15 @@
   --text-meta--line-height: 1.4;
   --text-small: 12px;
   --text-small--line-height: 1.4;
-  --text-h1: 26px;
-  --text-h1--line-height: 1.25;
-  --text-h2: 20px;
-  --text-h2--line-height: 1.3;
-  --text-h3: 17px;
-  --text-h3--line-height: 1.35;
+  --text-h1: 28px;
+  --text-h1--line-height: 1.2;
+  --text-h2: 22px;
+  --text-h2--line-height: 1.25;
+  --text-h3: 18px;
+  --text-h3--line-height: 1.3;
+  /* Only the homepage headline uses it. */
+  --text-display: 40px;
+  --text-display--line-height: 1.05;
   --text-price: 18px;
   --text-price--line-height: 1.3;
 
@@ -93,6 +98,12 @@
 
 /* Popover panels take focus when they open. The highlighted row shows the
    position, so the panel itself keeps its normal shadow. */
+/* On the cyan band the cyan ring disappears, so the outline gets thicker. */
+.on-cyan :focus-visible {
+  outline-width: 2px;
+  box-shadow: none;
+}
+
 [role="menu"]:focus-visible,
 [role="listbox"]:focus-visible {
   outline: none;
