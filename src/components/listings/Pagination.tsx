@@ -38,7 +38,7 @@ export function Pagination({ page, totalPages, hrefFor }: PaginationProps) {
 
   return (
     <nav aria-label={t("paginationLabel")} className="mt-6">
-      <ul className="flex flex-wrap items-center justify-center gap-1 tabular-nums">
+      <ul className="flex flex-wrap items-center justify-center gap-1">
         {page > 1 ? (
           <li>
             <Link

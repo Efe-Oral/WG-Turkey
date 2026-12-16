@@ -100,7 +100,7 @@ export default async function ThreadPage({ params }: PageProps) {
               <span className="font-semibold">
                 {message.isMine ? inbox("me") : peerName}
               </span>
-              <span className="text-black/60 tabular-nums">
+              <span className="text-black/60">
                 {formatDateTime(message.createdAt, locale)}
               </span>
             </p>

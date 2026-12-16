@@ -59,7 +59,7 @@ export function MultiSelect({
         {value.length > 0 ? (
           <span
             title={selectedLabel}
-            className="absolute -top-2 -right-1 flex size-5 items-center justify-center rounded-pill bg-graphite text-small font-semibold text-white tabular-nums"
+            className="absolute -top-2 -right-1 flex size-5 items-center justify-center rounded-pill bg-graphite text-small font-semibold text-white"
           >
             {value.length}
           </span>

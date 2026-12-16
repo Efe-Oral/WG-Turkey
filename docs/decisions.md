@@ -80,6 +80,13 @@
 
 - The focus ring is cyan plus a thin black outline, because cyan alone is 1.52:1 on white.
 - Input borders use `black/20%` as section 3.4 says, even though the tint list in section 3.1 only names `black/12%`.
+- **Redesign pass (Dec 2026), homepage first.** Cyan, graphite and black stay; one cool grey (`mist`, #EEF2F3) is added for panels. Schibsted Grotesk replaces Inter, with a clearer size scale and a 40 px display size for the homepage headline only.
+- **The homepage opens with campuses, not cities,** drawn as stops on a metro-style line from west to east. Each stop shows how many live listings are within 3 km (the same rule as the campus filter) and opens that search. The city search stays below it.
+- **The homepage shows real listings** (the four newest) instead of three identical category cards, and "Nasıl çalışır" keeps numbers because it is a real sequence.
+- On the cyan band the focus outline is 2 px black, since a cyan ring would not show.
+- **Proportional figures, except in admin tables.** Schibsted Grotesk's tabular figures give the dot and comma a full digit width, so "24.500" and "1,1 km" looked spaced out. Only the admin data tables keep tabular figures, where numbers line up in columns.
+- **Result cards show facts in columns** (size, available from, flatmates) instead of a line joined with dots, and have no shadow. The "Bireysel" badge is gone because nearly every listing had it; only "İşletme", "Alt kiralama" and "Öne çıkan" are marked.
+- **On phones the extra filters fold behind a "Filtreler" button** that shows how many are set, so the first results appear without scrolling past a dozen fields.
 
 ## Login
 

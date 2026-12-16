@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search, SlidersHorizontal } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import {
@@ -80,6 +80,10 @@ function Field({
 const fieldInputClasses =
   "h-10 w-full rounded-pill border border-black/20 bg-white px-4 text-body";
 
+/** Not counted on the phone filter button: the white search card shows these,
+    and the campus distance belongs to the campus filter. */
+const NOT_COUNTED = new Set(["categories", "terms", "minSize", "maxRent", "sort", "page", "campusKm"]);
+
 export function SearchControls({
   cities,
   districts,
@@ -96,6 +100,8 @@ export function SearchControls({
   const [draft, setDraft] = useState(filters);
   const [syncedFilters, setSyncedFilters] = useState(filters);
   const [expanded, setExpanded] = useState(false);
+  // Phones show the results first; the extra filters open on request.
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Back and forward change the URL without this form, so follow it here.
@@ -131,6 +137,12 @@ export function SearchControls({
   };
 
   const anyOption = { value: ANY, label: t("any") };
+
+  const activeExtras = Object.entries(draft).filter(
+    ([key, value]) =>
+      !NOT_COUNTED.has(key) &&
+      (Array.isArray(value) ? value.length > 0 : value !== undefined && value !== ""),
+  ).length;
 
   const categoryOptions = CATEGORIES.map((category) => ({
     value: category,
@@ -240,9 +252,28 @@ export function SearchControls({
         </form>
       </Card>
 
+      <button
+        type="button"
+        aria-expanded={filtersOpen}
+        aria-controls="filtreler"
+        onClick={() => setFiltersOpen(!filtersOpen)}
+        className="mt-3 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-pill border border-black/20 font-semibold md:hidden"
+      >
+        <SlidersHorizontal aria-hidden="true" size={18} />
+        {activeExtras > 0
+          ? t("filtersWithCount", { count: activeExtras })
+          : t("filtersLabel")}
+        <ChevronDown
+          aria-hidden="true"
+          size={16}
+          className={filtersOpen ? "rotate-180" : undefined}
+        />
+      </button>
+
       <section
+        id="filtreler"
         aria-label={t("filtersLabel")}
-        className="mt-3 flex flex-col gap-3 rounded-card bg-black/4 p-3"
+        className={`mt-3 flex-col gap-3 rounded-card bg-mist p-3 md:flex ${filtersOpen ? "flex" : "hidden"}`}
       >
         <div className="flex flex-wrap items-end gap-3">
           {districts.length > 0 ? (

@@ -76,7 +76,7 @@ export function Gallery({ listingId, title, photos }: GalleryProps) {
         </>
       ) : null}
 
-      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-pill bg-white px-3 py-1 text-meta font-medium tabular-nums">
+      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-pill bg-white px-3 py-1 text-meta font-medium">
         <Images aria-hidden="true" size={14} />
         {t("photos", { count: photos.length })}
       </span>
@@ -125,7 +125,7 @@ export function Gallery({ listingId, title, photos }: GalleryProps) {
                 </button>
               </>
             ) : null}
-            <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-pill bg-white px-3 py-1 text-meta tabular-nums">
+            <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-pill bg-white px-3 py-1 text-meta">
               {index + 1} / {photos.length}
             </span>
           </Dialog.Content>

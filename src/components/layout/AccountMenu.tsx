@@ -86,7 +86,7 @@ export function AccountMenu({ unreadCount: serverCount }: AccountMenuProps) {
     unreadCount > 0 ? (
       <span
         data-testid="unread-badge"
-        className="flex h-5 min-w-5 items-center justify-center rounded-pill bg-cyan px-1 text-small font-bold text-black tabular-nums"
+        className="flex h-5 min-w-5 items-center justify-center rounded-pill bg-cyan px-1 text-small font-bold text-black"
       >
         {unreadCount}
       </span>

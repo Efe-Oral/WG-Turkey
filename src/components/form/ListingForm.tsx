@@ -462,7 +462,7 @@ export function ListingForm({
                 error={fieldError("title")}
                 {...register("title")}
               />
-              <p className="mt-1 text-right text-small text-black/60 tabular-nums">
+              <p className="mt-1 text-right text-small text-black/60">
                 {t("titleCounter", { count: TITLE_MAX - values.title.length })}
               </p>
             </div>
@@ -720,7 +720,7 @@ export function ListingForm({
           <div className="mt-3">
             <Checkbox label={t("utilitiesIncluded")} {...register("utilities_included")} />
           </div>
-          <p className="mt-3 rounded-card bg-graphite px-4 py-3 text-white tabular-nums">
+          <p className="mt-3 rounded-card bg-graphite px-4 py-3 text-white">
             {t("total")}: <strong>{formatCurrency(total, locale)}</strong>
           </p>
         </Section>
@@ -872,7 +872,7 @@ export function ListingForm({
                 )}
               >
                 {t(label)}
-                <span className="rounded-pill bg-white px-1.5 text-small tabular-nums">
+                <span className="rounded-pill bg-white px-1.5 text-small">
                   {countWords([values[field]])}
                 </span>
               </button>
@@ -888,7 +888,7 @@ export function ListingForm({
               {...register(field)}
             />
           ))}
-          <p className="mt-2 text-meta font-semibold tabular-nums">
+          <p className="mt-2 text-meta font-semibold">
             {t("wordCount", { count: totalWords })}
           </p>
           <p className="text-meta text-black/60">{t("wordHelp")}</p>
@@ -1013,7 +1013,7 @@ export function ListingForm({
               .filter(Boolean)
               .join(" · ")}
           </p>
-          <p className="text-price font-bold tabular-nums">{formatCurrency(total, locale)}</p>
+          <p className="text-price font-bold">{formatCurrency(total, locale)}</p>
         </Card>
 
         <p role="status" className="min-h-5 text-center text-meta">

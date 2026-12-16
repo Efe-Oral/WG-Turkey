@@ -87,7 +87,7 @@ export function InboxList({ rows, archived }: InboxListProps) {
                   {row.lastIsMine ? `${t("me")}: ` : ""}
                   {row.lastMessagePreview}
                 </p>
-                <p className="text-small text-black/60 tabular-nums">
+                <p className="text-small text-black/60">
                   {formatDate(row.lastMessageAt, locale)}
                 </p>
               </div>

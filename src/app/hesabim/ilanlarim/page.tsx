@@ -49,7 +49,7 @@ export default async function MyListingsPage({ searchParams }: PageProps) {
         </Link>
       </div>
 
-      <h2 className="text-h2 font-semibold tabular-nums">{headings[group]}</h2>
+      <h2 className="text-h2 font-semibold">{headings[group]}</h2>
 
       {listings.length === 0 ? <p className="py-6">{t("empty")}</p> : null}
 
@@ -95,7 +95,7 @@ export default async function MyListingsPage({ searchParams }: PageProps) {
                 <span className="w-fit rounded-pill bg-black/4 px-2 py-0.5 text-small font-medium">
                   {t(`status.${listing.status}`)}
                 </span>
-                <p className="text-meta text-black/60 tabular-nums">
+                <p className="text-meta text-black/60">
                   {listing.street
                     ? t("location", {
                         city: listing.cityName ?? "",
@@ -107,13 +107,13 @@ export default async function MyListingsPage({ searchParams }: PageProps) {
                         number: listing.publicNumber,
                       })}
                 </p>
-                <p className="text-meta text-black/60 tabular-nums">
+                <p className="text-meta text-black/60">
                   {t("updated", {
                     updated: formatDate(listing.updatedAt, locale),
                     created: formatDate(listing.createdAt, locale),
                   })}
                 </p>
-                <p className="mt-auto pt-2 text-meta tabular-nums">
+                <p className="mt-auto pt-2 text-meta">
                   {t("statsMessages")} <strong>{listing.messageCount}</strong> |{" "}
                   {t("statsVisitors")} <strong>{listing.visitorCount}</strong> |{" "}
                   {t("statsQuality")} <strong>{listing.qualityScore}%</strong>
@@ -124,7 +124,7 @@ export default async function MyListingsPage({ searchParams }: PageProps) {
         ))}
       </ul>
 
-      <p className="text-center text-meta text-black/60 tabular-nums">
+      <p className="text-center text-meta text-black/60">
         {t("perPage", { count: 20 })}
       </p>
     </div>

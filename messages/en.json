@@ -249,7 +249,8 @@
     "viewMap": "Map",
     "mapLabel": "Listings map",
     "mapNote": "Blue dots show approximate listing locations, white dots are campuses. Exact addresses are never shared.",
-    "mapLimit": "The map shows the newest {count} listings. Narrow the filters to see more."
+    "mapLimit": "The map shows the newest {count} listings. Narrow the filters to see more.",
+    "filtersWithCount": "Filters ({count})"
   },
   "card": {
     "private": "Private",
@@ -257,7 +258,6 @@
     "boosted": "Featured",
     "household": "{count}-person household",
     "fromDate": "from {date}",
-    "residents": "Residents: {current} / {total}",
     "verified": "Phone verified",
     "photoCount": "{count, plural, one {# photo} other {# photos}}",
     "noPhoto": "No photo",
@@ -268,7 +268,12 @@
     "utilitiesIncluded": "Utilities included",
     "wantedGender": "Looking for: {value}",
     "smoking": "Smoking: {value}",
-    "campusDistance": "{campus}: {km}"
+    "campusDistance": "{campus}: {km}",
+    "roomSize": "Room",
+    "size": "Size",
+    "available": "Available",
+    "flatmates": "Flatmates",
+    "flatmateCount": "{count, plural, one {# person} other {# people}}"
   },
   "breadcrumb": {
     "label": "Breadcrumb",

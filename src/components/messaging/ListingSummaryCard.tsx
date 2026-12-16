@@ -43,7 +43,7 @@ export function ListingSummaryCard({ listing, person }: ListingSummaryCardProps)
     <Card className="flex flex-wrap items-center justify-between gap-4 p-4">
       <div className="min-w-0">
         <p className="truncate">{listing.title}</p>
-        <p className="font-semibold tabular-nums">{facts}</p>
+        <p className="font-semibold">{facts}</p>
         <Link
           href={listingPath({
             public_number: listing.publicNumber,

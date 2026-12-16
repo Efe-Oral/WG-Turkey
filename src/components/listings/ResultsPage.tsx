@@ -239,7 +239,7 @@ export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
 
         <div className="min-w-0 flex-1">
           <h1 className="text-h1 font-semibold">{heading}</h1>
-          <p className="mt-1 text-meta text-black/60 tabular-nums">
+          <p className="mt-1 text-meta text-black/60">
             {t("count", { count: result.total })}
           </p>
 
@@ -254,7 +254,7 @@ export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
                         categories: selected ? [] : [category],
                       })}
                       aria-current={selected ? "true" : undefined}
-                      className={`inline-flex min-h-7 items-center rounded-pill px-3 text-meta font-normal tabular-nums hover:no-underline ${
+                      className={`inline-flex min-h-7 items-center rounded-pill px-3 text-meta font-normal hover:no-underline ${
                         selected ? "bg-cyan" : "bg-black/4"
                       }`}
                     >

@@ -12,7 +12,7 @@ export function FavoritesCard() {
     <>
       <h2 className="text-body font-semibold">
         {t("favorites")}{" "}
-        <span className="font-normal text-black/60 tabular-nums">
+        <span className="font-normal text-black/60">
           ({favoriteIds.size})
         </span>
       </h2>

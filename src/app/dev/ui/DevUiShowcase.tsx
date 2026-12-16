@@ -65,7 +65,7 @@ export function DevUiShowcase() {
             <li key={swatch.hex}>
               <div className={`h-14 rounded-card ${swatch.className}`} />
               <p className="mt-1 text-meta font-semibold">{swatch.name}</p>
-              <p className="text-small text-black/60 tabular-nums">
+              <p className="text-small text-black/60">
                 {swatch.hex}
               </p>
             </li>
@@ -91,7 +91,7 @@ export function DevUiShowcase() {
       </Section>
 
       <Section title={t("formatting")}>
-        <ul className="flex flex-col gap-1 tabular-nums">
+        <ul className="flex flex-col gap-1">
           <li className="text-price font-bold">{formatMonthlyPrice(12500, locale)}</li>
           <li>{formatArea(15, locale)}</li>
           <li>{formatDate(SAMPLE_DATE, locale)}</li>
@@ -215,7 +215,7 @@ export function DevUiShowcase() {
         <Card className="max-w-md p-4">
           <h3 className="text-h3 font-semibold">{t("cardTitle")}</h3>
           <p className="mt-1 text-meta text-black/60">{t("cardText")}</p>
-          <p className="mt-2 text-price font-bold tabular-nums">
+          <p className="mt-2 text-price font-bold">
             {formatMonthlyPrice(12500, locale)}
           </p>
         </Card>

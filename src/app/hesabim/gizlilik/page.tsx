@@ -26,7 +26,7 @@ export default async function PrivacyPage() {
         </li>
       </ul>
       {consent ? (
-        <p className="text-meta text-black/60 tabular-nums">
+        <p className="text-meta text-black/60">
           {t("consent", { date: formatDate(consent, locale) })}
         </p>
       ) : null}

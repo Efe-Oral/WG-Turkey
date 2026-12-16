@@ -69,7 +69,7 @@ function ChartTooltip({
   if (!active || !payload?.[0] || !label) return null;
 
   return (
-    <div className="rounded-input bg-white px-3 py-2 text-meta shadow-float tabular-nums">
+    <div className="rounded-input bg-white px-3 py-2 text-meta shadow-float">
       <p className="text-black/60">{formatDate(label, locale)}</p>
       <p className="font-semibold">{payload[0].value}</p>
     </div>

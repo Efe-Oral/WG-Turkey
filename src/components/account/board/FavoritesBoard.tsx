@@ -290,7 +290,7 @@ function Lane({ id, name, cards, fixed, onRename, onDelete, onRemove }: LaneProp
         ) : (
           <>
             <h2 className="min-w-0 flex-1 truncate font-semibold">
-              {name} <span className="font-normal text-black/60 tabular-nums">({cards.length})</span>
+              {name} <span className="font-normal text-black/60">({cards.length})</span>
             </h2>
             {fixed ? null : (
               <>

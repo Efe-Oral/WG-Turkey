@@ -138,7 +138,7 @@ export function PhotoUploader({
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <p className="text-meta text-black/60">{t("photoGuide")}</p>
-        <p className="shrink-0 pl-3 text-meta font-semibold tabular-nums">
+        <p className="shrink-0 pl-3 text-meta font-semibold">
           {t("photoCounter", { count: photos.length, max: MAX_PHOTOS })}
         </p>
       </div>

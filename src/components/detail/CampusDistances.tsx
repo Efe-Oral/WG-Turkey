@@ -30,7 +30,7 @@ export function CampusDistances({ commute, campuses }: CampusDistancesProps) {
             <li key={campus.slug} className="flex items-center gap-2">
               <GraduationCap aria-hidden="true" size={18} className="shrink-0" />
               <span className="min-w-0 flex-1 truncate">{campus.name}</span>
-              <span className="shrink-0 text-meta text-black/60 tabular-nums">
+              <span className="shrink-0 text-meta text-black/60">
                 {campus.walkMin
                   ? t("campusWalk", { km: formatKm(campus.km, locale), minutes: campus.walkMin })
                   : formatKm(campus.km, locale)}

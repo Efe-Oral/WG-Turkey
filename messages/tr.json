@@ -249,7 +249,8 @@
     "viewMap": "Harita",
     "mapLabel": "İlan haritası",
     "mapNote": "Mavi noktalar ilanların yaklaşık konumu, beyaz noktalar kampüsler. Tam adres paylaşılmaz.",
-    "mapLimit": "Haritada en yeni {count} ilan gösteriliyor. Daha fazlası için filtreleri daralt."
+    "mapLimit": "Haritada en yeni {count} ilan gösteriliyor. Daha fazlası için filtreleri daralt.",
+    "filtersWithCount": "Filtreler ({count})"
   },
   "card": {
     "private": "Bireysel",
@@ -257,7 +258,6 @@
     "boosted": "Öne çıkan",
     "household": "{count} kişilik ev",
     "fromDate": "{date} itibaren",
-    "residents": "Ev sakinleri: {current} / {total}",
     "verified": "Telefonu doğrulanmış",
     "photoCount": "{count} fotoğraf",
     "noPhoto": "Fotoğraf yok",
@@ -268,7 +268,12 @@
     "utilitiesIncluded": "Faturalar dahil",
     "wantedGender": "Aranan: {value}",
     "smoking": "Sigara: {value}",
-    "campusDistance": "{campus}: {km}"
+    "campusDistance": "{campus}: {km}",
+    "roomSize": "Oda",
+    "size": "Büyüklük",
+    "available": "Müsait",
+    "flatmates": "Ev arkadaşları",
+    "flatmateCount": "{count} kişi"
   },
   "breadcrumb": {
     "label": "Sayfa yolu",

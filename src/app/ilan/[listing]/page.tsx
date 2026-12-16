@@ -105,7 +105,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 function CostRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-4 py-1 tabular-nums">
+    <div className="flex justify-between gap-4 py-1">
       <dt className="text-black/60">{label}</dt>
       <dd>{value}</dd>
     </div>
@@ -283,7 +283,7 @@ export default async function ListingPage({ params }: PageProps) {
           {listing.rental_term === "sublet" &&
           listing.available_from &&
           listing.available_to ? (
-            <p className="-mt-2 inline-flex items-center gap-2 self-start rounded-pill bg-cyan px-3 py-1 text-meta font-semibold tabular-nums">
+            <p className="-mt-2 inline-flex items-center gap-2 self-start rounded-pill bg-cyan px-3 py-1 text-meta font-semibold">
               <Luggage aria-hidden="true" size={16} />
               {t("subletBadge", {
                 from: formatDate(listing.available_from, locale),
@@ -300,11 +300,11 @@ export default async function ListingPage({ params }: PageProps) {
               url: photoUrl(photo.storage_path),
             }))}
           />
-          <p className="-mt-2 text-small text-black/60 tabular-nums">
+          <p className="-mt-2 text-small text-black/60">
             {t("listingNumber", { number: listing.public_number })}
           </p>
 
-          <div className="flex flex-wrap justify-between gap-2 rounded-card bg-graphite px-4 py-3 text-white tabular-nums">
+          <div className="flex flex-wrap justify-between gap-2 rounded-card bg-graphite px-4 py-3 text-white">
             {listing.size_m2 ? (
               <span>
                 {isRoom ? t("roomSize") : t("flatSize")}:{" "}
@@ -348,7 +348,7 @@ export default async function ListingPage({ params }: PageProps) {
                 {listing.district_name}, {listing.province_name}
               </p>
             </Card>
-            <Card className="p-4 tabular-nums">
+            <Card className="p-4">
               <SectionTitle>{t("availabilityTitle")}</SectionTitle>
               {listing.available_from ? (
                 <p>{t("start", { date: formatDate(listing.available_from, locale) })}</p>

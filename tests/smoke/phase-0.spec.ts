@@ -98,7 +98,7 @@ test.describe("/dev/ui", () => {
     await expect(page.getByText("01.12.2026")).toBeVisible();
   });
 
-  test("uses Schibsted Grotesk and tabular numbers", async ({ page }) => {
+  test("uses Schibsted Grotesk with proportional figures in prices", async ({ page }) => {
     await page.goto("/dev/ui");
 
     const fontFamily = await page
@@ -106,9 +106,10 @@ test.describe("/dev/ui", () => {
       .evaluate((body) => getComputedStyle(body).fontFamily);
     expect(fontFamily).toContain("Schibsted Grotesk");
 
+    // Its tabular figures widen the dots and commas in prices and dates.
     await expect(page.getByText("12.500 TL / ay").first()).toHaveCSS(
       "font-variant-numeric",
-      "tabular-nums",
+      "normal",
     );
   });
 

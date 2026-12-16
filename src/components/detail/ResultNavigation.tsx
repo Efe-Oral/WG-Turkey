@@ -29,7 +29,7 @@ export function ResultNavigation({ publicNumber }: { publicNumber: number }) {
   return (
     <nav className="mb-3 flex items-center justify-between text-meta">
       {previous ? <Link href={`/ilan/${previous}`}>{t("previous")}</Link> : <span />}
-      <Link href={stored.href} className="tabular-nums">
+      <Link href={stored.href}>
         {t("results", { count: stored.total })}
       </Link>
       {next ? <Link href={`/ilan/${next}`}>{t("next")}</Link> : <span />}

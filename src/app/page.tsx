@@ -135,7 +135,7 @@ export default async function HomePage() {
                     className="inline-flex h-10 items-center gap-2 rounded-pill border border-black/20 px-4 hover:border-black hover:no-underline"
                   >
                     {capitalize(enums(`categoryPlural.${category}`), locale)}
-                    <span className="text-graphite tabular-nums">
+                    <span className="text-graphite">
                       {latest.categoryCounts[category]}
                     </span>
                   </Link>
@@ -167,7 +167,7 @@ export default async function HomePage() {
               <li key={title} className="flex gap-4">
                 <span
                   aria-hidden="true"
-                  className="text-display leading-none font-extrabold text-black/20 tabular-nums"
+                  className="text-display leading-none font-extrabold text-black/20"
                 >
                   {index + 1}
                 </span>

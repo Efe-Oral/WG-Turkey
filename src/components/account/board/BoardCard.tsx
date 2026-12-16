@@ -64,7 +64,7 @@ export function BoardCard({ card, onRemove, dragging = false }: BoardCardProps) 
 
       <div className={clsx("flex flex-col gap-0.5 p-2.5", !card.available && "text-black/60")}>
         {card.totalMonthly !== null ? (
-          <p className="font-bold tabular-nums">{formatMonthlyPrice(card.totalMonthly, locale)}</p>
+          <p className="font-bold">{formatMonthlyPrice(card.totalMonthly, locale)}</p>
         ) : null}
         <Link
           href={listingPath({ public_number: card.publicNumber, slug: card.slug })}
