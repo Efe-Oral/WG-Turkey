@@ -652,7 +652,7 @@
     "live": "Live",
     "drafts": "Drafts",
     "inactive": "Inactive",
-    "favorites": "Favourites",
+    "favorites": "My favorites",
     "profile": "Profile",
     "myProfile": "My profile",
     "about": "About me",
@@ -793,7 +793,7 @@
     "otherTemplates": "Other templates"
   },
   "favoritesPage": {
-    "title": "Favourites",
+    "title": "My favorites",
     "empty": "You have no favourite listings yet.",
     "browse": "View listings"
   },
@@ -1116,6 +1116,7 @@
     "announceStart": "Picked up {title}.",
     "announceOver": "{title} is over the {column} column.",
     "announceEnd": "{title} was dropped in the {column} column.",
-    "announceCancel": "Move cancelled."
+    "announceCancel": "Move cancelled.",
+    "move": "Move {title}"
   }
 }

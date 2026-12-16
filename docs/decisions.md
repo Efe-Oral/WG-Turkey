@@ -28,6 +28,16 @@
 - **Province SEO text is shown only in Turkish,** because it is stored in Turkish.
 - **"WG Turkey" on the homepage** names the site for German-speaking visitors: WG is short for Wohngemeinschaft, a flatshare. It sits tilted beside the search box on wide screens, above it on narrow ones, and its pulse stops for people who turn off animations.
 
+## Favorites board
+
+- **The board replaces the favorites list and keeps the name "Favorilerim".** New favorites land in a fixed first column, "Yeni kaydedilenler"; users add up to 10 columns of their own, with suggestions.
+- **Listings that go offline stay on the board, greyed out,** so people remember what they lost. Deleted ones keep their title.
+- **Whole cards drag with mouse or finger; the keyboard uses a handle,** so cards stay plain list items with normal links (axe-clean).
+
+## Sublets
+
+- **"Alt kiralama" is a third rental type.** It needs both dates and a checkbox that the landlord agreed (TBK 322). No minimum length: the dates already say it.
+
 ## Campuses and the map
 
 - **Distances are straight-line from the public (shifted) point,** labelled as such, so they never reveal the exact address. Walking time is only estimated up to 3 km (1.3 detour factor, 4.8 km/h).

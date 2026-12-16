@@ -1,20 +1,17 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { ListingCard } from "@/components/listings/ListingCard";
-import { getFavoriteListings } from "@/lib/account/queries";
-import { withCampus } from "@/lib/listings/search";
+import { FavoritesBoard } from "@/components/account/board/FavoritesBoard";
+import { getBoard } from "@/lib/board/queries";
 
+/** "Favorilerim": a board where saved listings are sorted into columns. */
 export default async function FavoritesPage() {
-  const [t, favorites] = await Promise.all([
-    getTranslations("favoritesPage"),
-    getFavoriteListings(),
-  ]);
-  const listings = await withCampus(favorites, null);
+  const [t, board] = await Promise.all([getTranslations("favoritesPage"), getBoard()]);
+  const empty = !board || (board.cards.length === 0 && board.columns.length === 0);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex min-w-0 flex-col gap-4">
       <h1 className="text-h1 font-semibold">{t("title")}</h1>
-      {listings.length === 0 ? (
+      {empty ? (
         <div className="flex flex-col items-center gap-4 py-8 text-center">
           <p>{t("empty")}</p>
           <Link
@@ -25,13 +22,7 @@ export default async function FavoritesPage() {
           </Link>
         </div>
       ) : (
-        <ul className="flex flex-col gap-3">
-          {listings.map((listing) => (
-            <li key={listing.id}>
-              <ListingCard listing={listing} />
-            </li>
-          ))}
-        </ul>
+        <FavoritesBoard columns={board.columns} cards={board.cards} />
       )}
     </div>
   );

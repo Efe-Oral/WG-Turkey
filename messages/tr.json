@@ -652,7 +652,7 @@
     "live": "Yayında",
     "drafts": "Taslaklar",
     "inactive": "Pasif",
-    "favorites": "Favoriler",
+    "favorites": "Favorilerim",
     "profile": "Profil",
     "myProfile": "Profilim",
     "about": "Hakkımda",
@@ -793,7 +793,7 @@
     "otherTemplates": "Diğer şablonlar"
   },
   "favoritesPage": {
-    "title": "Favoriler",
+    "title": "Favorilerim",
     "empty": "Henüz favori ilanın yok.",
     "browse": "İlanları gör"
   },
@@ -1116,6 +1116,7 @@
     "announceStart": "{title} seçildi.",
     "announceOver": "{title}, {column} sütununda.",
     "announceEnd": "{title}, {column} sütununa bırakıldı.",
-    "announceCancel": "Taşıma iptal edildi."
+    "announceCancel": "Taşıma iptal edildi.",
+    "move": "{title} ilanını taşı"
   }
 }

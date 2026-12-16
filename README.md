@@ -38,7 +38,9 @@ Dense, plain and fast, in the spirit of classic WG-Gesucht. In Turkish and Engli
 - Search by province, district and category, with a filter strip whose state lives in the URL, so every search can be shared
 - Browse and read listings without an account
 - Message listers through the site, with a safety briefing the first time and a warning on words like "kapora"
-- Save favorites and private notes
+- Favorilerim: a drag-and-drop board with your own columns, notes and unread markers on each saved listing
+- Sublets ("Alt kiralama") for semester breaks, with the landlord's permission confirmed
+- A reusable application message, offered in grey when writing to an owner
 - Save a search and get new matching listings by email every morning
 - Result cards with a row of feature icons and the distance to the nearest campus
 - List / map switch on results, with campuses marked

@@ -1,8 +1,6 @@
 import "server-only";
 import type { Viewer } from "@/lib/auth/viewer";
-import type { ListingSummary } from "@/lib/listings/types";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
 
 export type ListingGroup = "live" | "draft" | "inactive";
 
@@ -128,27 +126,4 @@ export async function getMyListings(
   });
 
   return { listings, counts };
-}
-
-export async function getFavoriteListings(): Promise<ListingSummary[]> {
-  const supabase = await createClient();
-
-  const { data: favorites } = await supabase
-    .from("favorites")
-    .select("listing_id")
-    .order("created_at", { ascending: false });
-
-  const ids = (favorites ?? []).map((row) => row.listing_id);
-  if (ids.length === 0) return [];
-
-  const { data: listings } = await supabase
-    .from("public_listings")
-    .select("*")
-    .in("id", ids);
-
-  const order = new Map(ids.map((id, index) => [id, index]));
-
-  return ((listings ?? []) as ListingSummary[]).sort(
-    (a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0),
-  );
 }
