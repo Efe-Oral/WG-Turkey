@@ -87,6 +87,7 @@
 - **Proportional figures, except in admin tables.** Schibsted Grotesk's tabular figures give the dot and comma a full digit width, so "24.500" and "1,1 km" looked spaced out. Only the admin data tables keep tabular figures, where numbers line up in columns.
 - **Result cards show facts in columns** (size, available from, flatmates) instead of a line joined with dots, and have no shadow. The "Bireysel" badge is gone because nearly every listing had it; only "İşletme", "Alt kiralama" and "Öne çıkan" are marked.
 - **On phones the extra filters fold behind a "Filtreler" button** that shows how many are set, so the first results appear without scrolling past a dozen fields.
+- **The listing page is one column of ruled sections, not a stack of boxes.** Under the photos, the same facts as the result card (monthly total, size, available from, household) sit in large columns. The cost table ends in a total line, and the deposit is listed apart as a one-off. The address moved under the title, so the separate address and availability boxes are gone. The sticky contact panel shows the price, and feature lists read as icon plus text, left aligned.
 
 ## Login
 

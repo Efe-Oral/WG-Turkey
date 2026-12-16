@@ -20,7 +20,6 @@ import { StickyContactBar } from "@/components/detail/StickyContactBar";
 import { Breadcrumb } from "@/components/listings/Breadcrumb";
 import { ListingCard } from "@/components/listings/ListingCard";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Card } from "@/components/ui/Card";
 import { getViewer } from "@/lib/auth/viewer";
 import { isPhoneVerificationEnabled } from "@/lib/features";
 import {
@@ -103,17 +102,38 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-function CostRow({ label, value }: { label: string; value: string }) {
+function CostRow({
+  label,
+  value,
+  total = false,
+}: {
+  label: string;
+  value: string;
+  total?: boolean;
+}) {
   return (
-    <div className="flex justify-between gap-4 py-1">
-      <dt className="text-black/60">{label}</dt>
+    <div
+      className={
+        total
+          ? "mt-1 flex justify-between gap-4 border-t border-black pt-2 font-bold"
+          : "flex justify-between gap-4 py-1"
+      }
+    >
+      <dt className={total ? undefined : "text-graphite"}>{label}</dt>
       <dd>{value}</dd>
     </div>
   );
 }
 
 function SectionTitle({ children }: { children: string }) {
-  return <h2 className="mb-3 text-h2 font-semibold">{children}</h2>;
+  return <h2 className="mb-4 text-h2 font-bold">{children}</h2>;
+}
+
+/** Each block of the page is set off by a rule, not boxed in a card. */
+function Section({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <section className={`border-t border-black/12 pt-6 ${className ?? ""}`}>{children}</section>
+  );
 }
 
 export default async function ListingPage({ params }: PageProps) {
@@ -219,8 +239,34 @@ export default async function ListingPage({ params }: PageProps) {
   const phoneFeatureEnabled = isPhoneVerificationEnabled();
   const hasMaskedText = !viewer && tabs.some((tab) => tab.text.includes("•••"));
 
+  const address = [
+    listing.street,
+    listing.neighborhood,
+    listing.district_name,
+    listing.province_name,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const keyFacts = [
+    { label: t("perMonth"), value: formatCurrency(listing.total_monthly, locale) },
+    listing.size_m2
+      ? { label: isRoom ? t("roomSize") : t("flatSize"), value: formatArea(listing.size_m2, locale) }
+      : null,
+    listing.available_from
+      ? {
+          label: t("availableLabel"),
+          value: listing.available_to
+            ? `${formatDate(listing.available_from, locale)} - ${formatDate(listing.available_to, locale)}`
+            : formatDate(listing.available_from, locale),
+        }
+      : null,
+    isRoom && listing.household_size
+      ? { label: t("householdLabel"), value: t("householdValue", { count: listing.household_size }) }
+      : null,
+  ].filter((fact) => fact !== null);
+
   return (
-    <div className="mx-auto max-w-page px-4 py-4 md:px-6">
+    <div className="mx-auto max-w-page px-4 py-6 md:px-6">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -265,7 +311,7 @@ export default async function ListingPage({ params }: PageProps) {
         ownerType={card(listing.owner_account_type)}
       />
 
-      <div className="flex flex-col-reverse gap-6 md:flex-row">
+      <div className="flex flex-col-reverse gap-8 md:flex-row">
         <aside className="md:w-[300px] md:shrink-0">
           <div className="md:sticky md:top-4">
             <ContactCard
@@ -276,49 +322,53 @@ export default async function ListingPage({ params }: PageProps) {
           </div>
         </aside>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
+        <div className="flex min-w-0 flex-1 flex-col gap-8">
           <ResultNavigation publicNumber={listing.public_number} />
 
-          <h1 className="text-h1 font-semibold">{listing.title}</h1>
-          {listing.rental_term === "sublet" &&
-          listing.available_from &&
-          listing.available_to ? (
-            <p className="-mt-2 inline-flex items-center gap-2 self-start rounded-pill bg-cyan px-3 py-1 text-meta font-semibold">
-              <Luggage aria-hidden="true" size={16} />
-              {t("subletBadge", {
-                from: formatDate(listing.available_from, locale),
-                to: formatDate(listing.available_to, locale),
-              })}
-            </p>
-          ) : null}
-
-          <Gallery
-            listingId={listing.id}
-            title={listing.title}
-            photos={photos.map((photo) => ({
-              id: photo.id,
-              url: photoUrl(photo.storage_path),
-            }))}
-          />
-          <p className="-mt-2 text-small text-black/60">
-            {t("listingNumber", { number: listing.public_number })}
-          </p>
-
-          <div className="flex flex-wrap justify-between gap-2 rounded-card bg-graphite px-4 py-3 text-white">
-            {listing.size_m2 ? (
-              <span>
-                {isRoom ? t("roomSize") : t("flatSize")}:{" "}
-                <strong>{formatArea(listing.size_m2, locale)}</strong>
-              </span>
+          <header>
+            <h1 className="text-h1 font-bold">{listing.title}</h1>
+            <p className="mt-1 text-graphite">{address}</p>
+            {listing.rental_term === "sublet" &&
+            listing.available_from &&
+            listing.available_to ? (
+              <p className="mt-3 inline-flex items-center gap-2 rounded-pill bg-cyan px-3 py-1 text-meta font-semibold">
+                <Luggage aria-hidden="true" size={16} />
+                {t("subletBadge", {
+                  from: formatDate(listing.available_from, locale),
+                  to: formatDate(listing.available_to, locale),
+                })}
+              </p>
             ) : null}
-            <span>
-              {t("totalCost")}: <strong>{formatCurrency(listing.total_monthly, locale)}</strong>
-            </span>
+          </header>
+
+          <div>
+            <Gallery
+              listingId={listing.id}
+              title={listing.title}
+              photos={photos.map((photo) => ({
+                id: photo.id,
+                url: photoUrl(photo.storage_path),
+              }))}
+            />
+            <p className="mt-2 flex flex-wrap gap-x-4 text-small text-graphite">
+              <span>{t("listingNumber", { number: listing.public_number })}</span>
+              <span>{t("online", { time: formatDuration(listing.published_at, locale) })}</span>
+            </p>
           </div>
 
-          <Card className="p-4">
+          {/* The facts people compare first, the same columns as on the result card. */}
+          <dl className="grid grid-cols-2 gap-y-4 sm:flex sm:divide-x sm:divide-black/12">
+            {keyFacts.map(({ label, value }) => (
+              <div key={label} className="min-w-0 sm:px-5 sm:first:pl-0">
+                <dt className="text-meta text-graphite">{label}</dt>
+                <dd className="text-h2 font-bold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <Section>
             <SectionTitle>{t("costTitle")}</SectionTitle>
-            <dl>
+            <dl className="max-w-md">
               <CostRow label={t("rent")} value={money(listing.rent)} />
               <CostRow label={t("dues")} value={money(listing.dues)} />
               <CostRow
@@ -330,92 +380,79 @@ export default async function ListingPage({ params }: PageProps) {
                 }
               />
               <CostRow label={t("otherCosts")} value={money(listing.other_costs)} />
-              <CostRow label={t("deposit")} value={money(listing.deposit)} />
+              <CostRow
+                label={t("totalCost")}
+                value={formatCurrency(listing.total_monthly, locale)}
+                total
+              />
+            </dl>
+            <dl className="mt-4 max-w-md">
+              <CostRow label={t("depositOnce")} value={money(listing.deposit)} />
             </dl>
             {responseMinutes !== null ? (
-              <p className="mt-2 text-meta text-black/60">
+              <p className="mt-3 text-meta text-graphite">
                 {t("responseTime", { time: formatResponseTime(responseMinutes, locale) })}
               </p>
             ) : null}
-          </Card>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Card className="p-4">
-              <SectionTitle>{t("addressTitle")}</SectionTitle>
-              {listing.street ? <p>{listing.street}</p> : null}
-              {listing.neighborhood ? <p>{listing.neighborhood}</p> : null}
-              <p>
-                {listing.district_name}, {listing.province_name}
-              </p>
-            </Card>
-            <Card className="p-4">
-              <SectionTitle>{t("availabilityTitle")}</SectionTitle>
-              {listing.available_from ? (
-                <p>{t("start", { date: formatDate(listing.available_from, locale) })}</p>
-              ) : null}
-              <p>
-                {listing.available_to
-                  ? t("end", { date: formatDate(listing.available_to, locale) })
-                  : t("endOpen")}
-              </p>
-              <p>{t("online", { time: formatDuration(listing.published_at, locale) })}</p>
-            </Card>
-          </div>
+          </Section>
 
           {tabs.length > 0 ? (
-            <Card className="p-4">
+            <Section>
+              <SectionTitle>{t("descriptionTitle")}</SectionTitle>
               <DescriptionTabs label={t("tabsLabel")} tabs={tabs} />
               {hasMaskedText ? (
-                <p className="text-meta text-black/60">{t("maskedNote")}</p>
+                <p className="text-meta text-graphite">{t("maskedNote")}</p>
               ) : null}
-            </Card>
+            </Section>
           ) : null}
 
           {isRoom && (homeItems.length > 0 || wantedItems.length > 0) ? (
-            <Card className="p-4">
+            <Section>
               <SectionTitle>{t("homeDetails")}</SectionTitle>
-              {homeItems.length > 0 ? (
-                <>
-                  <h3 className="mb-3 font-semibold">{t("homeHeading")}</h3>
-                  <FeatureGrid items={homeItems} />
-                </>
-              ) : null}
-              {wantedItems.length > 0 ? (
-                <>
-                  <h3 className="mt-5 mb-3 font-semibold">{t("wantedHeading")}</h3>
-                  <FeatureGrid items={wantedItems} />
-                </>
-              ) : null}
-            </Card>
+              <div className="grid gap-6 lg:grid-cols-2">
+                {homeItems.length > 0 ? (
+                  <div>
+                    <h3 className="mb-3 font-semibold">{t("homeHeading")}</h3>
+                    <FeatureGrid items={homeItems} />
+                  </div>
+                ) : null}
+                {wantedItems.length > 0 ? (
+                  <div>
+                    <h3 className="mb-3 font-semibold">{t("wantedHeading")}</h3>
+                    <FeatureGrid items={wantedItems} />
+                  </div>
+                ) : null}
+              </div>
+            </Section>
           ) : null}
 
           {features.length > 0 ? (
-            <Card className="p-4">
+            <Section>
               <SectionTitle>{t("featuresTitle")}</SectionTitle>
-              <FeatureGrid items={features} />
-            </Card>
+              <FeatureGrid items={features} columns={2} />
+            </Section>
           ) : null}
 
           {nearest.length > 0 || commute ? (
-            <Card className="p-4">
+            <Section>
               <SectionTitle>{t("campusTitle")}</SectionTitle>
               <CampusDistances commute={commute} campuses={nearest} />
-            </Card>
+            </Section>
           ) : null}
 
           {listing.public_lat !== null && listing.public_lng !== null ? (
-            <Card className="flex flex-col gap-3 p-4">
+            <Section className="flex flex-col gap-3">
               <SectionTitle>{t("mapTitle")}</SectionTitle>
               <ListingMap
                 lat={listing.public_lat}
                 lng={listing.public_lng}
                 label={t("mapLabel")}
               />
-              <p className="text-meta text-black/60">{t("mapNote")}</p>
+              <p className="text-meta text-graphite">{t("mapNote")}</p>
               <Link href={`/${listing.province_slug}/${listing.district_slug}`}>
                 {t("nearby")}
               </Link>
-            </Card>
+            </Section>
           ) : null}
 
           <Breadcrumb items={crumbs} />

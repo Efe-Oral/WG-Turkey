@@ -303,11 +303,6 @@
     "notSpecified": "belirtilmemiş",
     "includedInRent": "kiraya dahil",
     "responseTime": "İlan sahibi genelde {time} içinde yanıt veriyor",
-    "addressTitle": "Adres",
-    "availabilityTitle": "Müsaitlik",
-    "start": "Başlangıç: {date}",
-    "end": "Bitiş: {date}",
-    "endOpen": "Bitiş: süresiz",
     "online": "Yayında: {time}",
     "tabRoom": "Oda",
     "tabLocation": "Konum",
@@ -375,7 +370,13 @@
     "campusNote": "Mesafeler kuş uçuşu, yürüme süreleri tahminidir.",
     "commuteLine": "{campus}: {minutes} dk, {mode}",
     "commuteByOwner": "ilan sahibine göre",
-    "subletBadge": "Alt kiralama: {from} - {to}"
+    "subletBadge": "Alt kiralama: {from} - {to}",
+    "perMonth": "Aylık toplam",
+    "availableLabel": "Müsait",
+    "householdLabel": "Ev",
+    "householdValue": "{count} kişilik",
+    "depositOnce": "Depozito (bir kez)",
+    "descriptionTitle": "Açıklama"
   },
   "home": {
     "title": "Kampüsüne yakın oda bul",

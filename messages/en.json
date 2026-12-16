@@ -303,11 +303,6 @@
     "notSpecified": "not specified",
     "includedInRent": "included in rent",
     "responseTime": "The owner usually replies within {time}",
-    "addressTitle": "Address",
-    "availabilityTitle": "Availability",
-    "start": "From: {date}",
-    "end": "Until: {date}",
-    "endOpen": "Until: open-ended",
     "online": "Online for: {time}",
     "tabRoom": "Room",
     "tabLocation": "Location",
@@ -375,7 +370,13 @@
     "campusNote": "Straight-line distances; walking times are estimates.",
     "commuteLine": "{campus}: {minutes} min {mode}",
     "commuteByOwner": "according to the owner",
-    "subletBadge": "Sublet: {from} - {to}"
+    "subletBadge": "Sublet: {from} - {to}",
+    "perMonth": "Per month, all in",
+    "availableLabel": "Available",
+    "householdLabel": "Household",
+    "householdValue": "{count} people",
+    "depositOnce": "Deposit (one-off)",
+    "descriptionTitle": "Description"
   },
   "home": {
     "title": "Find a room near your campus",
