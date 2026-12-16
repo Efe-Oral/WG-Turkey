@@ -78,3 +78,11 @@ export const SORT_COLUMNS: Record<
   available_to: { column: "available_to", ascending: true },
   household: { column: "household_size", ascending: true },
 };
+
+/** How the owner says they get to campus. */
+export const COMMUTE_MODES = ["walk", "bus", "metro", "dolmus", "bike", "car"] as const;
+export type CommuteMode = (typeof COMMUTE_MODES)[number];
+
+/** Choices for the "near my campus" filter, in kilometres. */
+export const CAMPUS_DISTANCES = [1, 2, 3, 5, 10] as const;
+export const DEFAULT_CAMPUS_KM = 3;

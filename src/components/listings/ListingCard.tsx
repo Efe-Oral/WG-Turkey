@@ -1,13 +1,20 @@
 import clsx from "clsx";
-import { BadgeCheck, ImageOff, Users } from "lucide-react";
+import { BadgeCheck, GraduationCap, ImageOff, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 import { Avatar } from "@/components/ui/Avatar";
-import { formatArea, formatDate, formatMonthlyPrice, formatRelativeTime } from "@/lib/format";
+import {
+  formatArea,
+  formatDate,
+  formatKm,
+  formatMonthlyPrice,
+  formatRelativeTime,
+} from "@/lib/format";
 import { listingPath, photoUrl } from "@/lib/listings/detail";
 import type { ListingSummary } from "@/lib/listings/types";
 import { isPhoneVerificationEnabled } from "@/lib/features";
+import { buildCardIcons } from "./card-icons";
 import { FavoriteButton } from "./FavoriteButton";
 import type { AppLocale } from "@/i18n/config";
 import { useAppLocale } from "@/i18n/locale";
@@ -56,6 +63,8 @@ export function ListingCard({ listing, priority = false }: ListingCardProps) {
     .join(" · ");
 
   const dots = Math.min(listing.photo_count, MAX_DOTS);
+  const icons = buildCardIcons(listing, t, enums);
+  const campus = listing.campus;
 
   return (
     <article className="relative flex flex-col overflow-hidden rounded-card border border-black/12 bg-white shadow-card md:min-h-[200px] md:flex-row">
@@ -143,6 +152,34 @@ export function ListingCard({ listing, priority = false }: ListingCardProps) {
             </span>
           ) : null}
         </p>
+        {icons.length > 0 || campus ? (
+          // Above the card link so the hover labels show.
+          <div className="relative z-10 flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
+            {icons.length > 0 ? (
+              <ul className="flex items-center gap-1.5" aria-label={t("iconsLabel")}>
+                {icons.map(({ key, icon: Icon, label }) => (
+                  <li
+                    key={key}
+                    title={label}
+                    className="flex size-7 items-center justify-center rounded-pill bg-black/4"
+                  >
+                    <Icon aria-hidden="true" size={15} />
+                    <span className="sr-only">{label}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {campus ? (
+              <p className="inline-flex items-center gap-1 text-meta text-black/60 tabular-nums">
+                <GraduationCap aria-hidden="true" size={15} />
+                {t("campusDistance", {
+                  campus: campus.name,
+                  km: formatKm(campus.km, locale),
+                })}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
         <div className="mt-auto flex items-center justify-between gap-2 pt-1">
           <span className="flex min-w-0 items-center gap-2 text-meta">
             <Avatar

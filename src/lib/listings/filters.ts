@@ -1,6 +1,8 @@
 import { z } from "zod";
 import {
+  CAMPUS_DISTANCES,
   CATEGORIES,
+  DEFAULT_CAMPUS_KM,
   CATEGORY_SLUGS,
   categoryFromSlug,
   RENTAL_TERMS,
@@ -33,6 +35,11 @@ export type SearchFilters = {
   floor?: string;
   layouts: string[];
   features: SearchFeature[];
+  /** Campus slug for the "near my campus" filter. */
+  campus?: string;
+  campusKm?: number;
+  /** Results as a map instead of a list. */
+  view?: "map";
   sort: SortOption;
   page: number;
 };
@@ -78,6 +85,9 @@ export function parseFilters(
     .map(categoryFromSlug)
     .filter((category) => category !== undefined);
   const days = positiveInt(first(params.tarih));
+  const campusSlug = /^[a-z0-9-]{1,60}$/.test(first(params.kampus) ?? "")
+    ? first(params.kampus)
+    : undefined;
 
   return {
     categories: path.category ? [path.category] : queryCategories,
@@ -112,6 +122,12 @@ export function parseFilters(
     features: list(params.ozellik).filter((feature): feature is SearchFeature =>
       SEARCH_FEATURES.includes(feature as SearchFeature),
     ),
+    campus: campusSlug,
+    campusKm: campusSlug
+      ? (CAMPUS_DISTANCES.find((km) => km === Number(first(params.mesafe))) ??
+        DEFAULT_CAMPUS_KM)
+      : undefined,
+    view: first(params.gorunum) === "harita" ? "map" : undefined,
     sort: oneOf(first(params.sira), SORT_OPTIONS) ?? "newest",
     page: positiveInt(first(params.sayfa)) ?? 1,
   };
@@ -158,6 +174,9 @@ function buildQuery(filters: SearchFilters): URLSearchParams {
   set("kat", filters.floor);
   setList("oda", filters.layouts);
   setList("ozellik", filters.features);
+  set("kampus", filters.campus);
+  if (filters.campus && filters.campusKm !== DEFAULT_CAMPUS_KM) set("mesafe", filters.campusKm);
+  if (filters.view === "map") set("gorunum", "harita");
   if (filters.sort !== "newest") set("sira", filters.sort);
   if (filters.page > 1) set("sayfa", filters.page);
 

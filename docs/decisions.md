@@ -28,6 +28,13 @@
 - **Province SEO text is shown only in Turkish,** because it is stored in Turkish.
 - **"WG Turkey" on the homepage** names the site for German-speaking visitors: WG is short for Wohngemeinschaft, a flatshare. It sits tilted beside the search box on wide screens, above it on narrow ones, and its pulse stops for people who turn off animations.
 
+## Campuses and the map
+
+- **Distances are straight-line from the public (shifted) point,** labelled as such, so they never reveal the exact address. Walking time is only estimated up to 3 km (1.3 detour factor, 4.8 km/h).
+- **Real transit times come from the owner,** as an optional note (campus, mode, minutes). A half-filled note is dropped rather than rejected. Paid routing APIs can come later.
+- **Campus coordinates come from OpenStreetMap** and live in the `campuses` table, so fixing one is a data change.
+- **The map shows up to 500 matches** as dots at the public point; previews are built with DOM calls, so titles cannot inject markup.
+
 ## Search alerts
 
 - **A saved search emails once a morning,** listing what was published since the last email, at most 10 with a link to the rest. No new listings means no email.

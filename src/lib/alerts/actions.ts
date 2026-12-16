@@ -51,10 +51,11 @@ export async function createSearchAlert(input: {
   if (!parsed.success || !route) return { ok: false, error: "invalid" };
 
   const { province, filters } = route;
-  // Page and sort do not change which listings are new.
+  // Page, sort and map view do not change which listings are new.
   const stored: Partial<typeof filters> = { ...filters };
   delete stored.page;
   delete stored.sort;
+  delete stored.view;
   const districts = await getDistricts(province.id);
   const districtIds = districts
     .filter((district) => filters.districts.includes(district.slug))
@@ -72,7 +73,7 @@ export async function createSearchAlert(input: {
     province_id: province.id,
     district_ids: districtIds,
     filters: stored,
-    href: buildResultsHref(province.slug, { ...filters, page: 1, sort: "newest" }),
+    href: buildResultsHref(province.slug, { ...filters, page: 1, sort: "newest", view: undefined }),
     label: parsed.data.label,
   });
 

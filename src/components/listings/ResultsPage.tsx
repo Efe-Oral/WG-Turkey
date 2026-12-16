@@ -17,7 +17,14 @@ import {
   hasQueryFilters,
   type SearchFilters,
 } from "@/lib/listings/filters";
-import { countProvinceListings, searchListings } from "@/lib/listings/search";
+import {
+  countProvinceListings,
+  MAP_LIMIT,
+  searchListings,
+  searchMapPoints,
+} from "@/lib/listings/search";
+import { getProvinceCampuses } from "@/lib/campuses";
+import { List, Map as MapIcon } from "lucide-react";
 import { absoluteUrl } from "@/lib/site";
 import { locative } from "@/lib/turkish";
 import { TrackOnce } from "@/components/analytics/Trackers";
@@ -25,6 +32,7 @@ import { Breadcrumb } from "./Breadcrumb";
 import { ListingCard } from "./ListingCard";
 import { Pagination } from "./Pagination";
 import { RememberCity } from "./RememberCity";
+import { ResultsMap } from "./ResultsMap";
 import { ResultsSidebar } from "./ResultsSidebar";
 import { SearchControls } from "./SearchControls";
 import { SortSelect } from "./SortSelect";
@@ -55,7 +63,10 @@ export async function buildResultsMetadata(
   searchParams: ResultsSearchParams,
 ): Promise<Metadata> {
   const locale = await getAppLocale();
-  const { province, filters, placeName } = await resolveRoute(params, searchParams);
+  const { province, filters, placeName } = await resolveRoute(
+    params,
+    searchParams,
+  );
   const t = await getTranslations("search");
 
   const isDistrict = filters.districts.length === 1;
@@ -110,7 +121,9 @@ function joinCategories(
   join: string,
 ): string {
   const shown = categories.length > 0 ? categories : [...CATEGORIES];
-  const names = CATEGORIES.filter((category) => shown.includes(category)).map(label);
+  const names = CATEGORIES.filter((category) => shown.includes(category)).map(
+    label,
+  );
   const last = names.pop()!;
   const text = names.length > 0 ? `${names.join(", ")}${join}${last}` : last;
 
@@ -123,21 +136,30 @@ type ResultsPageProps = {
 };
 
 export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
-  const { province, filters, placeName } = await resolveRoute(params, searchParams);
+  const { province, filters, placeName } = await resolveRoute(
+    params,
+    searchParams,
+  );
 
-  const [t, enums, breadcrumb, cities, districts, popular, locale] = await Promise.all([
-    getTranslations("search"),
-    getTranslations("enums"),
-    getTranslations("breadcrumb"),
-    getProvinces(),
-    getDistricts(province.id),
-    getDistrictsWithListings(province.id),
-    getAppLocale(),
-  ]);
+  const [t, enums, breadcrumb, cities, districts, popular, locale, campuses] =
+    await Promise.all([
+      getTranslations("search"),
+      getTranslations("enums"),
+      getTranslations("breadcrumb"),
+      getProvinces(),
+      getDistricts(province.id),
+      getDistrictsWithListings(province.id),
+      getAppLocale(),
+      getProvinceCampuses(province.id),
+    ]);
 
   const districtIds = await resolveDistrictIds(province.id, filters.districts);
   const result = await searchListings(province.id, districtIds, filters);
   const provinceTotal = await countProvinceListings(province.id);
+  const isMap = filters.view === "map";
+  const mapPoints = isMap
+    ? await searchMapPoints(province.id, districtIds, filters)
+    : [];
 
   const totalPages = Math.max(1, Math.ceil(result.total / PAGE_SIZE));
   const searchKey = buildResultsHref(province.slug, { ...filters, page: 1 });
@@ -205,6 +227,7 @@ export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
         districts={districts}
         citySlug={province.slug}
         filters={filters}
+        campuses={campuses.map(({ slug, name }) => ({ slug, name }))}
       />
 
       <div className="mt-4 flex flex-col-reverse gap-6 md:flex-row">
@@ -235,24 +258,77 @@ export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
                         selected ? "bg-cyan" : "bg-black/4"
                       }`}
                     >
-                      {enums(`category.${category}`)} ({result.categoryCounts[category]})
+                      {enums(`category.${category}`)} (
+                      {result.categoryCounts[category]})
                     </Link>
                   </li>
                 );
               })}
             </ul>
-            <SortSelect
-              label={t("sort")}
-              value={filters.sort}
-              options={SORT_OPTIONS.map((sort) => ({
-                value: sort,
-                label: enums(`sort.${sort}`),
-                href: hrefWith({ sort }),
-              }))}
-            />
+            <div className="flex items-center gap-3">
+              <ul
+                className="flex rounded-pill bg-black/4 p-0.5"
+                aria-label={t("viewLabel")}
+              >
+                {(
+                  [
+                    ["list", undefined, List, t("viewList")],
+                    ["map", "map", MapIcon, t("viewMap")],
+                  ] as const
+                ).map(([key, view, Icon, label]) => {
+                  const current = (filters.view ?? undefined) === view;
+                  return (
+                    <li key={key}>
+                      <Link
+                        href={buildResultsHref(province.slug, {
+                          ...filters,
+                          view,
+                        })}
+                        aria-current={current ? "page" : undefined}
+                        className={`inline-flex min-h-7 items-center gap-1 rounded-pill px-3 text-meta font-normal hover:no-underline ${
+                          current ? "bg-cyan" : ""
+                        }`}
+                      >
+                        <Icon aria-hidden="true" size={14} />
+                        {label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              {isMap ? null : (
+                <SortSelect
+                  label={t("sort")}
+                  value={filters.sort}
+                  options={SORT_OPTIONS.map((sort) => ({
+                    value: sort,
+                    label: enums(`sort.${sort}`),
+                    href: hrefWith({ sort }),
+                  }))}
+                />
+              )}
+            </div>
           </div>
 
-          {result.listings.length > 0 ? (
+          {isMap && result.total > 0 ? (
+            <div className="mt-4">
+              <ResultsMap
+                points={mapPoints}
+                campuses={campuses.map(({ slug, name, lat, lng }) => ({
+                  slug,
+                  name,
+                  lat,
+                  lng,
+                }))}
+                center={{ lat: province.lat, lng: province.lng }}
+              />
+              {result.total > MAP_LIMIT ? (
+                <p className="mt-1 text-meta text-black/60">
+                  {t("mapLimit", { count: MAP_LIMIT })}
+                </p>
+              ) : null}
+            </div>
+          ) : result.listings.length > 0 ? (
             <ul className="mt-4 flex flex-col gap-3">
               {result.listings.map((listing, index) => (
                 <li key={listing.id}>
@@ -285,15 +361,21 @@ export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
             </div>
           )}
 
-          <Pagination
-            page={filters.page}
-            totalPages={totalPages}
-            hrefFor={(page) => buildResultsHref(province.slug, { ...filters, page })}
-          />
+          {isMap ? null : (
+            <Pagination
+              page={filters.page}
+              totalPages={totalPages}
+              hrefFor={(page) =>
+                buildResultsHref(province.slug, { ...filters, page })
+              }
+            />
+          )}
 
           {/* The SEO text is stored in Turkish only. */}
           {province.seo_text && locale === "tr" ? (
-            <p className="mt-8 whitespace-pre-line text-meta">{province.seo_text}</p>
+            <p className="mt-8 whitespace-pre-line text-meta">
+              {province.seo_text}
+            </p>
           ) : null}
 
           <div className="mt-8">
@@ -302,7 +384,9 @@ export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
 
           {popular.length > 0 ? (
             <section className="mt-4">
-              <h2 className="mb-2 text-body font-semibold">{t("popularDistricts")}</h2>
+              <h2 className="mb-2 text-body font-semibold">
+                {t("popularDistricts")}
+              </h2>
               <ul className="flex flex-wrap gap-x-4 text-meta">
                 {popular.map((district) => (
                   <li key={district.slug}>

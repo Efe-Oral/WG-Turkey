@@ -174,6 +174,14 @@
       "accessible": "Engelli erişimine uygun",
       "air_conditioning": "Klima",
       "internet_included": "İnternet dahil"
+    },
+    "commuteMode": {
+      "walk": "yürüyerek",
+      "bus": "otobüsle",
+      "metro": "metroyla",
+      "dolmus": "dolmuşla",
+      "bike": "bisikletle",
+      "car": "arabayla"
     }
   },
   "search": {
@@ -231,7 +239,16 @@
     "previousPage": "Önceki sayfa",
     "nextPage": "Sonraki sayfa",
     "pageNumber": "Sayfa {page}",
-    "heading": "{place} {categories}"
+    "heading": "{place} {categories}",
+    "campus": "Kampüs",
+    "campusDistance": "Kampüse uzaklık",
+    "withinKm": "{km} içinde",
+    "viewLabel": "Görünüm",
+    "viewList": "Liste",
+    "viewMap": "Harita",
+    "mapLabel": "İlan haritası",
+    "mapNote": "Mavi noktalar ilanların yaklaşık konumu, beyaz noktalar kampüsler. Tam adres paylaşılmaz.",
+    "mapLimit": "Haritada en yeni {count} ilan gösteriliyor. Daha fazlası için filtreleri daralt."
   },
   "card": {
     "private": "Bireysel",
@@ -244,7 +261,13 @@
     "photoCount": "{count} fotoğraf",
     "noPhoto": "Fotoğraf yok",
     "anonymous": "Kullanıcı",
-    "flatWithLayout": "Daire {layout}"
+    "flatWithLayout": "Daire {layout}",
+    "iconsLabel": "Öne çıkan özellikler",
+    "internet": "İnternet: {type}",
+    "utilitiesIncluded": "Faturalar dahil",
+    "wantedGender": "Aranan: {value}",
+    "smoking": "Sigara: {value}",
+    "campusDistance": "{campus}: {km}"
   },
   "breadcrumb": {
     "label": "Sayfa yolu",
@@ -337,7 +360,15 @@
     "shareTitle": "Paylaş",
     "phoneFailed": "Telefon numarası gösterilemedi.",
     "stickyLabel": "Hızlı işlemler",
-    "noteFailed": "Not kaydedilemedi. Tekrar dene."
+    "noteFailed": "Not kaydedilemedi. Tekrar dene.",
+    "transitWalk": "Toplu taşımaya {minutes} dk yürüme",
+    "householdOnly": "{count} kişilik ev",
+    "petsAtHome": "Evde evcil hayvan var",
+    "campusTitle": "Kampüslere uzaklık",
+    "campusWalk": "{km} · yürüyerek ~{minutes} dk",
+    "campusNote": "Mesafeler kuş uçuşu, yürüme süreleri tahminidir.",
+    "commuteLine": "{campus}: {minutes} dk, {mode}",
+    "commuteByOwner": "ilan sahibine göre"
   },
   "home": {
     "searchTitle": "Türkiye'de ev arkadaşı, oda ve stüdyo ilanları",
@@ -499,7 +530,12 @@
       "tooFewWords": "Yayınlamak için toplamda en az 30 kelime yaz.",
       "tooFewPhotos": "Yayınlamak için en az 3 fotoğraf ekle.",
       "phoneRequired": "Yayınlamadan önce telefon numaranı doğrula."
-    }
+    },
+    "commuteTitle": "Kampüse ulaşım (isteğe bağlı)",
+    "commuteHelp": "Öğrenciler için: evden bir kampüse nasıl ve kaç dakikada gidiliyor?",
+    "commuteCampus": "Kampüs",
+    "commuteMode": "Ulaşım",
+    "commuteMin": "Süre (dk)"
   },
   "published": {
     "title": "İlanın alındı",

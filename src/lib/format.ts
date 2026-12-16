@@ -41,6 +41,13 @@ export function formatArea(squareMeters: number, locale: AppLocale): string {
   return `${numberFormat(locale).format(squareMeters)} m²`;
 }
 
+/** "2,4 km", "2.4 km": one decimal under 10 km, whole numbers above. */
+export function formatKm(km: number, locale: AppLocale): string {
+  return `${new Intl.NumberFormat(intlLocale(locale), {
+    maximumFractionDigits: km < 10 ? 1 : 0,
+  }).format(km)} km`;
+}
+
 /** "01.12.2026", "01/12/2026" */
 export function formatDate(date: Date | string, locale: AppLocale): string {
   return new Intl.DateTimeFormat(intlLocale(locale), {

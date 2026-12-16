@@ -40,6 +40,9 @@ Dense, plain and fast, in the spirit of classic WG-Gesucht. In Turkish and Engli
 - Message listers through the site, with a safety briefing the first time and a warning on words like "kapora"
 - Save favorites and private notes
 - Save a search and get new matching listings by email every morning
+- Result cards with a row of feature icons and the distance to the nearest campus
+- List / map switch on results, with campuses marked
+- "Near my campus" filter for 25 Ankara campuses, plus an optional commute note from the owner
 
 **For people listing**
 

@@ -15,9 +15,11 @@ import { Card } from "@/components/ui/Card";
 import { Checkbox } from "@/components/ui/Choice";
 import { Dropdown } from "@/components/ui/Dropdown";
 import { MultiSelect } from "@/components/ui/MultiSelect";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, formatKm } from "@/lib/format";
 import {
+  CAMPUS_DISTANCES,
   CATEGORIES,
+  DEFAULT_CAMPUS_KM,
   FLOORS,
   HOUSEHOLD_TYPES,
   MAX_RENT_STEPS,
@@ -46,6 +48,8 @@ type SearchControlsProps = {
   districts: { name: string; slug: string }[];
   citySlug: string;
   filters: SearchFilters;
+  /** Campuses in this city, for the "near my campus" filter. */
+  campuses: { slug: string; name: string }[];
 };
 
 function Field({
@@ -81,6 +85,7 @@ export function SearchControls({
   districts,
   citySlug,
   filters,
+  campuses,
 }: SearchControlsProps) {
   const locale = useAppLocale();
   const t = useTranslations("search");
@@ -254,6 +259,45 @@ export function SearchControls({
                 onValueChange={(value) => update({ districts: value })}
               />
             </Field>
+          ) : null}
+          {campuses.length > 0 ? (
+            <>
+              <Field label={t("campus")}>
+                <Dropdown
+                  label={t("campus")}
+                  placeholder={t("any")}
+                  value={draft.campus ?? ""}
+                  onValueChange={(value) => {
+                    const campus = single(value);
+                    update({
+                      campus,
+                      campusKm: campus ? (draft.campusKm ?? DEFAULT_CAMPUS_KM) : undefined,
+                    });
+                  }}
+                  options={[
+                    anyOption,
+                    ...campuses.map((campus) => ({
+                      value: campus.slug,
+                      label: campus.name,
+                    })),
+                  ]}
+                />
+              </Field>
+              {draft.campus ? (
+                <Field label={t("campusDistance")}>
+                  <Dropdown
+                    label={t("campusDistance")}
+                    placeholder={t("withinKm", { km: formatKm(DEFAULT_CAMPUS_KM, locale) })}
+                    value={String(draft.campusKm ?? DEFAULT_CAMPUS_KM)}
+                    onValueChange={(value) => update({ campusKm: number(value) })}
+                    options={CAMPUS_DISTANCES.map((km) => ({
+                      value: String(km),
+                      label: t("withinKm", { km: formatKm(km, locale) }),
+                    }))}
+                  />
+                </Field>
+              ) : null}
+            </>
           ) : null}
           <Field label={t("from")} htmlFor="filter-from">
             <input

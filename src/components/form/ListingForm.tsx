@@ -32,6 +32,7 @@ import { TextInput } from "@/components/ui/TextInput";
 import { Toggle } from "@/components/ui/Toggle";
 import { formatCurrency } from "@/lib/format";
 import {
+  COMMUTE_MODES,
   EXTRA_HOUSEHOLD_TYPES,
   FLOORS,
   HOUSEHOLD_TYPES,
@@ -162,6 +163,8 @@ type ListingFormProps = {
   isLive: boolean;
   /** Without verification, anyone could publish a stranger's number. */
   showPhoneOption: boolean;
+  /** For the optional commute note ("ODTÜ: 15 min by metro"). */
+  campuses: { id: string; name: string; province_id: string }[];
 };
 
 export function ListingForm({
@@ -172,6 +175,7 @@ export function ListingForm({
   listingId: initialListingId,
   isLive,
   showPhoneOption,
+  campuses,
 }: ListingFormProps) {
   const locale = useAppLocale();
   const t = useTranslations("form");
@@ -203,6 +207,7 @@ export function ListingForm({
 
   const provinceId = values.province_id;
   const districtId = values.district_id;
+  const cityCampuses = campuses.filter((campus) => campus.province_id === provinceId);
   const isRoom = values.category === "room";
 
   useEffect(() => {
@@ -609,6 +614,39 @@ export function ListingForm({
               min={0}
               {...register("transit_walk_min")}
             />
+            {cityCampuses.length > 0 ? (
+              <fieldset className="flex flex-col gap-2 sm:col-span-2">
+                <legend className="text-meta font-semibold">{t("commuteTitle")}</legend>
+                <p className="text-meta text-black/60">{t("commuteHelp")}</p>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <SelectField
+                    label={t("commuteCampus")}
+                    placeholder={t("select")}
+                    options={cityCampuses.map((campus) => ({
+                      value: campus.id,
+                      label: campus.name,
+                    }))}
+                    {...register("commute_campus_id")}
+                  />
+                  <SelectField
+                    label={t("commuteMode")}
+                    placeholder={t("select")}
+                    options={COMMUTE_MODES.map((mode) => ({
+                      value: mode,
+                      label: enums(`commuteMode.${mode}`),
+                    }))}
+                    {...register("commute_mode")}
+                  />
+                  <TextInput
+                    label={t("commuteMin")}
+                    type="number"
+                    min={1}
+                    max={180}
+                    {...register("commute_min")}
+                  />
+                </div>
+              </fieldset>
+            ) : null}
             <SelectField
               label={t("buildingAge")}
               placeholder={t("select")}

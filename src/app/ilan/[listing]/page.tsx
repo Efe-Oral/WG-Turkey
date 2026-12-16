@@ -7,7 +7,12 @@ import { ContactCard } from "@/components/detail/ContactCard";
 import { DescriptionTabs } from "@/components/detail/DescriptionTabs";
 import { FeatureGrid } from "@/components/detail/FeatureGrid";
 import { Gallery } from "@/components/detail/Gallery";
-import { buildFeatureItems } from "@/components/detail/listing-facts";
+import {
+  buildFeatureItems,
+  buildHouseholdItems,
+  buildWantedItems,
+} from "@/components/detail/listing-facts";
+import { CampusDistances } from "@/components/detail/CampusDistances";
 import { ListingMap } from "@/components/detail/ListingMap";
 import { ResultNavigation } from "@/components/detail/ResultNavigation";
 import { StickyContactBar } from "@/components/detail/StickyContactBar";
@@ -40,6 +45,8 @@ import type { ListingDetail } from "@/lib/listings/types";
 import { absoluteUrl } from "@/lib/site";
 import { locative } from "@/lib/turkish";
 import { getAppLocale } from "@/i18n/server";
+import { getProvinceCampuses, nearestCampuses } from "@/lib/campuses";
+import { withCampus } from "@/lib/listings/search";
 
 type PageProps = { params: Promise<{ listing: string }> };
 
@@ -118,7 +125,7 @@ export default async function ListingPage({ params }: PageProps) {
     permanentRedirect(listingPath(listing));
   }
 
-  const [t, enums, breadcrumb, viewer, photos, similar, districts] = await Promise.all([
+  const [t, enums, breadcrumb, viewer, photos, similarRaw, districts, campuses] = await Promise.all([
     getTranslations("detail"),
     getTranslations("enums"),
     getTranslations("breadcrumb"),
@@ -126,7 +133,22 @@ export default async function ListingPage({ params }: PageProps) {
     getListingPhotos(listing.id),
     getSimilarListings(listing),
     getDistrictsWithListings(listing.province_id),
+    getProvinceCampuses(listing.province_id),
   ]);
+  const similar = await withCampus(similarRaw, listing.province_id);
+  const nearest =
+    listing.public_lat !== null && listing.public_lng !== null
+      ? nearestCampuses({ lat: listing.public_lat, lng: listing.public_lng }, campuses, 4)
+      : [];
+  const commuteCampus = campuses.find((campus) => campus.id === listing.commute_campus_id);
+  const commute =
+    commuteCampus && listing.commute_mode && listing.commute_min
+      ? t("commuteLine", {
+          campus: commuteCampus.name,
+          minutes: listing.commute_min,
+          mode: enums(`commuteMode.${listing.commute_mode}`),
+        })
+      : null;
 
   const categoryPath = `/${listing.province_slug}/${CATEGORY_SLUGS[listing.category]}`;
   const crumbs = [
@@ -184,65 +206,8 @@ export default async function ListingPage({ params }: PageProps) {
     Boolean(tab.text?.trim()),
   );
 
-  const residents = [
-    listing.residents_female
-      ? t("residentsFemale", { count: listing.residents_female })
-      : null,
-    listing.residents_male
-      ? t("residentsMale", { count: listing.residents_male })
-      : null,
-  ].filter((item) => item !== null);
-
-  const homeLines = [
-    listing.room_size_m2 && listing.household_size
-      ? t("roomInFlat", {
-          size: formatArea(listing.room_size_m2, locale),
-          count: listing.household_size,
-        })
-      : null,
-    listing.flat_size_m2
-      ? t("flatSizeLine", { size: formatArea(listing.flat_size_m2, locale) })
-      : null,
-    residents.length > 0
-      ? t("residentsLine", { value: residents.join(", ") })
-      : null,
-    listing.residents_age_min && listing.residents_age_max
-      ? t("ageLine", {
-          min: listing.residents_age_min,
-          max: listing.residents_age_max,
-        })
-      : null,
-    listing.smoking
-      ? t("smokingLine", { value: enums(`smoking.${listing.smoking}`) })
-      : null,
-    listing.household_types.length > 0
-      ? t("typeLine", {
-          value: listing.household_types
-            .map((type) => enums(`houseType.${type}`))
-            .join(", "),
-        })
-      : null,
-    listing.languages.length > 0
-      ? t("languagesLine", {
-          value: listing.languages
-            .map((language) => enums(`language.${language}`))
-            .join(", "),
-        })
-      : null,
-  ].filter((line) => line !== null);
-
-  const wantedLines = [
-    listing.wanted_gender
-      ? t("wantedGender", { value: enums(`gender.${listing.wanted_gender}`) })
-      : null,
-    listing.wanted_age_min && listing.wanted_age_max
-      ? t("wantedAge", {
-          min: listing.wanted_age_min,
-          max: listing.wanted_age_max,
-        })
-      : null,
-  ].filter((line) => line !== null);
-
+  const homeItems = buildHouseholdItems(listing, t, enums, locale);
+  const wantedItems = buildWantedItems(listing, t, enums);
   const features = buildFeatureItems(listing, t, enums);
   const [card, preview] = await Promise.all([
     getTranslations("card"),
@@ -394,23 +359,19 @@ export default async function ListingPage({ params }: PageProps) {
             </Card>
           ) : null}
 
-          {isRoom && homeLines.length > 0 ? (
+          {isRoom && (homeItems.length > 0 || wantedItems.length > 0) ? (
             <Card className="p-4">
               <SectionTitle>{t("homeDetails")}</SectionTitle>
-              <h3 className="font-semibold">{t("homeHeading")}</h3>
-              <ul className="mt-1 list-disc pl-5">
-                {homeLines.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-              {wantedLines.length > 0 ? (
+              {homeItems.length > 0 ? (
                 <>
-                  <h3 className="mt-3 font-semibold">{t("wantedHeading")}</h3>
-                  <ul className="mt-1 list-disc pl-5">
-                    {wantedLines.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
+                  <h3 className="mb-3 font-semibold">{t("homeHeading")}</h3>
+                  <FeatureGrid items={homeItems} />
+                </>
+              ) : null}
+              {wantedItems.length > 0 ? (
+                <>
+                  <h3 className="mt-5 mb-3 font-semibold">{t("wantedHeading")}</h3>
+                  <FeatureGrid items={wantedItems} />
                 </>
               ) : null}
             </Card>
@@ -420,6 +381,13 @@ export default async function ListingPage({ params }: PageProps) {
             <Card className="p-4">
               <SectionTitle>{t("featuresTitle")}</SectionTitle>
               <FeatureGrid items={features} />
+            </Card>
+          ) : null}
+
+          {nearest.length > 0 || commute ? (
+            <Card className="p-4">
+              <SectionTitle>{t("campusTitle")}</SectionTitle>
+              <CampusDistances commute={commute} campuses={nearest} />
             </Card>
           ) : null}
 

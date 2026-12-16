@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { COMMUTE_MODES } from "./constants";
 
 /** What the form holds: every number is still a string while typing. */
 export type ListingFormValues = {
@@ -21,6 +22,9 @@ export type ListingFormValues = {
   flat_size_m2: string;
   room_layout: string;
   transit_walk_min: string;
+  commute_campus_id: string;
+  commute_mode: string;
+  commute_min: string;
   building_age: string;
   rent: string;
   dues: string;
@@ -74,6 +78,9 @@ export const EMPTY_FORM: ListingFormValues = {
   flat_size_m2: "",
   room_layout: "",
   transit_walk_min: "",
+  commute_campus_id: "",
+  commute_mode: "",
+  commute_min: "",
   building_age: "",
   rent: "",
   dues: "",
@@ -148,6 +155,9 @@ export const listingRowSchema = z.object({
   flat_size_m2: integer(2000),
   room_layout: text(10),
   transit_walk_min: integer(240),
+  commute_campus_id: uuid,
+  commute_mode: choice(COMMUTE_MODES),
+  commute_min: z.preprocess(blankToNull, z.coerce.number().int().min(1).max(180).nullable()),
   building_age: text(10),
   rent: integer(10_000_000),
   dues: integer(10_000_000),
@@ -179,7 +189,13 @@ export const listingRowSchema = z.object({
   flooring: text(20),
   amenities: tags,
   show_phone: z.boolean(),
-});
+})
+  // The commute note only makes sense whole, so a half-filled one is dropped.
+  .transform((row) =>
+    row.commute_campus_id && row.commute_mode && row.commute_min
+      ? row
+      : { ...row, commute_campus_id: null, commute_mode: null, commute_min: null },
+  );
 
 export type ListingRow = z.infer<typeof listingRowSchema>;
 

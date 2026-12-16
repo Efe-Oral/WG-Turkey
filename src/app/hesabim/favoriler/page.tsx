@@ -2,12 +2,14 @@ import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { ListingCard } from "@/components/listings/ListingCard";
 import { getFavoriteListings } from "@/lib/account/queries";
+import { withCampus } from "@/lib/listings/search";
 
 export default async function FavoritesPage() {
-  const [t, listings] = await Promise.all([
+  const [t, favorites] = await Promise.all([
     getTranslations("favoritesPage"),
     getFavoriteListings(),
   ]);
+  const listings = await withCampus(favorites, null);
 
   return (
     <div className="flex flex-col gap-4">

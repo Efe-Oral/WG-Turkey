@@ -1,4 +1,10 @@
 import { cache } from "react";
+import {
+  getCampuses,
+  getProvinceCampuses,
+  nearestCampuses,
+  toCampusDistance,
+} from "@/lib/campuses";
 import { createPublicClient } from "@/lib/supabase/public";
 import {
   CATEGORIES,
@@ -38,7 +44,18 @@ const SUMMARY_COLUMNS = [
   "owner_avatar_url",
   "owner_account_type",
   "owner_phone_verified",
+  "public_lat",
+  "public_lng",
+  "utilities_included",
+  "smoking",
+  "furnishing",
+  "internet_type",
+  "amenities",
+  "wanted_gender",
 ].join(", ");
+
+/** The most a map shows at once; past this, filters narrow it down. */
+export const MAP_LIMIT = 500;
 
 const AMENITY_FEATURES = [
   "balcony",
@@ -59,8 +76,11 @@ function applyFilters(
   provinceId: string,
   districtIds: string[],
   filters: SearchFilters,
+  nearCampusIds: string[] | null,
 ): Query {
   let q = query.eq("status", "active").eq("province_id", provinceId);
+
+  if (nearCampusIds) q = q.in("id", nearCampusIds);
 
   if (districtIds.length > 0) q = q.in("district_id", districtIds);
   if (filters.terms.length > 0) q = q.in("rental_term", filters.terms);
@@ -147,9 +167,10 @@ async function runSearch(
 ): Promise<SearchResult> {
   const db = createPublicClient();
   const view = () => db.from("public_listings");
+  const nearIds = await nearCampusIds(filters);
 
   const filtered = (query: Query): Query => {
-    const q = applyFilters(query, provinceId, districtIds, filters);
+    const q = applyFilters(query, provinceId, districtIds, filters, nearIds);
     return filters.categories.length > 0
       ? q.in("category", filters.categories)
       : q;
@@ -162,7 +183,7 @@ async function runSearch(
       filtered(countQuery()),
       filtered(countQuery()).eq("is_boosted", true),
       ...CATEGORIES.map((category) =>
-        applyFilters(countQuery(), provinceId, districtIds, filters).eq(
+        applyFilters(countQuery(), provinceId, districtIds, filters, nearIds).eq(
           "category",
           category,
         ),
@@ -217,7 +238,11 @@ async function runSearch(
   const max = dearest.data?.[0]?.total_monthly;
 
   return {
-    listings: [...(boostedRows.data ?? []), ...(regularRows.data ?? [])],
+    listings: await withCampus(
+      [...(boostedRows.data ?? []), ...(regularRows.data ?? [])],
+      provinceId,
+      filters.campus,
+    ),
     total,
     categoryCounts: Object.fromEntries(
       CATEGORIES.map((category, index) => [
@@ -252,4 +277,80 @@ export async function findByPublicNumber(
     .maybeSingle();
 
   return data;
+}
+
+/** Ids of active listings near the chosen campus, or null without that filter. */
+async function nearCampusIds(filters: SearchFilters): Promise<string[] | null> {
+  if (!filters.campus) return null;
+  const { data, error } = await createPublicClient().rpc("listing_ids_near_campus", {
+    campus_slug: filters.campus,
+    max_km: filters.campusKm,
+  });
+  if (error) throw new Error(`Campus filter: ${error.message}`);
+  return (data as string[]) ?? [];
+}
+
+/** Adds the distance to the chosen campus, or else to the nearest one. */
+export async function withCampus<T extends Pick<ListingSummary, "public_lat" | "public_lng" | "campus">>(
+  listings: T[],
+  provinceId: string | null,
+  campusSlug?: string,
+): Promise<T[]> {
+  const campuses = provinceId ? await getProvinceCampuses(provinceId) : await getCampuses();
+  if (campuses.length === 0) return listings;
+  const chosen = campuses.find((campus) => campus.slug === campusSlug);
+
+  return listings.map((listing) => {
+    if (listing.public_lat === null || listing.public_lng === null) return listing;
+    const point = { lat: listing.public_lat, lng: listing.public_lng };
+    return {
+      ...listing,
+      campus: chosen
+        ? toCampusDistance(point, chosen)
+        : (nearestCampuses(point, campuses, 1)[0] ?? null),
+    };
+  });
+}
+
+export type MapPoint = {
+  public_number: number;
+  slug: string;
+  title: string;
+  total_monthly: number;
+  category: ListingCategory;
+  cover_path: string | null;
+  lat: number;
+  lng: number;
+};
+
+/** Every match with a location, for the map view. */
+export async function searchMapPoints(
+  provinceId: string,
+  districtIds: string[],
+  filters: SearchFilters,
+): Promise<MapPoint[]> {
+  const nearIds = await nearCampusIds(filters);
+  let query: Query = applyFilters(
+    createPublicClient()
+      .from("public_listings")
+      .select("public_number, slug, title, total_monthly, category, cover_path, public_lat, public_lng"),
+    provinceId,
+    districtIds,
+    filters,
+    nearIds,
+  ).not("public_lat", "is", null);
+  if (filters.categories.length > 0) query = query.in("category", filters.categories);
+
+  const { data, error } = await query
+    .order("published_at", { ascending: false })
+    .limit(MAP_LIMIT);
+  if (error) throw new Error(`Map search: ${error.message}`);
+
+  return (data ?? []).map(
+    ({ public_lat, public_lng, ...rest }: { public_lat: number; public_lng: number } & Omit<MapPoint, "lat" | "lng">) => ({
+      ...rest,
+      lat: public_lat,
+      lng: public_lng,
+    }),
+  );
 }

@@ -1,4 +1,5 @@
-import type { ListingCategory, RentalTerm } from "./constants";
+import type { CampusDistance } from "@/lib/campuses";
+import type { CommuteMode, ListingCategory, RentalTerm } from "./constants";
 
 export type ListingSummary = {
   id: string;
@@ -28,6 +29,16 @@ export type ListingSummary = {
   owner_avatar_url: string | null;
   owner_account_type: "private" | "business";
   owner_phone_verified: boolean;
+  public_lat: number | null;
+  public_lng: number | null;
+  utilities_included: boolean;
+  smoking: "allowed" | "balcony" | "not_allowed" | null;
+  furnishing: "furnished" | "partial" | "unfurnished" | null;
+  internet_type: string | null;
+  amenities: string[];
+  wanted_gender: "any" | "female" | "male" | null;
+  /** Added by the search: the chosen campus, or else the nearest one. */
+  campus?: CampusDistance | null;
 };
 
 export type ListingDetail = ListingSummary & {
@@ -36,8 +47,6 @@ export type ListingDetail = ListingSummary & {
   rental_term: RentalTerm;
   province_id: string;
   district_id: string;
-  public_lat: number | null;
-  public_lng: number | null;
   building_type: string | null;
   floor: string | null;
   room_size_m2: number | null;
@@ -49,13 +58,10 @@ export type ListingDetail = ListingSummary & {
   utilities_estimate: number | null;
   other_costs: number | null;
   deposit: number | null;
-  utilities_included: boolean;
   residents_age_min: number | null;
   residents_age_max: number | null;
-  wanted_gender: "any" | "female" | "male" | null;
   wanted_age_min: number | null;
   wanted_age_max: number | null;
-  smoking: "allowed" | "balcony" | "not_allowed" | null;
   has_pets: boolean | null;
   languages: string[];
   household_types: string[];
@@ -63,17 +69,17 @@ export type ListingDetail = ListingSummary & {
   desc_location: string | null;
   desc_household: string | null;
   desc_other: string | null;
-  furnishing: "furnished" | "partial" | "unfurnished" | null;
   heating: string | null;
-  internet_type: string | null;
   internet_speed: string | null;
   bathroom: string[];
   flooring: string | null;
-  amenities: string[];
   show_phone: boolean;
   paused_at: string | null;
   rented_at: string | null;
   owner_member_since: string;
+  commute_campus_id: string | null;
+  commute_mode: CommuteMode | null;
+  commute_min: number | null;
 };
 
 export type ListingPhoto = {
