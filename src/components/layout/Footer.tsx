@@ -1,8 +1,7 @@
-import { Globe } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { LanguageToggle } from "./LanguageToggle";
-import { Fragment } from "react";
+import { Logo } from "./Logo";
 
 const POPULAR_CITIES = [
   { name: "Ankara", slug: "ankara" },
@@ -23,21 +22,31 @@ const ANKARA_DISTRICTS = [
   { name: "Mamak", slug: "mamak" },
 ];
 
-type FooterLink = { label: string; href: string };
+type FooterLink = { label: string; href: string; external?: boolean };
 
 function LinkColumn({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <div>
-      <h2 className="mb-2 text-meta font-semibold">{title}</h2>
+      <h2 className="mb-2 text-meta font-bold">{title}</h2>
       <ul>
         {links.map((link) => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              className="inline-block py-1 text-meta font-normal text-black/60"
-            >
-              {link.label}
-            </Link>
+          <li key={link.label}>
+            {link.external ? (
+              <a
+                href={link.href}
+                rel="noopener"
+                className="inline-block py-1 text-meta font-normal text-graphite hover:text-black"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                href={link.href}
+                className="inline-block py-1 text-meta font-normal text-graphite hover:text-black"
+              >
+                {link.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>
@@ -45,100 +54,72 @@ function LinkColumn({ title, links }: { title: string; links: FooterLink[] }) {
   );
 }
 
-function PipeLinks({ links }: { links: FooterLink[] }) {
-  return (
-    <p className="text-meta">
-      {links.map((link, index) => (
-        <Fragment key={link.label}>
-          {index > 0 ? <span aria-hidden="true"> | </span> : null}
-          <Link href={link.href} className="inline-block py-1">
-            {link.label}
-          </Link>
-        </Fragment>
-      ))}
-    </p>
-  );
-}
-
+/** One quiet block: what the site is, where to go, and the legal pages. */
 export function Footer() {
   const t = useTranslations("footer");
+  const common = useTranslations("common");
   const instagramUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL;
 
-  return (
-    <footer>
-      <nav
-        aria-label={t("linksNav")}
-        className="mx-auto grid max-w-page grid-cols-2 gap-6 border-t border-black/12 px-4 py-8 md:grid-cols-4 md:px-6"
-      >
-        <LinkColumn
-          title={t("popularCities")}
-          links={POPULAR_CITIES.map((city) => ({
-            label: city.name,
-            href: `/${city.slug}`,
-          }))}
-        />
-        <LinkColumn
-          title={t("ankaraDistricts")}
-          links={ANKARA_DISTRICTS.map((district) => ({
-            label: district.name,
-            href: `/ankara/${district.slug}`,
-          }))}
-        />
-        <LinkColumn
-          title={t("categories")}
-          links={[
-            { label: t("categoryRoom"), href: "/ankara/oda" },
-            { label: t("categoryStudio"), href: "/ankara/studyo" },
-            { label: t("categoryFlat"), href: "/ankara/daire" },
-          ]}
-        />
-        <LinkColumn
-          title={t("info")}
-          links={[
-            { label: t("howItWorks"), href: "/#nasil-calisir" },
-            { label: t("safetyTips"), href: "/guvenlik" },
-          ]}
-        />
-      </nav>
+  const siteLinks: FooterLink[] = [
+    { label: t("howItWorks"), href: "/#nasil-calisir" },
+    { label: t("safetyTips"), href: "/guvenlik" },
+    { label: t("about"), href: "/hakkimizda" },
+    { label: t("contactFeedback"), href: "/iletisim" },
+  ];
+  if (instagramUrl) {
+    siteLinks.push({ label: t("instagram"), href: instagramUrl, external: true });
+  }
 
-      <div className="bg-graphite text-white">
+  return (
+    <footer className="bg-mist">
+      <div className="mx-auto max-w-page px-4 pt-10 pb-6 md:px-6">
+        <div className="max-w-sm">
+          <Link href="/" className="inline-block" aria-label={common("brand")}>
+            <Logo label={common("brand")} />
+          </Link>
+          <p className="mt-2 text-meta text-graphite">{t("tagline")}</p>
+        </div>
+
         <nav
-          aria-label={t("legalNav")}
-          className="mx-auto flex max-w-page flex-col gap-2 px-4 py-6 md:px-6"
+          aria-label={t("linksNav")}
+          className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5"
         >
-          <PipeLinks
+          <LinkColumn
+            title={t("popularCities")}
+            links={POPULAR_CITIES.map((city) => ({ label: city.name, href: `/${city.slug}` }))}
+          />
+          <LinkColumn
+            title={t("ankaraDistricts")}
+            links={ANKARA_DISTRICTS.map((district) => ({
+              label: district.name,
+              href: `/ankara/${district.slug}`,
+            }))}
+          />
+          <LinkColumn
+            title={t("categories")}
             links={[
-              { label: t("help"), href: "/iletisim" },
-              { label: t("about"), href: "/hakkimizda" },
+              { label: t("categoryRoom"), href: "/ankara/oda" },
+              { label: t("categoryStudio"), href: "/ankara/studyo" },
+              { label: t("categoryFlat"), href: "/ankara/daire" },
+            ]}
+          />
+          <LinkColumn title={common("brand")} links={siteLinks} />
+          <LinkColumn
+            title={t("legal")}
+            links={[
               { label: t("terms"), href: "/kullanim-sartlari" },
               { label: t("kvkk"), href: "/kvkk" },
               { label: t("privacy"), href: "/gizlilik" },
               { label: t("cookies"), href: "/cerez-politikasi" },
-              { label: t("contact"), href: "/iletisim" },
-            ]}
-          />
-          <PipeLinks
-            links={[
-              { label: t("viewListings"), href: "/ilanlar" },
-              { label: t("post"), href: "/ilan-ver" },
-              { label: t("feedback"), href: "/iletisim" },
             ]}
           />
         </nav>
-      </div>
 
-      <div className="mx-auto flex max-w-page items-center justify-between px-4 py-3 text-meta md:px-6">
-        {instagramUrl ? (
-          <a href={instagramUrl} rel="noopener" className="inline-block py-1">
-            {t("instagram")}
-          </a>
-        ) : (
-          <span>{t("instagram")}</span>
-        )}
-        <span className="inline-flex items-center gap-2">
-          <Globe aria-hidden="true" size={16} />
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-black/12 pt-5 text-meta text-graphite">
+          {/* The sign lives here: the copy rules keep pictographs out of the message files. */}
+          <p>&copy; {t("copyright", { year: new Date().getFullYear() })}</p>
           <LanguageToggle />
-        </span>
+        </div>
       </div>
     </footer>
   );
