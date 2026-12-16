@@ -33,7 +33,7 @@ export function TextInput({
           aria-describedby={error ? errorId : undefined}
           className={clsx(
             "h-11 w-full rounded-input border bg-white px-3 text-body",
-            "placeholder:text-black/60",
+            "placeholder:text-graphite",
             error ? "border-error" : "border-black/20",
             showValid && "pr-10",
           )}

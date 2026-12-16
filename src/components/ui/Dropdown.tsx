@@ -20,7 +20,7 @@ type DropdownProps = {
 };
 
 export const triggerClasses = clsx(
-  "relative inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-pill",
+  "relative inline-flex h-10 w-full cursor-pointer items-center justify-start rounded-input",
   "border border-black/20 bg-white pr-8 pl-4 text-body",
 );
 
@@ -51,7 +51,7 @@ export function Dropdown({
         aria-label={label}
         className={clsx(triggerClasses, "group", className)}
       >
-        <span className="truncate group-data-placeholder:text-black/60">
+        <span className="truncate group-data-placeholder:text-graphite">
           <Select.Value placeholder={placeholder} />
         </span>
         <Select.Icon className="absolute right-3">

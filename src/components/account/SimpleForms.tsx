@@ -31,7 +31,7 @@ export function AboutForm({ initial }: { initial: string }) {
           className="rounded-input border border-black/20 bg-white p-3 text-body font-normal"
         />
       </label>
-      <p className="text-meta text-black/60">{t("help")}</p>
+      <p className="text-meta text-graphite">{t("help")}</p>
       <p role="status" className="min-h-5 text-meta">
         {status}
       </p>

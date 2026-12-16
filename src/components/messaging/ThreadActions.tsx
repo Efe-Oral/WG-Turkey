@@ -90,7 +90,7 @@ export function ReplyForm({
   };
 
   if (disabled) {
-    return <p className="text-black/60">{t("peerGone")}</p>;
+    return <p className="text-graphite">{t("peerGone")}</p>;
   }
 
   return (

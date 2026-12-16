@@ -62,7 +62,7 @@ export function BoardCard({ card, onRemove, dragging = false }: BoardCardProps) 
         ) : null}
       </div>
 
-      <div className={clsx("flex flex-col gap-0.5 p-2.5", !card.available && "text-black/60")}>
+      <div className={clsx("flex flex-col gap-0.5 p-2.5", !card.available && "text-graphite")}>
         {card.totalMonthly !== null ? (
           <p className="font-bold">{formatMonthlyPrice(card.totalMonthly, locale)}</p>
         ) : null}
@@ -74,7 +74,7 @@ export function BoardCard({ card, onRemove, dragging = false }: BoardCardProps) 
         >
           {card.title}
         </Link>
-        {card.place ? <p className="truncate text-small text-black/60">{card.place}</p> : null}
+        {card.place ? <p className="truncate text-small text-graphite">{card.place}</p> : null}
         {card.note ? (
           <p className="mt-1 flex gap-1 text-small text-black/70 italic">
             <StickyNote aria-hidden="true" size={13} className="mt-0.5 shrink-0" />

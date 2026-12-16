@@ -188,7 +188,7 @@ export function FavoritesBoard({ columns: initialColumns, cards }: FavoritesBoar
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-meta text-black/60">{t("hint")}</p>
+      <p className="text-meta text-graphite">{t("hint")}</p>
       {error ? (
         <p role="alert" className="text-meta text-error">
           {error}
@@ -290,7 +290,7 @@ function Lane({ id, name, cards, fixed, onRename, onDelete, onRemove }: LaneProp
         ) : (
           <>
             <h2 className="min-w-0 flex-1 truncate font-semibold">
-              {name} <span className="font-normal text-black/60">({cards.length})</span>
+              {name} <span className="font-normal text-graphite">({cards.length})</span>
             </h2>
             {fixed ? null : (
               <>
@@ -325,7 +325,7 @@ function Lane({ id, name, cards, fixed, onRename, onDelete, onRemove }: LaneProp
             <SortableCard key={card.listingId} card={card} onRemove={() => onRemove(card.listingId)} />
           ))}
           {cards.length === 0 ? (
-            <li className="rounded-card border border-dashed border-black/20 px-3 py-6 text-center text-meta text-black/60">
+            <li className="rounded-card border border-dashed border-black/20 px-3 py-6 text-center text-meta text-graphite">
               {fixed ? t("inboxEmpty") : t("dropHere")}
             </li>
           ) : null}
@@ -407,14 +407,14 @@ function NewColumn({ existing, onAdd }: { existing: string[]; onAdd: (name: stri
       </form>
       {suggestions.length > 0 ? (
         <div className="flex flex-col gap-2">
-          <p className="text-meta text-black/60">{t("suggestions")}</p>
+          <p className="text-meta text-graphite">{t("suggestions")}</p>
           <ul className="flex flex-wrap gap-2">
             {suggestions.map((suggestion) => (
               <li key={suggestion}>
                 <button
                   type="button"
                   onClick={() => onAdd(suggestion)}
-                  className="inline-flex min-h-8 items-center gap-1 rounded-pill bg-white px-3 text-meta shadow-card hover:bg-black/4"
+                  className="inline-flex min-h-8 items-center gap-1 rounded-pill border border-black/20 bg-white px-3 text-meta hover:bg-black/4"
                 >
                   <Plus aria-hidden="true" size={14} />
                   {suggestion}

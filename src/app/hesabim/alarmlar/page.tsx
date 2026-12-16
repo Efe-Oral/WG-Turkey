@@ -32,7 +32,7 @@ export default async function AlertsPage() {
                 <Link href={alert.href} className="font-semibold">
                   {alert.label}
                 </Link>
-                <p className="mt-1 text-meta text-black/60">
+                <p className="mt-1 text-meta text-graphite">
                   {t("created", { date: formatDate(alert.created_at, locale) })}
                 </p>
               </div>

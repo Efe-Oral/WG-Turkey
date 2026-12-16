@@ -28,7 +28,7 @@ export function ShareLinks({ url }: { url: string }) {
         target="_blank"
         rel="noopener"
         onClick={() => track({ name: "share_click", props: { channel: "whatsapp" } })}
-        className="inline-flex h-10 items-center gap-2 rounded-pill bg-white px-6 font-medium shadow-card hover:no-underline"
+        className="inline-flex h-10 items-center gap-2 rounded-pill bg-white px-6 font-medium border border-black/20 hover:no-underline"
       >
         <MessageCircle aria-hidden="true" size={16} />
         {t("whatsapp")}

@@ -31,7 +31,7 @@ export function FavoriteButton({ listingId, variant = "icon" }: FavoriteButtonPr
         type="button"
         aria-pressed={favorited}
         onClick={() => toggleFavorite(listingId)}
-        className="inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-pill bg-white px-3 text-meta font-medium shadow-card hover:bg-black/4"
+        className="inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-pill bg-white px-3 text-meta font-medium border border-black/20 hover:bg-black/4"
       >
         {icon}
         {favorited ? t("removeFavorite") : t("addFavorite")}

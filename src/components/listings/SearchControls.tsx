@@ -78,7 +78,7 @@ function Field({
 }
 
 const fieldInputClasses =
-  "h-10 w-full rounded-pill border border-black/20 bg-white px-4 text-body";
+  "h-10 w-full rounded-input border border-black/20 bg-white px-4 text-body";
 
 /** Not counted on the phone filter button: the white search card shows these,
     and the campus distance belongs to the campus filter. */

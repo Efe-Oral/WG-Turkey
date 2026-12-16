@@ -132,10 +132,10 @@ export function ComposeForm({
           <Button compact variant="secondary" onClick={() => setBody(applicationMessage)}>
             {t("useApplication")}
           </Button>
-          <span className="text-black/60">{t("useApplicationHint")}</span>
+          <span className="text-graphite">{t("useApplicationHint")}</span>
         </div>
       ) : !applicationMessage ? (
-        <p className="-mt-1 text-meta text-black/60">
+        <p className="-mt-1 text-meta text-graphite">
           {t("noApplication")}{" "}
           <Link href="/hesabim/sablonlar">{t("writeApplication")}</Link>
         </p>

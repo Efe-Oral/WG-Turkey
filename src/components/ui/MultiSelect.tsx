@@ -48,7 +48,7 @@ export function MultiSelect({
         className={clsx(triggerClasses, className)}
       >
         <span className="sr-only">{label}: </span>
-        <span className={clsx("truncate", !summary && "text-black/60")}>
+        <span className={clsx("truncate", !summary && "text-graphite")}>
           {summary || placeholder}
         </span>
         <ChevronDown

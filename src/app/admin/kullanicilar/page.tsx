@@ -21,7 +21,7 @@ export default async function UsersPage({ searchParams }: PageProps) {
           defaultValue={query}
           aria-label={t("usersSearch")}
           placeholder={t("usersSearch")}
-          className="h-10 w-full max-w-md rounded-input border border-black/20 bg-white px-3 placeholder:text-black/60"
+          className="h-10 w-full max-w-md rounded-input border border-black/20 bg-white px-3 placeholder:text-graphite"
         />
         <button
           type="submit"

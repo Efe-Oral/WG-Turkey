@@ -20,7 +20,7 @@ export function CampusDistances({ commute, campuses }: CampusDistancesProps) {
         <p className="flex items-start gap-2">
           <Route aria-hidden="true" size={18} className="mt-0.5 shrink-0" />
           <span>
-            {commute} <span className="text-meta text-black/60">({t("commuteByOwner")})</span>
+            {commute} <span className="text-meta text-graphite">({t("commuteByOwner")})</span>
           </span>
         </p>
       ) : null}
@@ -30,7 +30,7 @@ export function CampusDistances({ commute, campuses }: CampusDistancesProps) {
             <li key={campus.slug} className="flex items-center gap-2">
               <GraduationCap aria-hidden="true" size={18} className="shrink-0" />
               <span className="min-w-0 flex-1 truncate">{campus.name}</span>
-              <span className="shrink-0 text-meta text-black/60">
+              <span className="shrink-0 text-meta text-graphite">
                 {campus.walkMin
                   ? t("campusWalk", { km: formatKm(campus.km, locale), minutes: campus.walkMin })
                   : formatKm(campus.km, locale)}
@@ -39,7 +39,7 @@ export function CampusDistances({ commute, campuses }: CampusDistancesProps) {
           ))}
         </ul>
       ) : null}
-      <p className="text-meta text-black/60">{t("campusNote")}</p>
+      <p className="text-meta text-graphite">{t("campusNote")}</p>
     </div>
   );
 }

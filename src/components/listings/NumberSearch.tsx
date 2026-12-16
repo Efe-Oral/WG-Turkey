@@ -31,7 +31,7 @@ export function NumberSearch() {
         placeholder={t("numberPlaceholder")}
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        className="h-10 w-full rounded-input border border-black/20 bg-white px-3 text-body placeholder:text-black/60"
+        className="h-10 w-full rounded-input border border-black/20 bg-white px-3 text-body placeholder:text-graphite"
       />
       <Button compact type="submit" variant="dark" disabled={isPending}>
         {t("numberButton")}

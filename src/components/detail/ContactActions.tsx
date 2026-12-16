@@ -51,7 +51,7 @@ export function ContactActions({
   }, []);
 
   const secondaryClasses =
-    "inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-pill bg-white px-3 text-meta font-medium shadow-card hover:bg-black/4";
+    "inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-pill bg-white px-3 text-meta font-medium border border-black/20 hover:bg-black/4";
   const linkClasses =
     "inline-flex cursor-pointer items-center gap-1 py-1 hover:underline";
 
@@ -124,7 +124,7 @@ export function ContactActions({
               className="rounded-input border border-black/20 p-3 text-body font-normal"
             />
           </label>
-          <p className="text-meta text-black/60">{t("noteHelp")}</p>
+          <p className="text-meta text-graphite">{t("noteHelp")}</p>
           <p role="status" className="text-meta">
             {noteStatus}
           </p>

@@ -70,7 +70,7 @@ function ChartTooltip({
 
   return (
     <div className="rounded-input bg-white px-3 py-2 text-meta shadow-float">
-      <p className="text-black/60">{formatDate(label, locale)}</p>
+      <p className="text-graphite">{formatDate(label, locale)}</p>
       <p className="font-semibold">{payload[0].value}</p>
     </div>
   );
@@ -131,7 +131,7 @@ export function MetricChart({
           ) : null}
         </div>
       ) : (
-        <p className="py-8 text-center text-black/60">{t("empty")}</p>
+        <p className="py-8 text-center text-graphite">{t("empty")}</p>
       )}
     </figure>
   );

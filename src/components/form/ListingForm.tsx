@@ -462,7 +462,7 @@ export function ListingForm({
                 error={fieldError("title")}
                 {...register("title")}
               />
-              <p className="mt-1 text-right text-small text-black/60">
+              <p className="mt-1 text-right text-small text-graphite">
                 {t("titleCounter", { count: TITLE_MAX - values.title.length })}
               </p>
             </div>
@@ -507,7 +507,7 @@ export function ListingForm({
               </div>
               {values.rental_term === "sublet" ? (
                 <div className="mt-3 flex flex-col gap-1">
-                  <p className="text-meta text-black/60">{t("subletHelp")}</p>
+                  <p className="text-meta text-graphite">{t("subletHelp")}</p>
                   <Checkbox
                     label={t("subletPermission")}
                     {...register("sublet_permission")}
@@ -552,11 +552,11 @@ export function ListingForm({
             />
             <div>
               <TextInput label={t("buildingNo")} {...register("building_no")} />
-              <p className="mt-1 text-small text-black/60">{t("buildingNoHelp")}</p>
+              <p className="mt-1 text-small text-graphite">{t("buildingNoHelp")}</p>
             </div>
             <TextInput label={t("postalCode")} {...register("postal_code")} />
           </div>
-          <p className="mt-4 mb-2 text-meta text-black/60">{t("mapHelp")}</p>
+          <p className="mt-4 mb-2 text-meta text-graphite">{t("mapHelp")}</p>
           <LocationPicker
             label={t("mapLabel")}
             center={pinCenter}
@@ -646,7 +646,7 @@ export function ListingForm({
             {cityCampuses.length > 0 ? (
               <fieldset className="flex flex-col gap-2 sm:col-span-2">
                 <legend className="text-meta font-semibold">{t("commuteTitle")}</legend>
-                <p className="text-meta text-black/60">{t("commuteHelp")}</p>
+                <p className="text-meta text-graphite">{t("commuteHelp")}</p>
                 <div className="grid gap-4 sm:grid-cols-3">
                   <SelectField
                     label={t("commuteCampus")}
@@ -740,7 +740,7 @@ export function ListingForm({
                   error={fieldError("household_size")}
                   {...register("household_size")}
                 />
-                <p className="mt-1 text-small text-black/60">{t("householdHelp")}</p>
+                <p className="mt-1 text-small text-graphite">{t("householdHelp")}</p>
               </div>
               <TextInput
                 label={t("residentsFemale")}
@@ -891,7 +891,7 @@ export function ListingForm({
           <p className="mt-2 text-meta font-semibold">
             {t("wordCount", { count: totalWords })}
           </p>
-          <p className="text-meta text-black/60">{t("wordHelp")}</p>
+          <p className="text-meta text-graphite">{t("wordHelp")}</p>
           {errors.desc_room ? (
             <p className="mt-1 text-meta text-error">{fieldError("desc_room")}</p>
           ) : null}
@@ -1002,13 +1002,13 @@ export function ListingForm({
               )}
             />
           ) : null}
-          <p className="mt-2 text-meta text-black/60">{t("contactNote")}</p>
+          <p className="mt-2 text-meta text-graphite">{t("contactNote")}</p>
         </Section>
 
         <Card className="flex flex-col gap-1 bg-black/4 p-4">
           <p className="text-meta font-semibold">{t("preview")}</p>
           <p className="truncate font-semibold">{values.title || t("title")}</p>
-          <p className="text-meta text-black/60">
+          <p className="text-meta text-graphite">
             {[selectedCity?.name, selectedDistrict?.name, enums(`category.${values.category}`)]
               .filter(Boolean)
               .join(" · ")}

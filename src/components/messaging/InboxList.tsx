@@ -83,11 +83,11 @@ export function InboxList({ rows, archived }: InboxListProps) {
                   ) : null}
                   <span className="truncate">{row.listingTitle ?? t("listingGone")}</span>
                 </p>
-                <p className="truncate text-meta text-black/60">
+                <p className="truncate text-meta text-graphite">
                   {row.lastIsMine ? `${t("me")}: ` : ""}
                   {row.lastMessagePreview}
                 </p>
-                <p className="text-small text-black/60">
+                <p className="text-small text-graphite">
                   {formatDate(row.lastMessageAt, locale)}
                 </p>
               </div>

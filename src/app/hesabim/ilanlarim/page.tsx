@@ -67,7 +67,7 @@ export default async function MyListingsPage({ searchParams }: PageProps) {
                     className="object-cover"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center text-black/60">
+                  <div className="flex h-full items-center justify-center text-graphite">
                     <ImageOff aria-hidden="true" size={24} />
                   </div>
                 )}
@@ -95,7 +95,7 @@ export default async function MyListingsPage({ searchParams }: PageProps) {
                 <span className="w-fit rounded-pill bg-black/4 px-2 py-0.5 text-small font-medium">
                   {t(`status.${listing.status}`)}
                 </span>
-                <p className="text-meta text-black/60">
+                <p className="text-meta text-graphite">
                   {listing.street
                     ? t("location", {
                         city: listing.cityName ?? "",
@@ -107,7 +107,7 @@ export default async function MyListingsPage({ searchParams }: PageProps) {
                         number: listing.publicNumber,
                       })}
                 </p>
-                <p className="text-meta text-black/60">
+                <p className="text-meta text-graphite">
                   {t("updated", {
                     updated: formatDate(listing.updatedAt, locale),
                     created: formatDate(listing.createdAt, locale),
@@ -124,7 +124,7 @@ export default async function MyListingsPage({ searchParams }: PageProps) {
         ))}
       </ul>
 
-      <p className="text-center text-meta text-black/60">
+      <p className="text-center text-meta text-graphite">
         {t("perPage", { count: 20 })}
       </p>
     </div>

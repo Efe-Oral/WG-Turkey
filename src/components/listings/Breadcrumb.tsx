@@ -16,7 +16,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
           {items.map((item, index) => (
             <Fragment key={item.label}>
               {index > 0 ? (
-                <li aria-hidden="true" className="text-black/60">
+                <li aria-hidden="true" className="text-graphite">
                   &gt;
                 </li>
               ) : null}
@@ -26,7 +26,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
                     {item.label}
                   </Link>
                 ) : (
-                  <span aria-current="page" className="text-black/60">
+                  <span aria-current="page" className="text-graphite">
                     {item.label}
                   </span>
                 )}

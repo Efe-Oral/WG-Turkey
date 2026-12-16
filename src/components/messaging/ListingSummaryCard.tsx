@@ -59,7 +59,7 @@ export function ListingSummaryCard({ listing, person }: ListingSummaryCardProps)
         <div>
           <p className="font-medium">{person.name}</p>
           {person.memberSince ? (
-            <p className="text-meta text-black/60">
+            <p className="text-meta text-graphite">
               {detail("memberSince", { date: formatMonthYear(person.memberSince, locale) })}
             </p>
           ) : null}

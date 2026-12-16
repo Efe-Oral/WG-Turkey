@@ -93,7 +93,7 @@ export function DataTable({ title, fileName, columns, rows }: DataTableProps) {
           </table>
         </div>
       ) : (
-        <p className="py-4 text-center text-black/60">{t("empty")}</p>
+        <p className="py-4 text-center text-graphite">{t("empty")}</p>
       )}
     </section>
   );

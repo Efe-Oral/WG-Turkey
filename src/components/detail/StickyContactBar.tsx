@@ -49,7 +49,7 @@ export function StickyContactBar({
       <div className="mx-auto flex max-w-page items-center justify-between gap-3 px-4 py-2 md:px-6">
         <p className="hidden min-w-0 sm:block">
           <span className="block truncate font-semibold">{ownerName}</span>
-          <span className="block text-meta text-black/60">{ownerType}</span>
+          <span className="block text-meta text-graphite">{ownerType}</span>
         </p>
         <Button compact onClick={sendMessage}>
           {t("message")}

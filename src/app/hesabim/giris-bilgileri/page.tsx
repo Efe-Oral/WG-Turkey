@@ -11,7 +11,7 @@ export default async function LoginDetailsPage() {
         <span className="font-semibold">{t("email")}: </span>
         {viewer?.email}
       </p>
-      <p className="text-black/60">{t("method")}</p>
+      <p className="text-graphite">{t("method")}</p>
     </div>
   );
 }

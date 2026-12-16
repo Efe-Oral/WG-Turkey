@@ -48,7 +48,7 @@ export function ProxyListingRow({
           ) : (
             item.title || t("untitled")
           )}{" "}
-          <span className="text-meta font-normal text-black/60">#{item.publicNumber}</span>
+          <span className="text-meta font-normal text-graphite">#{item.publicNumber}</span>
         </p>
         <span className="rounded-pill bg-black/4 px-3 py-1 text-small">
           {t(`status.${item.status as "active"}`)}
@@ -58,7 +58,7 @@ export function ProxyListingRow({
         {item.ownerName ?? "?"} · {item.ownerEmail ?? "?"} ·{" "}
         {item.ownerActive ? t("ownerActive") : t("ownerNotYet")}
       </p>
-      <p className="text-meta text-black/60">
+      <p className="text-meta text-graphite">
         {t("consentSummary", {
           channel: t(`channel.${item.channel}`),
           date: new Date(item.consentOn).toLocaleDateString("tr-TR"),
@@ -69,7 +69,7 @@ export function ProxyListingRow({
       <div className="flex flex-wrap items-center gap-2">
         <Link
           href={`/admin/sahibi-adina/${item.publicNumber}`}
-          className="inline-flex h-10 items-center rounded-pill bg-white px-6 font-medium shadow-card hover:bg-black/4 hover:no-underline"
+          className="inline-flex h-10 items-center rounded-pill bg-white px-6 font-medium border border-black/20 hover:bg-black/4 hover:no-underline"
         >
           {live ? t("edit") : t("continue")}
         </Link>

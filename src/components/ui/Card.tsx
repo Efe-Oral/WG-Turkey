@@ -5,7 +5,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={clsx(
-        "rounded-card border border-black/12 bg-white shadow-card",
+        "rounded-card border border-black/12 bg-white",
         className,
       )}
       {...props}

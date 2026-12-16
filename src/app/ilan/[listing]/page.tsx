@@ -185,7 +185,7 @@ export default async function ListingPage({ params }: PageProps) {
     return (
       <div className="mx-auto max-w-page px-4 py-8 md:px-6">
         <h1 className="text-h1 font-semibold">{t("unavailable")}</h1>
-        <p className="mt-1 text-black/60">{listing.title}</p>
+        <p className="mt-1 text-graphite">{listing.title}</p>
         <div className="mt-4">
           <Breadcrumb items={crumbs} />
         </div>

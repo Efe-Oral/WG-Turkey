@@ -104,7 +104,7 @@ export function ResultsMap({ points, campuses, center }: ResultsMapProps) {
         data-testid="results-map"
         className="relative z-0 h-[70vh] min-h-96 overflow-hidden rounded-card border border-black/12"
       />
-      <p className="text-meta text-black/60">{t("mapNote")}</p>
+      <p className="text-meta text-graphite">{t("mapNote")}</p>
     </div>
   );
 }

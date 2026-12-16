@@ -17,7 +17,7 @@ export default async function TemplatesPage() {
       <h1 className="text-h1 font-semibold">{t("title")}</h1>
       <Card className="flex flex-col gap-2 p-4">
         <h2 className="text-h2 font-semibold">{t("applicationTitle")}</h2>
-        <p className="text-meta text-black/60">{t("applicationIntro")}</p>
+        <p className="text-meta text-graphite">{t("applicationIntro")}</p>
         <ApplicationMessageForm initial={viewer?.profile.application_message ?? ""} />
       </Card>
       <h2 className="text-h2 font-semibold">{t("otherTemplates")}</h2>

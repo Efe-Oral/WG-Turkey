@@ -183,7 +183,7 @@ export function AuthModal({
           </form>
           {googleEnabled ? (
             <>
-              <p className="flex items-center gap-3 text-meta text-black/60">
+              <p className="flex items-center gap-3 text-meta text-graphite">
                 <span className="h-px flex-1 bg-black/12" />
                 {t("or")}
                 <span className="h-px flex-1 bg-black/12" />
@@ -193,7 +193,7 @@ export function AuthModal({
               </Button>
             </>
           ) : null}
-          <p className="text-small text-black/60">
+          <p className="text-small text-graphite">
             {t.rich("terms", {
               terms: (chunks) => (
                 <Link href="/kullanim-sartlari" className="underline">
@@ -226,7 +226,7 @@ export function AuthModal({
             onChange={(event) => setCode(event.target.value)}
             error={error}
           />
-          <p className="text-meta text-black/60">{t("spamHint")}</p>
+          <p className="text-meta text-graphite">{t("spamHint")}</p>
           <Button type="submit" disabled={busy || code.trim().length !== 6}>
             {t("verify")}
           </Button>
@@ -234,7 +234,7 @@ export function AuthModal({
             type="button"
             disabled={resendIn > 0 || busy}
             onClick={() => void sendCode()}
-            className="cursor-pointer text-meta font-medium underline disabled:cursor-not-allowed disabled:text-black/60 disabled:no-underline"
+            className="cursor-pointer text-meta font-medium underline disabled:cursor-not-allowed disabled:text-graphite disabled:no-underline"
           >
             {resendIn > 0 ? t("resendIn", { seconds: resendIn }) : t("resend")}
           </button>

@@ -97,7 +97,7 @@ export function CityCombobox({
           setText(null);
         }}
         onKeyDown={onKeyDown}
-        className="h-10 w-full rounded-input border border-black/20 bg-white px-3 text-body placeholder:text-black/60"
+        className="h-10 w-full rounded-input border border-black/20 bg-white px-3 text-body placeholder:text-graphite"
       />
       <ul
         id={listId}
@@ -127,7 +127,7 @@ export function CityCombobox({
           </li>
         ))}
         {matches.length === 0 ? (
-          <li role="presentation" className="px-3 py-2 text-black/60">
+          <li role="presentation" className="px-3 py-2 text-graphite">
             {t("noCity")}
           </li>
         ) : null}

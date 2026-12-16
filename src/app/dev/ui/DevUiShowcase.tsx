@@ -57,7 +57,7 @@ export function DevUiShowcase() {
   return (
     <div className="mx-auto max-w-page px-4 py-6 md:px-6">
       <h1 className="text-h1 font-semibold">{t("title")}</h1>
-      <p className="mt-1 mb-6 text-black/60">{t("intro")}</p>
+      <p className="mt-1 mb-6 text-graphite">{t("intro")}</p>
 
       <Section title={t("colors")}>
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
@@ -65,7 +65,7 @@ export function DevUiShowcase() {
             <li key={swatch.hex}>
               <div className={`h-14 rounded-card ${swatch.className}`} />
               <p className="mt-1 text-meta font-semibold">{swatch.name}</p>
-              <p className="text-small text-black/60">
+              <p className="text-small text-graphite">
                 {swatch.hex}
               </p>
             </li>
@@ -79,8 +79,8 @@ export function DevUiShowcase() {
           <p className="text-h2 font-semibold">{t("typeH2")}</p>
           <p className="text-h3 font-semibold">{t("typeH3")}</p>
           <p>{t("typeBody")}</p>
-          <p className="text-meta text-black/60">{t("typeMeta")}</p>
-          <p className="text-small text-black/60">{t("typeSmall")}</p>
+          <p className="text-meta text-graphite">{t("typeMeta")}</p>
+          <p className="text-small text-graphite">{t("typeSmall")}</p>
           <p>
             <span className="text-meta font-semibold">
               {t("upperCaseLabel")}:{" "}
@@ -214,7 +214,7 @@ export function DevUiShowcase() {
       <Section title={t("cards")}>
         <Card className="max-w-md p-4">
           <h3 className="text-h3 font-semibold">{t("cardTitle")}</h3>
-          <p className="mt-1 text-meta text-black/60">{t("cardText")}</p>
+          <p className="mt-1 text-meta text-graphite">{t("cardText")}</p>
           <p className="mt-2 text-price font-bold">
             {formatMonthlyPrice(12500, locale)}
           </p>

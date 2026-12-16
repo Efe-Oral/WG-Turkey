@@ -239,7 +239,7 @@ export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
 
         <div className="min-w-0 flex-1">
           <h1 className="text-h1 font-semibold">{heading}</h1>
-          <p className="mt-1 text-meta text-black/60">
+          <p className="mt-1 text-meta text-graphite">
             {t("count", { count: result.total })}
           </p>
 
@@ -323,7 +323,7 @@ export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
                 center={{ lat: province.lat, lng: province.lng }}
               />
               {result.total > MAP_LIMIT ? (
-                <p className="mt-1 text-meta text-black/60">
+                <p className="mt-1 text-meta text-graphite">
                   {t("mapLimit", { count: MAP_LIMIT })}
                 </p>
               ) : null}
@@ -347,7 +347,7 @@ export async function ResultsPage({ params, searchParams }: ResultsPageProps) {
               <div className="flex flex-wrap justify-center gap-3">
                 <Link
                   href={`/${province.slug}`}
-                  className="inline-flex h-11 items-center rounded-pill bg-white px-6 font-medium shadow-card hover:no-underline"
+                  className="inline-flex h-11 items-center rounded-pill bg-white px-6 font-medium border border-black/20 hover:no-underline"
                 >
                   {t("clear")}
                 </Link>

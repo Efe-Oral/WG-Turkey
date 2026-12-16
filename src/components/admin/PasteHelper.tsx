@@ -104,7 +104,7 @@ export function PasteHelper({ onApply }: { onApply: (result: PasteResult) => boo
           {status?.text}
         </p>
       </div>
-      <p className="text-small text-black/60">{t("photosNote")}</p>
+      <p className="text-small text-graphite">{t("photosNote")}</p>
     </Card>
   );
 }

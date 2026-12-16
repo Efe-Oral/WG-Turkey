@@ -68,7 +68,7 @@ export function ModerationRow({ item }: { item: ModerationItem }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate font-semibold">{item.title || "-"}</p>
-          <p className="text-meta text-black/60">
+          <p className="text-meta text-graphite">
             {item.ownerName} · {item.publicNumber} · {formatDate(item.createdAt, locale)}
           </p>
         </div>
@@ -158,7 +158,7 @@ export function ReportRow({ report }: { report: ReportItem }) {
     <Card className="flex flex-col gap-2 p-4">
       <p className="font-semibold">
         {reasons(`reasons.${report.reason as "scam"}`)}
-        <span className="ml-2 text-meta font-normal text-black/60">
+        <span className="ml-2 text-meta font-normal text-graphite">
           {formatDate(report.createdAt, locale)}
         </span>
       </p>
@@ -228,7 +228,7 @@ export function UserRow({ user }: { user: AdminUser }) {
               </span>
             ) : null}
           </p>
-          <p className="truncate text-meta text-black/60">{user.email}</p>
+          <p className="truncate text-meta text-graphite">{user.email}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex items-center gap-2 text-meta">

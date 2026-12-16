@@ -33,7 +33,7 @@ export function LanguageToggle() {
           }}
           className={clsx(
             "min-w-9 cursor-pointer rounded-pill px-2 py-1 font-semibold uppercase",
-            locale === current ? "bg-cyan text-black" : "text-black/60 hover:text-black",
+            locale === current ? "bg-cyan text-black" : "text-graphite hover:text-black",
             pending && "cursor-wait",
           )}
         >

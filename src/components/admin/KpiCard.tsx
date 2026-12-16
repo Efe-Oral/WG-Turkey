@@ -19,7 +19,7 @@ function Change({ change }: { change: number }) {
   const Icon = change > 0 ? ArrowUp : change < 0 ? ArrowDown : Minus;
 
   return (
-    <p className="flex items-center gap-1 text-small text-black/60">
+    <p className="flex items-center gap-1 text-small text-graphite">
       <Icon aria-hidden="true" size={12} />
       {Math.abs(change).toLocaleString(intlLocale(locale), { maximumFractionDigits: 1 })}%{" "}
       {t("vsPrevious")}
@@ -30,7 +30,7 @@ function Change({ change }: { change: number }) {
 export function KpiCard({ label, value, change, series }: KpiCardProps) {
   return (
     <Card className="flex min-w-0 flex-col gap-1 p-3">
-      <p className="text-meta text-black/60">{label}</p>
+      <p className="text-meta text-graphite">{label}</p>
       <p className="text-h1 font-semibold">{value}</p>
       {change !== null && change !== undefined ? <Change change={change} /> : null}
       {series ? <Sparkline data={series} label={label} /> : null}

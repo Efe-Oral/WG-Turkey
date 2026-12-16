@@ -49,7 +49,7 @@ export function SaveSearchCard({ href, label }: SaveSearchCardProps) {
         </p>
       ) : (
         <>
-          <p className="text-black/60">{t("text")}</p>
+          <p className="text-graphite">{t("text")}</p>
           <Button compact variant="secondary" disabled={pending} onClick={save}>
             {t("save")}
           </Button>

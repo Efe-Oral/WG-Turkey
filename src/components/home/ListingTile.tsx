@@ -30,7 +30,7 @@ export async function ListingTile({
             className="object-cover"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-black/60">
+          <div className="flex h-full items-center justify-center text-graphite">
             <ImageOff aria-hidden="true" size={24} />
           </div>
         )}
